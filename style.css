@@ -5499,14 +5499,23 @@ body[data-page="downloads"] .download-meta {
   }
 }
 
-/* Company Activities: scoped responsive gallery. */
-body[data-page="activities"] .activities-section .activities-grid {
-  width:100%; max-width:none; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin:24px 0;
+/* Company Activities: compact original-photo gallery. */
+body[data-page="activities"] .activities-section { background:var(--navy-deep,#0a1d2c); color:#ecf5f8; padding-block:24px; }
+body[data-page="activities"] .activities-section h2 { margin:8px 0; color:#ecf5f8; }
+body[data-page="activities"] .activities-section .lead { color:#c0d3df; margin-bottom:12px; }
+body[data-page="activities"] .activities-section .activities-grid { width:min(100%,760px); margin:12px 0 16px; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; }
+body[data-page="activities"] .activities-grid .gallery-tile { aspect-ratio:16/10; background:#102b3d; }
+body[data-page="activities"] .activities-grid .gallery-tile img { object-fit:contain; }
+body[data-page="activities"] .activities-back { color:#a5f3ec; }
+@media(min-width:901px) {
+ .site-header .nav-inner > .desktop-nav { flex-wrap:wrap; justify-content:flex-end; column-gap:clamp(6px,.8vw,12px); row-gap:0; min-width:0; }
+ .site-header .nav-inner > .brand { flex-shrink:0; }
+ .site-header .nav-inner > .desktop-nav > a, .site-header .nav-inner > .desktop-nav > .nav-drop > button { font-size:16px; }
+ body[data-page="activities"] .activities-section .activities-grid { grid-template-columns:repeat(5,minmax(0,1fr)); }
+ body[data-page="activities"] .activities-section .lead { font-size:20px; }
+ body[data-page="activities"] .activities-back { font-size:17px; }
 }
-body[data-page="activities"] .activities-grid .gallery-tile { width:100%; aspect-ratio:132/111; }
-body[data-page="activities"] .activities-grid .gallery-tile img { width:100%; height:100%; object-fit:contain; }
-body[data-page="activities"] .activities-section h2 { font-size:clamp(26px,3vw,40px); margin:12px 0; }
-body[data-page="activities"] .activities-back, body[data-page="about"] .activities-entry .text-link { font-size:17px; }
 @media(max-width:900px) {
- body[data-page="activities"] .activities-section .activities-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+ body[data-page="activities"] .activities-section .lead { font-size:18px; }
+ body[data-page="activities"] .activities-section .activities-grid { gap:7px; }
 }
