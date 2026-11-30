@@ -1,0 +1,44 @@
+/* Contact-only oil tanker viewer. Shared site styles and Home viewer are untouched. */
+#contact-tanker.contact-aside {
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:9px;
+  min-width:0;
+  background:radial-gradient(ellipse at 45% 50%,rgba(54,138,155,.15),transparent 70%),linear-gradient(140deg,#0b2739,#071a2b 62%,#091e30);
+  border-color:#3c6073;
+  overflow:hidden;
+}
+#contact-tanker div:not(.tanker-contact-copy):not(.tanker-contact-copy div) { max-width:none; }
+#contact-tanker > .viewer-head { position:relative; inset:auto; flex:none; flex-wrap:wrap; gap:4px 10px; }
+#contact-tanker .viewer-code,#contact-tanker .viewer-status { font-size:10px; }
+#contact-tanker .tanker-stage { position:relative; flex:1 0 215px; min-height:215px; min-width:0; overflow:hidden; isolation:isolate; }
+#contact-tanker .tanker-stage canvas { position:absolute; inset:0; display:block; width:100%; height:100%; outline:none; touch-action:none; }
+#contact-tanker .viewer-overlay { inset:0 4px; gap:6px; }
+#contact-tanker .viewer-overlay h3 { color:var(--text); font-size:16px; margin:0; line-height:1.3; }
+#contact-tanker .viewer-overlay p { color:#c0d3df; font-size:12px; line-height:1.4; margin:0; }
+#contact-tanker .viewer-round { width:40px; height:40px; flex:none; }
+#contact-tanker #tanker-start { font-size:12px; min-height:36px; padding:8px 12px; }
+#contact-tanker > .viewer-note { position:relative; inset:auto; flex:none; color:#a0becb; font-size:10px; line-height:1.4; }
+#contact-tanker > .viewer-actions { position:relative; inset:auto; flex:none; padding:8px; }
+#contact-tanker .viewer-modes { grid-template-columns:repeat(3,minmax(0,1fr)); }
+#contact-tanker .view-btn,#contact-tanker .view-tool { min-width:0; font-size:11px; line-height:1.3; padding:7px 3px; }
+#contact-tanker .tanker-contact-copy { flex:none; }
+#contact-tanker .tanker-mobile-hint { display:none; }
+@media (min-width:901px) {
+  #contact-tanker .view-btn,#contact-tanker .view-tool { font-size:clamp(11px,1.05vw,14px); }
+  #contact-tanker .viewer-code,#contact-tanker .viewer-status,#contact-tanker > .viewer-note { font-size:11px; }
+}
+@media (max-width:900px) {
+  /* Keep the existing mobile column position and width; add only the height needed by the viewer. */
+  body[data-page="contact"] .contact-grid > #contact-tanker { aspect-ratio:auto; min-height:0; }
+  #contact-tanker .tanker-stage { flex:0 0 auto; height:clamp(205px,52vw,300px); min-height:205px; }
+}
+@media (pointer:coarse) {
+  #contact-tanker .tanker-desktop-hint { display:none; }
+  #contact-tanker .tanker-mobile-hint { display:inline; }
+}
+@media (max-width:360px) {
+  #contact-tanker .view-btn,#contact-tanker .view-tool { font-size:10px; }
+}

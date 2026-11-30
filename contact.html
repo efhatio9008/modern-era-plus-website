@@ -11,6 +11,11 @@
         <meta content="assets/images/contact-us/01.webp" property="og:image"/>
         <link href="assets/images/mep-official-logo.jpg" rel="icon" type="image/jpeg"/>
         <link href="style.css?v=1.28-ui" rel="stylesheet"/>
+        <link href="contact-viewer.css" rel="stylesheet"/>
+        <script type="importmap">
+            {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/"}}
+        </script>
+        <script type="module" src="contact-viewer.js"></script>
         <title>
             Contact Us | Modern Era Plus Sdn. Bhd.
         </title>
@@ -341,8 +346,35 @@
                             Email and phone links open your device's own applications. This website does not collect enquiries or store personal information.
                         </p>
                     </div>
-                    <div class="contact-aside reveal">
-                        <div>
+                    <div class="contact-aside reveal" id="contact-tanker">
+                        <div class="viewer-head">
+                            <span class="viewer-code">INTERACTIVE / OIL TANKER</span>
+                            <span class="viewer-status" id="tanker-status" aria-live="polite">READY TO LOAD</span>
+                        </div>
+                        <div class="tanker-stage" id="tanker-stage" aria-label="Interactive 3D oil tanker model">
+                            <div class="viewer-overlay" id="tanker-overlay">
+                                <div class="viewer-round" aria-hidden="true">◇</div>
+                                <h3>Discover the oil tanker in 3D</h3>
+                                <button class="btn btn-primary btn-small" id="tanker-start" type="button">Load interactive 3D →</button>
+                                <p id="tanker-load-note">Model file ~16.2 MiB. On mobile, tap to start.</p>
+                            </div>
+                        </div>
+                        <div class="viewer-note">
+                            <strong>DRAG TO ROTATE</strong> · <span class="tanker-desktop-hint">CTRL + SCROLL TO ZOOM</span><span class="tanker-mobile-hint">PINCH TO ZOOM</span>
+                        </div>
+                        <div class="viewer-actions">
+                            <div aria-label="3D display mode" class="viewer-modes" role="group">
+                                <button aria-pressed="false" class="view-btn" data-view-mode="original" type="button">◉ Original</button>
+                                <button aria-pressed="true" class="view-btn" data-view-mode="holo" type="button">✧ Hologram</button>
+                                <button aria-pressed="false" class="view-btn" data-view-mode="wire" type="button">◇ Wireframe</button>
+                            </div>
+                            <div class="view-tools">
+                                <button aria-pressed="true" class="view-tool" id="tanker-rotate" type="button">⟳ Auto Rotate: ON</button>
+                                <button class="view-tool" id="tanker-reset" type="button">⌖ Reset View</button>
+                            </div>
+                        </div>
+                        <div class="viewer-progress"><span id="tanker-bar"></span></div>
+                        <div class="tanker-contact-copy">
                             <div class="eyebrow gold">
                                 BASED IN SARAWAK
                             </div>
