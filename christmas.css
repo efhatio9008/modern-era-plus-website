@@ -1,0 +1,78 @@
+/* Modern Era Plus: independent, removable December decoration. */
+#mep-christmas {
+  position:relative; isolation:isolate; display:grid;
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  align-items:center; width:100%; height:47px; overflow:hidden;
+  padding:0 clamp(10px,3vw,38px); box-sizing:border-box;
+  background:linear-gradient(90deg,#092c37,#103b42 50%,#092c37);
+  color:#f9edd0; border-bottom:1px solid #a8874c;
+  font-family:var(--sans,Arial,sans-serif); line-height:1;
+}
+#mep-christmas .mep-xmas-greeting {
+  position:relative; z-index:2; white-space:nowrap; text-align:center;
+  font-size:clamp(15px,1.6vw,21px); font-weight:700; letter-spacing:.06em;
+  text-shadow:0 1px 8px #06252e; pointer-events:none;
+}
+#mep-christmas .mep-xmas-decor {
+  height:100%; min-width:0; position:relative; overflow:hidden;
+  display:flex; align-items:center; justify-content:center; gap:clamp(6px,2vw,24px);
+  pointer-events:none;
+}
+#mep-christmas .mep-xmas-decor svg {
+  display:block; width:clamp(27px,4.6vw,52px); height:100%; flex:0 0 auto; overflow:visible;
+}
+#mep-christmas .mep-xmas-right { padding-right:35px; }
+#mep-christmas .mep-xmas-toggle {
+  position:absolute; z-index:3; right:clamp(5px,1.3vw,16px); top:50%;
+  transform:translateY(-50%); display:grid; place-items:center;
+  width:30px; height:30px; padding:0; border:1px solid #8aa7a1;
+  border-radius:50%; background:#123a42; color:#fff4d4;
+  font:600 14px/1 Arial,sans-serif; cursor:pointer;
+}
+#mep-christmas .mep-xmas-toggle:focus-visible { outline:2px solid #ffdf8c; outline-offset:2px; }
+.mep-xmas-lane {
+  position:fixed; z-index:12; top:var(--mep-top,0px); height:var(--mep-height,0px);
+  width:var(--mep-width,0px); overflow:hidden; pointer-events:none; contain:strict;
+}
+#mep-xmas-left { left:0; }
+#mep-xmas-right { right:0; }
+.mep-xmas-flake {
+  position:absolute; display:block; pointer-events:none; top:0;
+  left:var(--x); width:var(--s); height:var(--s); border-radius:50%;
+  background:#fff; box-shadow:0 0 0 .55px rgba(42,111,129,.3),0 0 3px #c3e3eb;
+  opacity:var(--o); animation:mep-xmas-fall var(--d) linear var(--delay) infinite;
+  will-change:transform;
+}
+#mep-christmas .mep-xmas-flake { --mep-fall:55px; box-shadow:0 0 4px #d5f5fa; }
+@keyframes mep-xmas-fall {
+  0% { transform:translate3d(0,-10px,0); }
+  50% { transform:translate3d(var(--drift),calc(var(--mep-fall) / 2),0); }
+  100% { transform:translate3d(0,var(--mep-fall),0); }
+}
+html.mep-xmas-paused .mep-xmas-flake,
+html.mep-xmas-hidden .mep-xmas-flake { animation-play-state:paused; }
+html.mep-xmas-paused .mep-xmas-lane,
+html.mep-xmas-paused #mep-christmas .mep-xmas-flake { visibility:hidden; }
+body.modal-open .mep-xmas-lane,
+html.mep-archive-is-open .mep-xmas-lane,
+body:has(dialog[open]) .mep-xmas-lane,
+body:has(.lightbox:not([hidden])) .mep-xmas-lane,
+body:has(#mobile-panel:not([hidden])) .mep-xmas-lane { visibility:hidden; }
+@media(max-width:900px) {
+  #mep-christmas { height:43px; padding-inline:6px; }
+  #mep-christmas .mep-xmas-greeting { font-size:17px; letter-spacing:.025em; }
+  #mep-christmas .mep-xmas-decor { gap:5px; }
+  #mep-christmas .mep-xmas-decor svg { width:32px; }
+  #mep-christmas .mep-xmas-right { padding-right:28px; }
+  #mep-christmas .mep-xmas-toggle { right:5px; width:28px; height:28px; font-size:13px; }
+}
+@media(max-width:420px) {
+  #mep-christmas .mep-xmas-decor svg:nth-of-type(2) { display:none; }
+  #mep-christmas .mep-xmas-greeting { font-size:16px; }
+  #mep-christmas .mep-xmas-decor svg { width:27px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .mep-xmas-flake { animation:none!important; top:var(--still); transform:none; will-change:auto; }
+  #mep-christmas .mep-xmas-toggle { display:none; }
+  #mep-christmas .mep-xmas-right { padding-right:0; }
+}
