@@ -1,0 +1,37 @@
+/* Client archive only. Existing site CSS is unchanged. */
+body[data-page="about"] .mep-client-trigger { display:block; position:relative; cursor:pointer; color:#103747; text-align:center; transition:box-shadow .18s,border-color .18s; }
+body[data-page="about"] .mep-client-trigger:hover,body[data-page="about"] .mep-client-trigger:focus-visible { border-color:#087c7e; box-shadow:0 0 0 3px rgba(8,124,126,.17); }
+body[data-page="about"] .mep-client-hint { display:block; padding-top:9px; font-size:14px; font-weight:700; color:#096b70; }
+html.mep-client-open,html.mep-client-open body { overflow:hidden; }
+html.mep-client-open .mep-xmas-lane { visibility:hidden; }
+#mep-client-dialog { zoom:1.333333; box-sizing:border-box; position:fixed; inset:0; margin:auto; width:min(540px,calc(100vw - 28px)); max-width:calc(100vw - 28px); max-height:calc(100vh - 24px); max-height:calc(100dvh - 24px); border:1px solid #b9d3d8; border-radius:14px; padding:0; background:#f6fafb; color:#123346; color-scheme:light; font-family:var(--sans,Arial,sans-serif); box-shadow:0 24px 70px #05131f66; overflow:hidden; }
+#mep-client-dialog[open] { display:flex; flex-direction:column; }
+#mep-client-dialog::backdrop { background:#061b2bd1; }
+#mep-client-dialog .mep-client-head { flex:none; display:flex; gap:12px; justify-content:space-between; align-items:center; padding:16px 20px; background:#103747; color:white; }
+#mep-client-dialog .mep-client-kicker { color:#a1dddd; font-size:10px; letter-spacing:.095em; font-weight:700; }
+#mep-client-dialog h2 { color:white; margin:5px 0 0; font-size:22px; line-height:1.2; letter-spacing:-.025em; }
+#mep-client-dialog button { font-family:inherit; font-weight:700; line-height:1.15; }
+#mep-client-dialog .mep-client-close { width:40px; height:40px; flex:none; border:1px solid #83b6bb; border-radius:8px; background:#204958; color:white; font-size:25px; }
+#mep-client-dialog .mep-client-content { min-height:0; overflow:auto; overscroll-behavior:contain; padding:16px 20px 12px; }
+#mep-client-dialog dl { margin:0; display:grid; gap:0; border:1px solid #d1e0e4; border-radius:10px; background:white; overflow:hidden; }
+#mep-client-dialog dl>div { display:grid; grid-template-columns:116px minmax(0,1fr); gap:12px; padding:10px 12px; align-items:start; }
+#mep-client-dialog dl>div+div { border-top:1px solid #e3ecee; }
+#mep-client-dialog dt { color:#3b6773; font-size:12px; line-height:1.45; font-weight:700; }
+#mep-client-dialog dd { margin:0; font-size:14px; line-height:1.45; color:#15394c; overflow-wrap:anywhere; }
+#mep-client-dialog dl>div:first-child dd { font-size:17px; font-weight:750; color:#096b70; }
+#mep-client-dialog .mep-client-note { margin:10px 0 0; color:#365664; border-left:3px solid #d1a64e; padding:6px 9px; font-size:12px; line-height:1.45; background:#faf3e3; }
+#mep-client-dialog details { margin:12px 0 6px; font-size:12px; color:#096b70; }
+#mep-client-dialog summary { cursor:pointer; font-weight:700; }
+#mep-client-dialog .mep-client-links { display:grid; gap:6px; margin:8px 0; }
+#mep-client-dialog .mep-client-links a { color:#096b70; text-decoration:underline; overflow-wrap:anywhere; }
+#mep-client-dialog .mep-client-disclaimer { margin:8px 0 0; color:#526b79; font-size:11px; line-height:1.4; }
+#mep-client-dialog .mep-client-nav { flex:none; display:grid; grid-template-columns:minmax(0,1fr) 80px minmax(0,1fr); align-items:center; gap:10px; background:white; border-top:1px solid #d1e0e4; padding:12px 20px; }
+#mep-client-dialog .mep-client-nav button { display:flex; justify-content:center; align-items:center; gap:6px; border:1px solid #096b70; border-radius:7px; background:#096b70; color:white; min-height:42px; font-size:22px; }
+#mep-client-dialog .mep-client-nav button span { font-size:13px; }
+#mep-client-dialog .mep-client-nav button:disabled { background:#eaf0f2; color:#667d86; border-color:#d4e1e4; cursor:not-allowed; }
+#mep-client-dialog .mep-client-progress { text-align:center; font-size:13px; font-weight:700; color:#315761; font-variant-numeric:tabular-nums; }
+#mep-client-dialog .mep-client-track { height:4px; margin-top:5px; border-radius:4px; background:#dce8eb; overflow:hidden; }
+#mep-client-dialog .mep-client-track i { display:block; height:100%; background:#096b70; border-radius:4px; transition:width .18s; }
+#mep-client-dialog :focus-visible { outline:2px solid #bb9035; outline-offset:2px; }
+@media(max-width:480px) { #mep-client-dialog .mep-client-head {padding:12px 14px;} #mep-client-dialog h2 {font-size:20px;} #mep-client-dialog .mep-client-content {padding:12px 12px 8px;} #mep-client-dialog dl>div {grid-template-columns:91px minmax(0,1fr);gap:8px;padding:9px;} #mep-client-dialog dd {font-size:13px;} #mep-client-dialog dl>div:first-child dd {font-size:15px;} #mep-client-dialog .mep-client-nav {padding:10px 12px;grid-template-columns:minmax(0,1fr) 57px minmax(0,1fr);gap:8px;} }
+@media(prefers-reduced-motion:reduce) { body[data-page="about"] .mep-client-trigger,#mep-client-dialog .mep-client-track i {transition:none;} }
