@@ -1,6 +1,5 @@
-/* Modern Era Plus | GSAP hero typography only | 2026-12-08 */
+/* Modern Era Plus | Hero Reveal V1.1 | no text splitting or moving overlays */
 .mep-hero-motion {
-  position: relative;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
@@ -9,38 +8,6 @@
   outline-offset: 5px;
   border-radius: 2px;
 }
-/* Real text remains in normal flow, preserving line breaks and hero dimensions. */
-.mep-hero-motion.mep-hero-playing {
-  -webkit-text-fill-color: transparent !important;
-  text-shadow: none !important;
-}
-.mep-hero-motion .mep-hero-motion-layer {
-  position: absolute;
-  inset: 0;
-  display: block;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  overflow: visible;
-  pointer-events: none;
-  user-select: none;
-  -webkit-text-fill-color: currentColor !important;
-  text-shadow: none;
-}
-.mep-hero-motion-layer .mep-hero-word {
-  position: absolute;
-  display: block;
-  white-space: pre;
-  padding: 0;
-  margin: 0;
-  border: 0;
-  transform-origin: 50% 75%;
-  pointer-events: none;
-  -webkit-text-fill-color: currentColor !important;
-  backface-visibility: hidden;
-}
 @media (prefers-reduced-motion: reduce) {
   .mep-hero-motion { cursor: auto; }
-  .mep-hero-motion.mep-hero-playing { -webkit-text-fill-color: currentColor !important; }
-  .mep-hero-motion .mep-hero-motion-layer { display: none !important; }
 }
