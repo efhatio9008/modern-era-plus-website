@@ -47,3 +47,11 @@ html.mep-fx-open, html.mep-fx-open body { overflow:hidden; }
 @keyframes mep-fx-cycle { from{transform:rotate(-75deg);opacity:0}to{transform:rotate(0);opacity:1} }
 @media(max-height:460px) and (orientation:landscape) { #mep-card-effect { width:min(620px,calc(100vw - 24px)); } #mep-card-effect .mep-fx-content { grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); align-items:center; gap:7px 12px; } #mep-card-effect .mep-fx-stage { grid-column:1;grid-row:1/4; } #mep-card-effect .mep-fx-stage > svg { max-height:calc(100dvh - 110px); } #mep-card-effect .mep-fx-caption,#mep-card-effect p,#mep-card-effect .mep-fx-replay { grid-column:2; } #mep-card-effect .mep-fx-head { padding-block:8px; } }
 @media(prefers-reduced-motion:reduce) { #mep-card-effect,#mep-card-effect * { animation:none!important; } #mep-card-effect .mep-fx-draw { stroke-dashoffset:0; } }
+
+/* Home only: viewport-safe dialog, including mobile landscape. */
+#mep-card-effect.mep-home-fx { zoom:1; width:min(586px,calc(100% - 24px)); max-height:calc(100vh - 24px); max-height:calc(100dvh - 24px); }
+#mep-card-effect.mep-home-fx .mep-fx-head { position:sticky; top:0; z-index:1; }
+#mep-card-effect.mep-home-fx .mep-fx-close { width:44px; height:44px; }
+#mep-card-effect.mep-home-fx .mep-fx-replay { min-height:44px; }
+#mep-card-effect.mep-home-fx .mep-fx-stage > svg { max-height:min(300px,45vh); }
+@media(max-height:460px) and (orientation:landscape) { #mep-card-effect.mep-home-fx { width:min(760px,calc(100% - 24px)); } #mep-card-effect.mep-home-fx .mep-fx-stage > svg { max-height:calc(100vh - 110px); } }
