@@ -11,6 +11,11 @@
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const clamp = (x,a,b) => Math.max(a, Math.min(b,x));
   const TAU = Math.PI * 2;
+  // iPadOS may report a desktop Mac user agent. Only Apple touch devices use this path.
+  const isIOS = /iPad|iPhone|iPod/i.test(navigator.userAgent) ||
+    (/Mac/i.test(navigator.platform || '') && navigator.maxTouchPoints > 1);
+  let iosPinching=false, iosAnchor=0, iosUnlockTimer=0;
+  if(isIOS) root.classList.add('ios-gestures');
   const state = {yaw:0, tilt:0.12, roll:-0.12, zoom:1, focus:0, progress:0};
   const manual = {yaw:0, pitch:0, zoom:1, spin:0, rock:0};
   let phase = -1, timeline, trigger, spinTween, zoomTween, copyTween;
@@ -18,6 +23,130 @@
   const fallback = $('preview'), ctx = fallback.getContext('2d');
   const label = new Image(); label.src = 'assets/models/modern-label-preview.jpg';
   const preview = {w:1,h:1,dpr:1};
+  // V1.1: opt-in mobile shake detection; no click or desktop spray shortcut.
+  const shakeUI=$('shake-hint'), shakeButton=$('shake-enable'), shakeStatus=$('shake-status');
+  const mobileMotion=(navigator.maxTouchPoints>0 && matchMedia('(pointer: coarse)').matches) || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+  const shakeFX={rock:0,zoom:1,up:0};
+  let shakeOn=false, lastShake=-Infinity, lastPeak=-Infinity, peaks=0, previousVector=null, lastSample=-Infinity, sensorTimer=0, sensorSeen=false;
+  let shakeTween=null, burstAt=0, burstPending=false, burstParticles=[], burstBackend=null, lastPhysics=0;
+  const PARTICLE_COUNT=112;
+  function stopSpray(){
+    if(shakeTween){shakeTween.kill();shakeTween=null;}
+    shakeFX.rock=0;shakeFX.zoom=1;shakeFX.up=0;burstAt=0;burstPending=false;burstParticles=[];burstBackend=null;lastPhysics=0;
+    if(three&&three.water)three.water.points.visible=false;
+  }
+  function startSpray(){
+    if(!shakeOn||document.hidden||!active||burstAt)return;
+    const now=performance.now(); if(now-lastShake<3200)return;
+    lastShake=now;burstAt=now;burstPending=true;burstParticles=[];burstBackend=null;lastPhysics=0;
+    shakeStatus.textContent='Shake detected / splash!';
+    if(gs&&!motion.matches){
+      shakeTween=gs.timeline().to(shakeFX,{zoom:.74,up:.28,duration:.26,ease:'power2.out'},0)
+        .to(shakeFX,{rock:.10,duration:.075,yoyo:true,repeat:5,ease:'sine.inOut'},0)
+        .to(shakeFX,{rock:0,duration:.14,ease:'power2.out'},.46)
+        .to(shakeFX,{zoom:1,up:0,duration:.60,ease:'power2.inOut'},2.05);
+    }
+  }
+  function motionEvent(e){
+    if(!shakeOn||document.hidden||!active||(isIOS&&iosPinching))return;
+    const valid=v=>v&&[v.x,v.y,v.z].every(n=>typeof n==='number'&&Number.isFinite(n));
+    let v=e.acceleration, magnitude;
+    const now=performance.now();
+    if(valid(v)) magnitude=Math.hypot(v.x,v.y,v.z);
+    else if(valid(e.accelerationIncludingGravity)){
+      v=e.accelerationIncludingGravity;
+      // A change in the gravity-inclusive vector rejects most static tilts.
+      magnitude=previousVector&&now-lastSample<350 ? Math.hypot(v.x-previousVector.x,v.y-previousVector.y,v.z-previousVector.z) : 0;
+      previousVector={x:v.x,y:v.y,z:v.z};
+    }else return;
+    if(!sensorSeen){sensorSeen=true;clearTimeout(sensorTimer);shakeStatus.textContent='Shake your phone to spray';}
+    lastSample=now;
+    if(now-lastShake<3200)return;
+    if(now-lastPeak>650)peaks=0;
+    if(magnitude>=13 && now-lastPeak>=95){
+      lastPeak=now;peaks++;
+      if(peaks>=2){peaks=0;startSpray();}
+    }
+  }
+  function setShake(on){
+    shakeOn=on;shakeButton.setAttribute('aria-pressed',String(on));shakeButton.textContent=on?'Shake on':'Enable shake';
+    previousVector=null;lastSample=-Infinity;lastPeak=-Infinity;peaks=0;sensorSeen=false;clearTimeout(sensorTimer);
+    window.removeEventListener('devicemotion',motionEvent);
+    if(on){
+      window.addEventListener('devicemotion',motionEvent,{passive:true});
+      shakeStatus.textContent='Shake your phone to spray';
+      sensorTimer=setTimeout(()=>{if(shakeOn&&!sensorSeen)shakeStatus.textContent='Waiting for motion sensor / check browser settings';},5000);
+    }else{stopSpray();shakeStatus.textContent='Shake mode off';}
+  }
+  async function enableShake(){
+    if(shakeOn){setShake(false);return;}
+    if(!window.isSecureContext){shakeStatus.textContent='Shake requires HTTPS';return;}
+    const API=window.DeviceMotionEvent;
+    if(!API){shakeStatus.textContent='Motion sensor unavailable';return;}
+    shakeButton.disabled=true;
+    try{
+      if(typeof API.requestPermission==='function'){
+        const permission=await API.requestPermission();
+        if(permission!=='granted'){shakeStatus.textContent='Motion permission not granted';return;}
+      }
+      setShake(true);
+    }catch(_){shakeStatus.textContent='Motion unavailable / check browser settings';}
+    finally{shakeButton.disabled=false;}
+  }
+  if(mobileMotion){
+    shakeUI.hidden=false;
+    if(!window.isSecureContext){shakeButton.hidden=true;shakeStatus.textContent='Shake requires HTTPS';}
+    else if(!window.DeviceMotionEvent){shakeButton.hidden=true;shakeStatus.textContent='Motion sensor unavailable';}
+    else if(typeof window.DeviceMotionEvent.requestPermission==='function')shakeStatus.textContent='Tap once to allow motion';
+    else setShake(true);
+    shakeButton.addEventListener('click',enableShake);
+  }
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){stopSpray();peaks=0;previousVector=null;lastPeak=-Infinity;lastSample=-Infinity;if(shakeOn)shakeStatus.textContent='Shake your phone to spray';}});
+  function prepareWater(THREE,scene){
+    const geometry=new THREE.BufferGeometry();
+    geometry.setAttribute('position',new THREE.BufferAttribute(new Float32Array(PARTICLE_COUNT*3),3).setUsage(THREE.DynamicDrawUsage));
+    geometry.setAttribute('color',new THREE.BufferAttribute(new Float32Array(PARTICLE_COUNT*3),3).setUsage(THREE.DynamicDrawUsage));
+    const sprite=document.createElement('canvas');sprite.width=sprite.height=64;
+    const c=sprite.getContext('2d'),g=c.createRadialGradient(23,20,1,32,32,30);
+    g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.25,'rgba(218,250,255,.95)');g.addColorStop(.62,'rgba(105,214,255,.55)');g.addColorStop(.86,'rgba(85,177,230,.7)');g.addColorStop(1,'rgba(130,220,255,0)');
+    c.fillStyle=g;c.fillRect(0,0,64,64);const texture=new THREE.CanvasTexture(sprite);texture.colorSpace=THREE.SRGBColorSpace;
+    const material=new THREE.PointsMaterial({size:.088,map:texture,transparent:true,depthWrite:false,vertexColors:true,sizeAttenuation:true,alphaTest:.025,opacity:.95});
+    const points=new THREE.Points(geometry,material);points.frustumCulled=false;points.visible=false;scene.add(points);
+    return {points,geometry,THREE};
+  }
+  function seedParticles(t,live){
+    burstPending=false;burstBackend=live?'3d':'2d';lastPhysics=t;
+    const count=motion.matches?48:PARTICLE_COUNT;
+    const angle=state.roll+manual.rock+shakeFX.rock;
+    // World-space nozzle follows the actual normalized can and its current orientation.
+    const origin=live?three.rotor.localToWorld(new three.water.THREE.Vector3(0,1.56,0)):{x:Math.sin(angle)*1.56,y:Math.cos(angle)*1.56,z:0};
+    for(let i=0;i<count;i++){
+      const a=Math.random()*TAU,r=Math.random()*.065,v=.38+Math.random()*1.10;
+      burstParticles.push({x:origin.x+Math.cos(a)*r,y:origin.y,z:origin.z+Math.sin(a)*r,vx:Math.cos(a)*v,vy:1.65+Math.random()*1.4,vz:Math.sin(a)*v,life:.9+Math.random()*.72,age:0,delay:Math.random()*.19,size:.035+Math.random()*.045});
+    }
+  }
+  function updateWater(t,live){
+    if(!burstAt)return;
+    const elapsed=(t-burstAt)/1000;
+    if(!gs&&!motion.matches){shakeFX.zoom=1-.26*Math.min(1,elapsed/.26)*Math.max(0,Math.min(1,(2.65-elapsed)/.6));shakeFX.up=(1-shakeFX.zoom)*1.08;shakeFX.rock=elapsed<.5?Math.sin(elapsed*55)*.10*(1-elapsed/.5):0;}
+    if(burstPending&&elapsed>=.28)seedParticles(t,live);
+    if(burstBackend && burstBackend!==(live?'3d':'2d')){stopSpray();shakeStatus.textContent='Shake your phone to spray';return;}
+    const dt=lastPhysics?Math.min(.05,Math.max(0,(t-lastPhysics)/1000)):0;lastPhysics=t;
+    if(!burstPending){
+      burstParticles.forEach(p=>{p.age+=dt;if(p.age<p.delay||p.age-p.delay>p.life)return;p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;p.vy-=5.7*dt;p.vx*=Math.exp(-.4*dt);p.vz*=Math.exp(-.4*dt);});
+      if(live){const {geometry,points}=three.water;const pos=geometry.attributes.position,col=geometry.attributes.color;let n=0;
+        burstParticles.forEach(p=>{const age=p.age-p.delay;if(age<0||age>p.life)return;const f=Math.min(1,(p.life-age)/.28);pos.setXYZ(n,p.x,p.y,p.z);col.setXYZ(n,.56*f,.86*f,f);n++;});
+        geometry.setDrawRange(0,n);pos.needsUpdate=true;col.needsUpdate=true;points.visible=n>0;
+      }
+    }
+    if(elapsed>2.75){stopSpray();if(shakeOn)shakeStatus.textContent='Shake your phone to spray';}
+  }
+  function drawPreviewWater(cx,cy,height){
+    if(burstBackend!=='2d')return;const scale=height/3.2;
+    burstParticles.forEach(p=>{const age=p.age-p.delay;if(age<0||age>p.life)return;const x=cx+p.x*scale,y=cy-p.y*scale,r=Math.max(1,p.size*scale);const a=Math.min(1,(p.life-age)/.28);
+      ctx.save();ctx.globalAlpha=a;ctx.strokeStyle='rgba(132,222,255,.58)';ctx.lineWidth=r*.65;ctx.beginPath();ctx.moveTo(x-p.vx*scale*.022,y+p.vy*scale*.022);ctx.lineTo(x,y);ctx.stroke();const g=ctx.createRadialGradient(x-r*.3,y-r*.4,0,x,y,r);g.addColorStop(0,'#ffffff');g.addColorStop(.42,'#c1f1ff');g.addColorStop(1,'rgba(68,177,235,.16)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill();ctx.restore();});
+  }
+
   function resize(){
     const w = Math.max(1,host.clientWidth), h = Math.max(1,host.clientHeight);
     const dpr = Math.min(devicePixelRatio || 1, 2);
@@ -64,19 +193,21 @@
   function initTimeline(){
     if(gs && ST){
       gs.registerPlugin(ST);
+      if(isIOS) ST.config({ignoreMobileResize:true});
       timeline=gs.timeline({paused:true,defaults:{ease:'none'},onUpdate:()=>updateStory(state.progress)});
       timeline.to(state,{yaw:0.85,tilt:0.20,roll:-0.24,zoom:1.07,progress:.18,duration:.18})
         .to(state,{yaw:Math.PI,tilt:0,roll:0,zoom:1.15,focus:.10,progress:.43,duration:.25})
         .to(state,{yaw:Math.PI,tilt:0,roll:0,zoom:1.65,focus:.16,progress:.60,duration:.17,ease:'power2.inOut'})
         .to(state,{progress:.78,duration:.18})
         .to(state,{yaw:TAU,tilt:.12,roll:-.12,zoom:1,focus:0,progress:1,duration:.22,ease:'power1.inOut'});
-      trigger=ST.create({trigger:root,start:'top top',end:()=>'+='+Math.max(1,root.offsetHeight-stage.offsetHeight),animation:timeline,scrub:motion.matches?true:.38,invalidateOnRefresh:true,onUpdate(self){
+      trigger=ST.create({trigger:root,start:'top top',end:()=>'+='+Math.max(1,root.offsetHeight-stage.offsetHeight),animation:timeline,scrub:(isIOS||motion.matches)?true:.38,invalidateOnRefresh:true,onUpdate(self){
+        if(isIOS&&iosPinching)return;
         if(Math.abs(self.progress-lastScroll)>.0015){clearManual();lastScroll=self.progress;}
       }});
     } else {
       // If the local animation files are missing, the same chapter navigation remains usable.
       const frames=[[0,0,.12,-.12,1,0],[.18,.85,.2,-.24,1.07,0],[.43,Math.PI,0,0,1.15,.1],[.60,Math.PI,0,0,1.65,.16],[.78,Math.PI,0,0,1.65,.16],[1,TAU,.12,-.12,1,0]];
-      const onScroll=()=>{const p=clamp((scrollY-root.offsetTop)/Math.max(1,root.offsetHeight-stage.offsetHeight),0,1);if(Math.abs(p-lastScroll)>.0015){clearManual();lastScroll=p;}let i=1;while(i<frames.length-1&&p>frames[i][0])i++;const a=frames[i-1],b=frames[i],t=(p-a[0])/(b[0]-a[0]);['yaw','tilt','roll','zoom','focus'].forEach((k,j)=>state[k]=a[j+1]+(b[j+1]-a[j+1])*t);state.progress=p;updateStory(p);};
+      const onScroll=()=>{if(isIOS&&iosPinching)return;const p=clamp((scrollY-root.offsetTop)/Math.max(1,root.offsetHeight-stage.offsetHeight),0,1);if(Math.abs(p-lastScroll)>.0015){clearManual();lastScroll=p;}let i=1;while(i<frames.length-1&&p>frames[i][0])i++;const a=frames[i-1],b=frames[i],t=(p-a[0])/(b[0]-a[0]);['yaw','tilt','roll','zoom','focus'].forEach((k,j)=>state[k]=a[j+1]+(b[j+1]-a[j+1])*t);state.progress=p;updateStory(p);};
       window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',onScroll);onScroll();
     }
   }
@@ -102,7 +233,7 @@
   $('spin').addEventListener('click',spin);
   $('zoom-in').addEventListener('click',()=>zoomBy(1.22));
   $('zoom-out').addEventListener('click',()=>zoomBy(1/1.22));
-  $('reset').addEventListener('click',()=>scrollToProgress(0));
+  $('reset').addEventListener('click',()=>{stopSpray();if(shakeOn)shakeStatus.textContent='Shake your phone to spray';scrollToProgress(0);});
   chapters.forEach(b=>b.addEventListener('click',()=>scrollToProgress(Number(b.dataset.progress))));
   host.addEventListener('keydown',e=>{
     if(['ArrowLeft','ArrowRight','+','-','Enter',' '].includes(e.key)){e.preventDefault();if(e.key==='ArrowLeft')manual.yaw-=.22;else if(e.key==='ArrowRight')manual.yaw+=.22;else if(e.key==='+')zoomBy(1.2);else if(e.key==='-')zoomBy(1/1.2);else spin();}
@@ -111,6 +242,7 @@
   const pointers=new Map();let moved=false, pinch=0, pinchZoom=1, down=null;
   const distance=()=>{const p=[...pointers.values()];return p.length<2?0:Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);};
   host.addEventListener('pointerdown',e=>{
+    if(isIOS&&e.pointerType==='touch')return;
     if(e.pointerType==='mouse'&&e.button!==0)return;
     pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
     if(pointers.size===1){down={x:e.clientX,y:e.clientY};moved=false;pinch=0;}
@@ -128,15 +260,95 @@
   });
   function release(e){if(!pointers.has(e.pointerId))return;pointers.delete(e.pointerId);if(pointers.size===0){if(e.type==='pointerup'&&!moved)spin();down=null;pinch=0;}else moved=true;}
   host.addEventListener('pointerup',release);host.addEventListener('pointercancel',release);host.addEventListener('lostpointercapture',release);
+  // iOS Safari: own only gestures that start on the model canvas. Native page
+  // scrolling and accessibility zoom remain available outside the canvas.
+  if(isIOS){
+    let mode='idle', startX=0,startY=0,lastX=0,lastY=0,baseDistance=0,baseZoom=1;
+    let pair=[];
+    const cancel=e=>{if(e.cancelable)e.preventDefault();};
+    const getPair=e=>pair.map(id=>Array.from(e.touches).find(t=>t.identifier===id));
+    const separation=(a,b)=>Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);
+    function restoreAnchor(){
+      if(iosPinching&&Math.abs(window.scrollY-iosAnchor)>.5)window.scrollTo({top:iosAnchor,behavior:'instant'});
+    }
+    function unlock(){
+      clearTimeout(iosUnlockTimer);iosUnlockTimer=0;
+      if(!iosPinching)return;
+      restoreAnchor();
+      // Enable without resetting progress or recalculating start/end during a gesture.
+      if(trigger){trigger.enable(false,false);lastScroll=trigger.progress;trigger.update();lastScroll=trigger.progress;}
+      else lastScroll=clamp((scrollY-root.offsetTop)/Math.max(1,root.offsetHeight-stage.offsetHeight),0,1);
+      iosPinching=false;
+    }
+    function lock(e){
+      clearTimeout(iosUnlockTimer);iosUnlockTimer=0;
+      if(!iosPinching){
+        iosAnchor=window.scrollY;iosPinching=true;
+        if(trigger)trigger.disable(false,false);
+        if(zoomTween)zoomTween.kill();
+        // Stop any pending spin at the currently displayed angle, not at zero.
+        if(spinTween)spinTween.kill();manual.yaw+=manual.spin;manual.spin=0;manual.rock=0;
+        peaks=0;previousVector=null;lastPeak=-Infinity;lastSample=-Infinity;
+      }
+      const a=e.touches[0],b=e.touches[1];pair=[a.identifier,b.identifier];
+      baseDistance=Math.max(1,separation(a,b));baseZoom=manual.zoom;mode='pinch';
+    }
+    host.addEventListener('touchstart',e=>{
+      cancel(e);
+      if(e.touches.length>=2){lock(e);return;}
+      if(iosPinching&&iosUnlockTimer)unlock();
+      if(iosPinching)return;
+      const t=e.touches[0];if(!t)return;
+      startX=lastX=t.clientX;startY=lastY=t.clientY;mode='pending';
+    },{passive:false});
+    host.addEventListener('touchmove',e=>{
+      cancel(e);
+      if(e.touches.length>=2){
+        if(mode!=='pinch')lock(e);
+        let [a,b]=getPair(e);if(!a||!b){lock(e);[a,b]=getPair(e);}
+        if(a&&b){const d=separation(a,b);manual.zoom=clamp(baseZoom*d/baseDistance,.65,2.2);}
+        restoreAnchor();return;
+      }
+      // A remaining finger is never a new rotation, page scroll, or tap.
+      if(iosPinching||mode==='pinch'||mode==='blocked')return;
+      const t=e.touches[0];if(!t||mode==='idle')return;
+      const dx=t.clientX-lastX,dy=t.clientY-lastY;
+      const totalX=t.clientX-startX,totalY=t.clientY-startY;
+      if(mode==='pending'&&Math.hypot(totalX,totalY)>7)mode=Math.abs(totalX)>Math.abs(totalY)*1.15?'drag':'scroll';
+      if(mode==='drag')manual.yaw+=dx*.012;
+      else if(mode==='scroll')window.scrollBy({top:-dy,behavior:'instant'});
+      lastX=t.clientX;lastY=t.clientY;
+    },{passive:false});
+    function endTouch(e){
+      cancel(e);
+      if(iosPinching){
+        mode='blocked';pair=[];
+        if(!e.touches.length){mode='idle';restoreAnchor();clearTimeout(iosUnlockTimer);iosUnlockTimer=setTimeout(unlock,120);}
+        return;
+      }
+      if(!e.touches.length){if(mode==='pending'&&e.type==='touchend')spin();mode='idle';}
+    }
+    host.addEventListener('touchend',endTouch,{passive:false});
+    host.addEventListener('touchcancel',endTouch,{passive:false});
+    // Safari's proprietary browser pinch events must not resize the page.
+    ['gesturestart','gesturechange','gestureend'].forEach(type=>host.addEventListener(type,cancel,{passive:false}));
+    window.addEventListener('scroll',restoreAnchor,{passive:true});
+    document.addEventListener('pointerdown',e=>{if(iosUnlockTimer&&!host.contains(e.target))unlock();},{capture:true,passive:true});
+    const abort=()=>{mode='idle';pair=[];unlock();};
+    window.addEventListener('orientationchange',abort);
+    window.addEventListener('pagehide',abort);
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)abort();});
+  }
   // Ctrl/trackpad pinch is an optional direct zoom; normal wheel remains the scroll story.
   host.addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();zoomBy(Math.exp(-e.deltaY*.007));}},{passive:false});
   function previewDraw(t){
     if(!ctx)return;
     const {w,h,dpr}=preview;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
-    const yaw=state.yaw+manual.yaw+manual.spin, angle=state.roll+manual.rock;
-    const z=clamp(state.zoom*manual.zoom,.65,3.1);
+    const yaw=state.yaw+manual.yaw+manual.spin, angle=state.roll+manual.rock+shakeFX.rock;
+    const mix=clamp((1-shakeFX.zoom)/.26,0,1);
+    const z=clamp(state.zoom*manual.zoom*(1-mix)+.74*mix,.65,3.1);
     const height=Math.min(h*.80,w*.93*1.59)*z, width=height/1.59;
-    const cx=w*.5, cy=h*.48+state.focus*height*.31;
+    const cx=w*.5, cy=h*.48+state.focus*height*.31+shakeFX.up*height*.32;
     const left=-width/2, top=-height/2, cap=height*.045;
     ctx.save();ctx.translate(cx,cy);ctx.rotate(angle);
     ctx.shadowBlur=24;ctx.shadowColor='rgba(0,10,30,.4)';ctx.fillStyle='#133650';ctx.beginPath();ctx.roundRect(left,top,width,height,Math.max(1,width*.085));ctx.fill();ctx.shadowBlur=0;
@@ -157,6 +369,7 @@
     ctx.beginPath();ctx.ellipse(0,top+cap*.55,width*.44,cap*.70,0,0,TAU);ctx.fill();ctx.fillRect(-width*.44,top+cap*.3,width*.88,cap*.42);
     ctx.strokeStyle='#526f86';ctx.lineWidth=Math.max(1,width*.009);ctx.beginPath();ctx.ellipse(0,top+cap*.45,width*.30,cap*.43,0,0,TAU);ctx.stroke();ctx.beginPath();ctx.ellipse(0,top+cap*.4,width*.115,cap*.24,0,0,TAU);ctx.stroke();
     ctx.fillStyle=silver;ctx.beginPath();ctx.ellipse(0,top+height-cap*.35,width*.435,cap*.48,0,0,TAU);ctx.fill();ctx.restore();
+    drawPreviewWater(cx,cy,height);
   }
   async function setupThree(){
     let renderer, environment, pmrem;
@@ -182,7 +395,8 @@
       panel(-5,2,2,.15,8,3,0xf1f9ff);panel(5,1,3,.15,7,2,0xc3e7ff);panel(0,6,0,7,.15,5,0xffffff);panel(0,1,-6,5,7,.15,0x87b9ff);
       pmrem=new THREE.PMREMGenerator(renderer);environment=pmrem.fromScene(studio,.04);scene.environment=environment.texture;pmrem.dispose();studio.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose();}});
       object.traverse(o=>{if(o.isMesh){const mats=Array.isArray(o.material)?o.material:[o.material];mats.forEach(m=>{if(m.map){m.map.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());m.map.needsUpdate=true;}m.envMapIntensity=1;});}});
-      three={renderer,scene,camera,rotor,environment};
+      const water=prepareWater(THREE,scene);
+      three={renderer,scene,camera,rotor,environment,water};
       renderer.domElement.setAttribute('aria-hidden','true');host.appendChild(renderer.domElement);
       renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();three=null;renderer.domElement.remove();fallback.hidden=false;status.textContent='2D PREVIEW / GPU LOST';});
       fallback.hidden=true;status.textContent='LIVE 3D / READY';resize();
@@ -197,21 +411,22 @@
     if(three){
       const {renderer,scene,camera,rotor}=three;
       const breathe=motion.matches?0:Math.sin(t*.0017)*.025*(1-Math.min(1,(state.zoom-1)));
-      rotor.rotation.set(state.tilt+manual.pitch,state.yaw+manual.yaw+manual.spin,state.roll+manual.rock,'YXZ');
+      rotor.rotation.set(state.tilt+manual.pitch,state.yaw+manual.yaw+manual.spin,state.roll+manual.rock+shakeFX.rock,'YXZ');
       rotor.position.y=breathe;
       const aspect=camera.aspect||1, half=Math.PI*camera.fov/360;
       // Fit the full object on narrow mobile screens; close-up deliberately fills the canvas.
       const full=Math.max(1.74/Math.tan(half),1.12/Math.tan(half)/aspect)+.72;
-      const factor=clamp(state.zoom*manual.zoom,.65,3.0);
+      const mix=clamp((1-shakeFX.zoom)/.26,0,1);
+      const factor=clamp(state.zoom*manual.zoom*(1-mix)+.74*mix,.65,3.0);
       const distance=1.05+(full-1.05)/factor;
-      const focus=state.focus;
+      const focus=state.focus*(1-mix)+shakeFX.up;
       camera.position.set(0,focus+.11/Math.max(1,factor),Math.max(1.45,distance));camera.lookAt(0,focus,0);
-      renderer.render(scene,camera);
-    }else previewDraw(t);
+      rotor.updateMatrixWorld(true);updateWater(t,true);renderer.render(scene,camera);
+    }else {updateWater(t,false);previewDraw(t);}
     product.style.setProperty('--closeup',String(state.zoom));
   }
-  new IntersectionObserver(entries=>{active=entries[0].isIntersecting;}).observe(stage);
+  new IntersectionObserver(entries=>{active=entries[0].isIntersecting;if(!active){stopSpray();if(shakeOn)shakeStatus.textContent='Shake your phone to spray';}}).observe(stage);
   requestAnimationFrame(frame);
-  window.addEventListener('load',()=>{resize();if(ST)ST.refresh();});
+  window.addEventListener('load',()=>{resize();if(ST&&!(isIOS&&iosPinching))ST.refresh();});
   window.addEventListener('orientationchange',()=>setTimeout(()=>{resize();if(ST)ST.refresh();},180));
 })();

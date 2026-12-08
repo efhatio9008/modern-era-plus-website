@@ -5,3 +5,9 @@
 @media(max-height:680px) and (orientation:portrait){.stage{gap:6px}.content{gap:7px}.story h1{font-size:29px}.story p{font-size:11px;min-height:0}.sequence{margin-top:5px}.product{gap:4px}.controls button{min-height:32px}.product-caption{padding-top:5px}.hint{font-size:8px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 .canvas-host canvas[hidden]{display:none!important}
+
+/* V1.1: mobile motion permission, not a spray trigger. */
+.hint-area{min-width:0;z-index:2}.shake-hint{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin:4px 0 0;color:#aee5fc;font-size:10px;line-height:1.3;text-align:center}.shake-hint[hidden]{display:none!important}.shake-hint button{font-size:10px;font-weight:700;padding:3px 9px;min-height:26px;color:#c4f1ff;background:rgba(27,87,123,.55)}.shake-hint button[hidden]{display:none!important}.shake-hint button[aria-pressed=true]{border-color:#75d7ef}.shake-hint button:disabled{cursor:default;opacity:.7}@media(max-height:560px){.shake-hint{font-size:8px;margin-top:2px}.shake-hint button{font-size:8px;min-height:20px;padding:2px 7px}}
+
+/* V1.2 iOS model canvas only: browser gestures are separated from model zoom. */
+.ios-gestures .canvas-host,.ios-gestures .canvas-host canvas{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
