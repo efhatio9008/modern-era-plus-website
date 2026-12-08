@@ -1,4 +1,4 @@
-/* Modern Era Plus | Hero Reveal + Tap Bounce V1.2 | no text splitting or moving overlays */
+/* Modern Era Plus | Hero Reveal + Kinetic Type V1.3 */
 .mep-hero-motion {
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
@@ -10,4 +10,21 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .mep-hero-motion { cursor: auto; }
+}
+
+/* Temporary measured overlay: no layout participation, no interaction. */
+.mep-kinetic-layer {
+  position: fixed; z-index: 20; pointer-events: none; overflow: hidden;
+  isolation: isolate; user-select: none;
+}
+.mep-kinetic-slot {
+  position: absolute; display: block; overflow: hidden; perspective: 360px;
+}
+.mep-kinetic-atom {
+  position: absolute; display: block; left: 0; width: max-content;
+  white-space: pre; transform-origin: center center;
+  will-change: transform, opacity;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mep-kinetic-layer { display: none; }
 }

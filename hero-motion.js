@@ -1,6 +1,6 @@
-/* Modern Era Plus | Hero Reveal + Tap Bounce V1.2
- * Entry reveals remain unchanged. Manual click/tap moves the entire
- * original text block vertically, without splitting, rotation or scaling.
+/* Modern Era Plus | Hero Reveal + Kinetic Type V1.3
+ * Entry reveals remain unchanged. Click/tap temporarily separates
+ * letters and words into measured visual fragments, then reassembles them.
  * GSAP + native click/tap, with Web Animations fallback.
  */
 (() => {
@@ -33,6 +33,8 @@
     clearTimeout(active.timer);
     if (active.timeline) active.timeline.kill();
     if (active.animation) active.animation.cancel();
+    if (active.animations) active.animations.forEach(a => a.cancel());
+    if (active.layer) active.layer.remove();
     // Restore only the animated properties, not unrelated inline styles.
     if (active.saved) for (const [name, value, priority] of active.saved) {
       if (value) el.style.setProperty(name, value, priority);
@@ -85,65 +87,139 @@
     }
   }
 
-  // Bounce the intact block. Vertical motion only; no letter overlap,
-  // line wrapping, layout shifts, opacity changes or model interactions.
+  // Click-only kinetic type. Measure the live text instead of wrapping or
+  // rewriting it: original spacing, links, dynamic service IDs and layout stay intact.
+  // Headings split into graphemes; longer descriptions into words.
+  function fragments(el) {
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    const result = [];
+    const heading = el.tagName === 'H1';
+    const segmenter = heading && typeof Intl.Segmenter === 'function'
+      ? new Intl.Segmenter(undefined, {granularity:'grapheme'}) : null;
+    const range = document.createRange();
+    let node;
+    while ((node = walker.nextNode())) {
+      const text = node.nodeValue;
+      if (!text.trim()) continue;
+      const style = getComputedStyle(node.parentElement);
+      if (style.visibility === 'hidden' || style.display === 'none') continue;
+      let parts;
+      if (segmenter) parts = Array.from(segmenter.segment(text), p => [p.segment,p.index]);
+      else if (heading) {
+        let index = 0;
+        parts = Array.from(text, s => { const p = [s,index]; index += s.length; return p; });
+      } else parts = Array.from(text.matchAll(/\S+/gu), m => [m[0],m.index]);
+      for (const [part,index] of parts) {
+        if (!part.trim()) continue;
+        range.setStart(node,index); range.setEnd(node,index+part.length);
+        const boxes = Array.from(range.getClientRects()).filter(r => r.width > 0 && r.height > 0);
+        // Do not approximate a word split across two lines. Use graphemes instead.
+        if (boxes.length > 1) {
+          let pos = index;
+          for (const ch of Array.from(part)) {
+            range.setStart(node,pos); pos += ch.length; range.setEnd(node,pos);
+            const r = range.getBoundingClientRect();
+            if (r.width > 0 && r.height > 0) result.push({text:ch,rect:r,style});
+          }
+        } else if (boxes.length === 1) result.push({text:part,rect:boxes[0],style});
+      }
+    }
+    return result;
+  }
+
   function bounce(el) {
     if (reduced.matches || !el.isConnected) return;
+    if (el.querySelector('a,button,input,textarea,select,[contenteditable="true"]')) return;
     if (observer) observer.unobserve(el);
     if (bouncing) stop(bouncing);
     stop(el);
     if (!isGsap() && typeof el.animate !== 'function') return;
-    const computed = getComputedStyle(el);
-    if (Number(computed.opacity) <= 0) return;
+    const opacity = Number(getComputedStyle(el).opacity);
+    if (!Number.isFinite(opacity) || opacity <= 0) return;
+    const pieces = fragments(el);
+    if (!pieces.length || pieces.length > 400) return;
     const rect = el.getBoundingClientRect();
-    // Bound the jump by the available space above the block. Keep a
-    // small separation from the preceding visible sibling.
-    let gap = Infinity;
-    let previous = el.previousElementSibling;
-    while (previous) {
-      const box = previous.getBoundingClientRect();
-      if (box.width && box.height && getComputedStyle(previous).visibility !== 'hidden') {
-        gap = rect.top - box.bottom;
-        break;
-      }
-      previous = previous.previousElementSibling;
-    }
     const mobile = window.matchMedia('(max-width: 767px)').matches;
-    const desired = el.tagName === 'H1' ? (mobile ? 9 : 12) : (mobile ? 6 : 8);
-    const height = Math.max(0, Math.min(desired, gap - 2));
-    if (height < 1) return;
-    const base = computed.transform === 'none' ? '' : ' ' + computed.transform;
-    const transformAt = y => `translateY(${y}px)${base}`;
-    const active = {timer: null, timeline: null, animation: null, saved: null};
-    running.set(el, active);
-    bouncing = el;
-    const complete = () => { if (running.get(el) === active) stop(el); };
-    active.timer = setTimeout(complete, 1500);
+    const layer = document.createElement('div');
+    layer.className = 'mep-kinetic-layer';
+    layer.setAttribute('aria-hidden','true');
+    layer.style.opacity = String(opacity);
+    // The existing site applies html { zoom: .75 }. DOM Range returns
+    // viewport coordinates, whereas fixed CSS offsets use unzoomed units.
+    // Calibrate with the actual overlay rather than assuming a screen size.
+    Object.assign(layer.style,{left:'0px',top:'0px',width:'100px',height:'100px',visibility:'hidden'});
+    document.body.appendChild(layer);
+    const probe = layer.getBoundingClientRect();
+    const zoom = probe.width/100 || 1;
+    layer.remove();
+    layer.style.removeProperty('visibility');
+    const px = n => (n/zoom)+'px';
+    // Keep the animation within the clicked text region, not neighbouring
+    // content or the offshore viewer. The overlay never participates in layout.
+    const top = Math.min(rect.top, ...pieces.map(p=>p.rect.top));
+    const bottom = Math.max(rect.bottom, ...pieces.map(p=>p.rect.bottom));
+    Object.assign(layer.style,{left:px(rect.left-probe.left),top:px(top-probe.top),width:px(rect.width),height:px(bottom-top)});
+    const atoms = [];
+    for (let i=0;i<pieces.length;i++) {
+      const {text,rect:r,style} = pieces[i];
+      const slot = document.createElement('span');
+      slot.className = 'mep-kinetic-slot';
+      // Non-overlapping horizontal slots; separate rows may use their own
+      // line space. Shrink + flip inside each slot, never drift into next word.
+      const neighbors = pieces.filter(p=>Math.abs(p.rect.top-r.top)<3 && p.rect.left>r.left+.1);
+      const nextLeft = Math.min(Infinity,...neighbors.map(p=>p.rect.left));
+      const width = Math.max(1,Math.min(r.width,nextLeft-r.left));
+      const font = parseFloat(style.fontSize) || 16;
+      const line = parseFloat(style.lineHeight) || font*1.15;
+      const pad = Math.max(0,Math.min((line-r.height/zoom)/2,font*.16));
+      Object.assign(slot.style,{left:px(r.left-rect.left),top:px(r.top-top-pad*zoom),width:px(width),height:px(r.height+2*pad*zoom)});
+      const atom = document.createElement('span');
+      atom.className = 'mep-kinetic-atom'; atom.textContent = text;
+      Object.assign(atom.style,{top:pad+'px',height:px(r.height),lineHeight:px(r.height),
+        fontFamily:style.fontFamily,fontSize:style.fontSize,fontWeight:style.fontWeight,
+        fontStyle:style.fontStyle,fontStretch:style.fontStretch,letterSpacing:style.letterSpacing,
+        fontVariant:style.fontVariant,textTransform:style.textTransform,color:style.color,
+        textShadow:style.textShadow});
+      slot.appendChild(atom); layer.appendChild(slot);
+      // Alternating up/down, 3D shutter and contraction create a separated
+      // look without enlarging pieces or pushing words into one another.
+      const sign = i%2 ? -1 : 1;
+      const scale = el.tagName==='H1'?.64:.75;
+      const y = sign * Math.max(0,Math.min(mobile?12:19,font*.29,r.height/zoom*(1-scale)/2+pad-1));
+      const twist = sign*(i%3===0?67:49);
+      atoms.push({el:atom,y,twist,scale,delay:Math.min(.28,i*.012)});
+    }
+    const active = {timer:null,timeline:null,animation:null,animations:[],layer,
+      saved:[['opacity',el.style.getPropertyValue('opacity'),el.style.getPropertyPriority('opacity')]]};
+    running.set(el,active); bouncing=el;
+    const complete = () => { if (running.get(el)===active) stop(el); };
+    active.timer=setTimeout(complete,1800);
     try {
+      document.body.appendChild(layer);
       el.classList.add('mep-hero-playing');
+      // Keep the original in layout and accessible; pointer/keyboard events
+      // continue to work on it, even during the temporary visual overlay.
+      el.style.setProperty('opacity','0','important');
       if (isGsap()) {
-        active.saved = [['transform', el.style.getPropertyValue('transform'), el.style.getPropertyPriority('transform')]];
-        const motion = {y: 0};
-        const paint = () => { el.style.transform = transformAt(motion.y); };
-        const tl = window.gsap.timeline({onComplete: complete});
-        active.timeline = tl;
-        tl.to(motion, {y: -height, duration: .18, ease: 'power2.out', onUpdate: paint})
-          .to(motion, {y: 0, duration: .20, ease: 'power2.in', onUpdate: paint})
-          .to(motion, {y: -height * .28, duration: .12, ease: 'power1.out', onUpdate: paint})
-          .to(motion, {y: 0, duration: .16, ease: 'power2.inOut', onUpdate: paint});
+        const tl=window.gsap.timeline({onComplete:complete}); active.timeline=tl;
+        for (const a of atoms) {
+          tl.fromTo(a.el,{y:0,rotationY:0,scale:1,opacity:1},
+            {y:a.y,rotationY:a.twist,scale:a.scale,opacity:.78,duration:.23,ease:'power3.out'},a.delay)
+            .to(a.el,{y:-a.y*.22,rotationY:-a.twist*.30,scale:.92,opacity:.9,duration:.24,ease:'power2.inOut'},a.delay+.23)
+            .to(a.el,{y:0,rotationY:0,scale:1,opacity:1,duration:.32,ease:'power3.out'},a.delay+.47);
+        }
       } else {
-        active.animation = el.animate([
-          {transform: transformAt(0), offset: 0, easing: 'ease-out'},
-          {transform: transformAt(-height), offset: .18/.66, easing: 'ease-in'},
-          {transform: transformAt(0), offset: .38/.66, easing: 'ease-out'},
-          {transform: transformAt(-height*.28), offset: .50/.66, easing: 'ease-in-out'},
-          {transform: transformAt(0), offset: 1}
-        ], {duration: 660, fill: 'both'});
-        active.animation.finished.then(complete, () => {});
+        const transform=(y,r,s)=>`translateY(${y}px) rotateY(${r}deg) scale(${s})`;
+        for (const a of atoms) active.animations.push(a.el.animate([
+          {transform:transform(0,0,1),opacity:1,offset:0,easing:'ease-out'},
+          {transform:transform(a.y,a.twist,a.scale),opacity:.78,offset:.23/.79,easing:'ease-in-out'},
+          {transform:transform(-a.y*.22,-a.twist*.30,.92),opacity:.9,offset:.47/.79,easing:'ease-out'},
+          {transform:transform(0,0,1),opacity:1,offset:1}
+        ],{duration:790,delay:a.delay*1000,fill:'both'}));
+        Promise.all(active.animations.map(a=>a.finished)).then(complete,()=>{});
       }
     } catch (error) {
-      stop(el);
-      console.warn('[MEP hero bounce] Original text retained.', error);
+      stop(el); console.warn('[MEP kinetic type] Original text retained.',error);
     }
   }
 
@@ -196,6 +272,7 @@
       setTimeout(ready, 900);
     }
     window.addEventListener('resize', stopAll, {passive:true});
+    window.addEventListener('scroll', () => { if (bouncing) stop(bouncing); }, {passive:true,capture:true});
     window.addEventListener('pagehide', stopAll);
     const onReduced = () => {
       stopAll();
