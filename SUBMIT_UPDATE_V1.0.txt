@@ -1,0 +1,25 @@
+MODERN ERA PLUS / MODELERA - SUBMIT EXPERIENCE V1.0
+
+INSTALL
+1. Back up your existing full website folder.
+2. Extract this patch ZIP.
+3. Merge its files and subfolders into the EXISTING website root (the folder containing index.html). Replace contact.html when prompted. Do NOT replace the entire website folder or delete existing assets.
+4. Run your existing Start Website script or use an HTTP server, then open contact.html. The new Submit link sits immediately below Send a career enquiry. No top navigation changes.
+5. Upload the same files, with their paths preserved, to GitHub Pages when ready. Internet access is required for Three.js (same CDN/version as the existing site). GSAP 3.15.1 and ScrollTrigger are served locally from libraries/gsap.
+
+FEATURES
+- Scroll through four chapters: opening, movement, original printed company profile close-up, final perspective.
+- Spin the can or tap the model; drag horizontally to rotate. Use + / - to zoom or two-finger pinch where supported. Normal vertical scroll controls the chapter. Reset goes to the start. No water spray.
+- 2D label preview is shown if WebGL or Three.js cannot load. LIVE 3D / READY indicates the actual GLB renderer is active.
+- Submit is unlisted in the navigation and requests no indexing. It is not a private or password-protected page.
+
+PATCH FILES
+contact.html (only existing website file modified)
+submit.html, submit.css, submit.js
+libraries/gsap/gsap.min.js, libraries/gsap/ScrollTrigger.min.js (original user-supplied distribution files; license notices preserved)
+assets/models/modern.glb (original user-supplied model, unchanged)
+assets/models/modern-label-preview.jpg (extracted original embedded label, 2D fallback)
+SUBMIT_UPDATE_V1.0.txt
+
+TEST SCOPE
+Actual local GSAP/ScrollTrigger with inlined test resources in Chromium: 1920x1080, 1366x768, 390x844, 360x800, and 844x390. Chapter navigation, spin, zoom, reset, layout, and contact link font-size equality checked. Mobile touch path exercised in Chromium simulation. JavaScript syntax checked. The environment blocks URL navigation and external CDN access; the real Three.js/WebGL renderer, deployed HTTP loading, iOS Safari and Android physical devices remain to be verified on your computer/phones. Original large files were intentionally omitted by user; this patch does not delete or replace them.
