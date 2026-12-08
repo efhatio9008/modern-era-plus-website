@@ -14,8 +14,14 @@
   // iPadOS may report a desktop Mac user agent. Only Apple touch devices use this path.
   const isIOS = /iPad|iPhone|iPod/i.test(navigator.userAgent) ||
     (/Mac/i.test(navigator.platform || '') && navigator.maxTouchPoints > 1);
-  let iosPinching=false, iosAnchor=0, iosUnlockTimer=0;
+  const mobileGestures=isIOS || /Android/i.test(navigator.userAgent);
+  let gestureLocked=false, gestureAnchor=0, gestureUnlockTimer=0;
   if(isIOS) root.classList.add('ios-gestures');
+  if(mobileGestures){
+    root.classList.add('mobile-model');
+    host.setAttribute('aria-label','Interactive MODELERA can. Drag up, down, left or right to rotate; pinch to zoom; tap to spin. Scroll outside the model.');
+    hint.textContent='Drag in any direction · Pinch to zoom · Scroll outside';
+  }
   const state = {yaw:0, tilt:0.12, roll:-0.12, zoom:1, focus:0, progress:0};
   const manual = {yaw:0, pitch:0, zoom:1, spin:0, rock:0};
   let phase = -1, timeline, trigger, spinTween, zoomTween, copyTween;
@@ -48,7 +54,7 @@
     }
   }
   function motionEvent(e){
-    if(!shakeOn||document.hidden||!active||(isIOS&&iosPinching))return;
+    if(!shakeOn||document.hidden||!active||gestureLocked)return;
     const valid=v=>v&&[v.x,v.y,v.z].every(n=>typeof n==='number'&&Number.isFinite(n));
     let v=e.acceleration, magnitude;
     const now=performance.now();
@@ -193,21 +199,21 @@
   function initTimeline(){
     if(gs && ST){
       gs.registerPlugin(ST);
-      if(isIOS) ST.config({ignoreMobileResize:true});
+      if(mobileGestures) ST.config({ignoreMobileResize:true});
       timeline=gs.timeline({paused:true,defaults:{ease:'none'},onUpdate:()=>updateStory(state.progress)});
       timeline.to(state,{yaw:0.85,tilt:0.20,roll:-0.24,zoom:1.07,progress:.18,duration:.18})
         .to(state,{yaw:Math.PI,tilt:0,roll:0,zoom:1.15,focus:.10,progress:.43,duration:.25})
         .to(state,{yaw:Math.PI,tilt:0,roll:0,zoom:1.65,focus:.16,progress:.60,duration:.17,ease:'power2.inOut'})
         .to(state,{progress:.78,duration:.18})
         .to(state,{yaw:TAU,tilt:.12,roll:-.12,zoom:1,focus:0,progress:1,duration:.22,ease:'power1.inOut'});
-      trigger=ST.create({trigger:root,start:'top top',end:()=>'+='+Math.max(1,root.offsetHeight-stage.offsetHeight),animation:timeline,scrub:(isIOS||motion.matches)?true:.38,invalidateOnRefresh:true,onUpdate(self){
-        if(isIOS&&iosPinching)return;
+      trigger=ST.create({trigger:root,start:'top top',end:()=>'+='+Math.max(1,root.offsetHeight-stage.offsetHeight),animation:timeline,scrub:(mobileGestures||motion.matches)?true:.38,invalidateOnRefresh:true,onUpdate(self){
+        if(gestureLocked)return;
         if(Math.abs(self.progress-lastScroll)>.0015){clearManual();lastScroll=self.progress;}
       }});
     } else {
       // If the local animation files are missing, the same chapter navigation remains usable.
       const frames=[[0,0,.12,-.12,1,0],[.18,.85,.2,-.24,1.07,0],[.43,Math.PI,0,0,1.15,.1],[.60,Math.PI,0,0,1.65,.16],[.78,Math.PI,0,0,1.65,.16],[1,TAU,.12,-.12,1,0]];
-      const onScroll=()=>{if(isIOS&&iosPinching)return;const p=clamp((scrollY-root.offsetTop)/Math.max(1,root.offsetHeight-stage.offsetHeight),0,1);if(Math.abs(p-lastScroll)>.0015){clearManual();lastScroll=p;}let i=1;while(i<frames.length-1&&p>frames[i][0])i++;const a=frames[i-1],b=frames[i],t=(p-a[0])/(b[0]-a[0]);['yaw','tilt','roll','zoom','focus'].forEach((k,j)=>state[k]=a[j+1]+(b[j+1]-a[j+1])*t);state.progress=p;updateStory(p);};
+      const onScroll=()=>{if(gestureLocked)return;const p=clamp((scrollY-root.offsetTop)/Math.max(1,root.offsetHeight-stage.offsetHeight),0,1);if(Math.abs(p-lastScroll)>.0015){clearManual();lastScroll=p;}let i=1;while(i<frames.length-1&&p>frames[i][0])i++;const a=frames[i-1],b=frames[i],t=(p-a[0])/(b[0]-a[0]);['yaw','tilt','roll','zoom','focus'].forEach((k,j)=>state[k]=a[j+1]+(b[j+1]-a[j+1])*t);state.progress=p;updateStory(p);};
       window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',onScroll);onScroll();
     }
   }
@@ -242,7 +248,7 @@
   const pointers=new Map();let moved=false, pinch=0, pinchZoom=1, down=null;
   const distance=()=>{const p=[...pointers.values()];return p.length<2?0:Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);};
   host.addEventListener('pointerdown',e=>{
-    if(isIOS&&e.pointerType==='touch')return;
+    if(mobileGestures&&e.pointerType==='touch')return;
     if(e.pointerType==='mouse'&&e.button!==0)return;
     pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
     if(pointers.size===1){down={x:e.clientX,y:e.clientY};moved=false;pinch=0;}
@@ -260,80 +266,82 @@
   });
   function release(e){if(!pointers.has(e.pointerId))return;pointers.delete(e.pointerId);if(pointers.size===0){if(e.type==='pointerup'&&!moved)spin();down=null;pinch=0;}else moved=true;}
   host.addEventListener('pointerup',release);host.addEventListener('pointercancel',release);host.addEventListener('lostpointercapture',release);
-  // iOS Safari: own only gestures that start on the model canvas. Native page
-  // scrolling and accessibility zoom remain available outside the canvas.
-  if(isIOS){
+  // V1.3: touch gestures are confined to the model on iOS and Android.
+  // Preserve the V1.2 iOS anchor and remaining-finger guard; use them for drag too.
+  // The mouse path and normal page scrolling outside the model are unchanged.
+  if(mobileGestures){
     let mode='idle', startX=0,startY=0,lastX=0,lastY=0,baseDistance=0,baseZoom=1;
     let pair=[];
     const cancel=e=>{if(e.cancelable)e.preventDefault();};
     const getPair=e=>pair.map(id=>Array.from(e.touches).find(t=>t.identifier===id));
     const separation=(a,b)=>Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);
     function restoreAnchor(){
-      if(iosPinching&&Math.abs(window.scrollY-iosAnchor)>.5)window.scrollTo({top:iosAnchor,behavior:'instant'});
+      if(gestureLocked&&Math.abs(window.scrollY-gestureAnchor)>.5)window.scrollTo({top:gestureAnchor,behavior:'instant'});
     }
     function unlock(){
-      clearTimeout(iosUnlockTimer);iosUnlockTimer=0;
-      if(!iosPinching)return;
+      clearTimeout(gestureUnlockTimer);gestureUnlockTimer=0;
+      if(!gestureLocked)return;
       restoreAnchor();
-      // Enable without resetting progress or recalculating start/end during a gesture.
       if(trigger){trigger.enable(false,false);lastScroll=trigger.progress;trigger.update();lastScroll=trigger.progress;}
       else lastScroll=clamp((scrollY-root.offsetTop)/Math.max(1,root.offsetHeight-stage.offsetHeight),0,1);
-      iosPinching=false;
+      gestureLocked=false;
     }
-    function lock(e){
-      clearTimeout(iosUnlockTimer);iosUnlockTimer=0;
-      if(!iosPinching){
-        iosAnchor=window.scrollY;iosPinching=true;
-        if(trigger)trigger.disable(false,false);
-        if(zoomTween)zoomTween.kill();
-        // Stop any pending spin at the currently displayed angle, not at zero.
-        if(spinTween)spinTween.kill();manual.yaw+=manual.spin;manual.spin=0;manual.rock=0;
-        peaks=0;previousVector=null;lastPeak=-Infinity;lastSample=-Infinity;
-      }
+    function lockView(){
+      clearTimeout(gestureUnlockTimer);gestureUnlockTimer=0;
+      if(gestureLocked)return;
+      gestureAnchor=window.scrollY;gestureLocked=true;
+      // Stop any in-flight smooth scroll at the displayed chapter.
+      window.scrollTo({top:gestureAnchor,behavior:'instant'});
+      if(trigger)trigger.disable(false,false);
+      if(zoomTween)zoomTween.kill();
+      if(spinTween)spinTween.kill();manual.yaw+=manual.spin;manual.spin=0;manual.rock=0;
+      peaks=0;previousVector=null;lastPeak=-Infinity;lastSample=-Infinity;
+    }
+    function lockPinch(e){
+      lockView();
       const a=e.touches[0],b=e.touches[1];pair=[a.identifier,b.identifier];
       baseDistance=Math.max(1,separation(a,b));baseZoom=manual.zoom;mode='pinch';
     }
     host.addEventListener('touchstart',e=>{
       cancel(e);
-      if(e.touches.length>=2){lock(e);return;}
-      if(iosPinching&&iosUnlockTimer)unlock();
-      if(iosPinching)return;
+      if(e.touches.length>=2){lockPinch(e);return;}
+      if(gestureLocked&&gestureUnlockTimer)unlock();
+      if(gestureLocked)return;
       const t=e.touches[0];if(!t)return;
-      startX=lastX=t.clientX;startY=lastY=t.clientY;mode='pending';
+      lockView();startX=lastX=t.clientX;startY=lastY=t.clientY;mode='pending';
     },{passive:false});
     host.addEventListener('touchmove',e=>{
       cancel(e);
       if(e.touches.length>=2){
-        if(mode!=='pinch')lock(e);
-        let [a,b]=getPair(e);if(!a||!b){lock(e);[a,b]=getPair(e);}
+        if(mode!=='pinch')lockPinch(e);
+        let [a,b]=getPair(e);if(!a||!b){lockPinch(e);[a,b]=getPair(e);}
         if(a&&b){const d=separation(a,b);manual.zoom=clamp(baseZoom*d/baseDistance,.65,2.2);}
         restoreAnchor();return;
       }
-      // A remaining finger is never a new rotation, page scroll, or tap.
-      if(iosPinching||mode==='pinch'||mode==='blocked')return;
+      // After pinch, never interpret a remaining finger as drag or tap.
+      if(mode==='pinch'||mode==='blocked')return;
       const t=e.touches[0];if(!t||mode==='idle')return;
       const dx=t.clientX-lastX,dy=t.clientY-lastY;
-      const totalX=t.clientX-startX,totalY=t.clientY-startY;
-      if(mode==='pending'&&Math.hypot(totalX,totalY)>7)mode=Math.abs(totalX)>Math.abs(totalY)*1.15?'drag':'scroll';
-      if(mode==='drag')manual.yaw+=dx*.012;
-      else if(mode==='scroll')window.scrollBy({top:-dy,behavior:'instant'});
-      lastX=t.clientX;lastY=t.clientY;
+      if(mode==='pending'&&Math.hypot(t.clientX-startX,t.clientY-startY)>7)mode='drag';
+      if(mode==='drag'){
+        manual.yaw+=dx*.012;
+        manual.pitch=clamp(manual.pitch+dy*.007,-.55,.55);
+      }
+      lastX=t.clientX;lastY=t.clientY;restoreAnchor();
     },{passive:false});
     function endTouch(e){
       cancel(e);
-      if(iosPinching){
-        mode='blocked';pair=[];
-        if(!e.touches.length){mode='idle';restoreAnchor();clearTimeout(iosUnlockTimer);iosUnlockTimer=setTimeout(unlock,120);}
-        return;
-      }
-      if(!e.touches.length){if(mode==='pending'&&e.type==='touchend')spin();mode='idle';}
+      if(e.touches.length){mode='blocked';pair=[];return;}
+      const tap=mode==='pending'&&e.type==='touchend';
+      mode='idle';pair=[];restoreAnchor();clearTimeout(gestureUnlockTimer);
+      if(gestureLocked)gestureUnlockTimer=setTimeout(unlock,120);
+      if(tap)spin();
     }
     host.addEventListener('touchend',endTouch,{passive:false});
     host.addEventListener('touchcancel',endTouch,{passive:false});
-    // Safari's proprietary browser pinch events must not resize the page.
     ['gesturestart','gesturechange','gestureend'].forEach(type=>host.addEventListener(type,cancel,{passive:false}));
     window.addEventListener('scroll',restoreAnchor,{passive:true});
-    document.addEventListener('pointerdown',e=>{if(iosUnlockTimer&&!host.contains(e.target))unlock();},{capture:true,passive:true});
+    document.addEventListener('pointerdown',e=>{if(gestureUnlockTimer&&!host.contains(e.target))unlock();},{capture:true,passive:true});
     const abort=()=>{mode='idle';pair=[];unlock();};
     window.addEventListener('orientationchange',abort);
     window.addEventListener('pagehide',abort);
@@ -350,7 +358,7 @@
     const height=Math.min(h*.80,w*.93*1.59)*z, width=height/1.59;
     const cx=w*.5, cy=h*.48+state.focus*height*.31+shakeFX.up*height*.32;
     const left=-width/2, top=-height/2, cap=height*.045;
-    ctx.save();ctx.translate(cx,cy);ctx.rotate(angle);
+    ctx.save();ctx.translate(cx,cy);ctx.rotate(angle);if(mobileGestures)ctx.scale(1,Math.cos(manual.pitch));
     ctx.shadowBlur=24;ctx.shadowColor='rgba(0,10,30,.4)';ctx.fillStyle='#133650';ctx.beginPath();ctx.roundRect(left,top,width,height,Math.max(1,width*.085));ctx.fill();ctx.shadowBlur=0;
     ctx.save();ctx.beginPath();ctx.roundRect(left,top+cap*.7,width,height-cap*1.4,width*.07);ctx.clip();
     if(label.complete&&label.naturalWidth){
@@ -400,7 +408,7 @@
       renderer.domElement.setAttribute('aria-hidden','true');host.appendChild(renderer.domElement);
       renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();three=null;renderer.domElement.remove();fallback.hidden=false;status.textContent='2D PREVIEW / GPU LOST';});
       fallback.hidden=true;status.textContent='LIVE 3D / READY';resize();
-    }catch(e){console.warn('MODELERA: 3D unavailable, showing label preview.',e);if(renderer){renderer.domElement.remove();renderer.dispose();}three=null;fallback.hidden=false;status.textContent='2D PREVIEW / 3D UNAVAILABLE';hint.textContent='Scroll to explore the label · Drag or tap · 3D requires WebGL and network access';}
+    }catch(e){console.warn('MODELERA: 3D unavailable, showing label preview.',e);if(renderer){renderer.domElement.remove();renderer.dispose();}three=null;fallback.hidden=false;status.textContent='2D PREVIEW / 3D UNAVAILABLE';hint.textContent=mobileGestures?'Drag / pinch · Scroll outside · Preview mode':'Scroll to explore the label · Drag or tap · 3D requires WebGL and network access';}
   }
   // Keep the preview visible during loading, even on slow connections.
   status.textContent='LOADING LIVE 3D';setupThree();
@@ -427,6 +435,6 @@
   }
   new IntersectionObserver(entries=>{active=entries[0].isIntersecting;if(!active){stopSpray();if(shakeOn)shakeStatus.textContent='Shake your phone to spray';}}).observe(stage);
   requestAnimationFrame(frame);
-  window.addEventListener('load',()=>{resize();if(ST&&!(isIOS&&iosPinching))ST.refresh();});
+  window.addEventListener('load',()=>{resize();if(ST&&!gestureLocked)ST.refresh();});
   window.addEventListener('orientationchange',()=>setTimeout(()=>{resize();if(ST)ST.refresh();},180));
 })();

@@ -11,3 +11,22 @@
 
 /* V1.2 iOS model canvas only: browser gestures are separated from model zoom. */
 .ios-gestures .canvas-host,.ios-gestures .canvas-host canvas{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+
+/* V1.3: only mobile touch devices; desktop layout and mouse controls unchanged. */
+.mobile-model .canvas-host,.mobile-model .canvas-host canvas{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+@media (orientation:portrait){
+  .mobile-model .story h1{font-size:clamp(27px,7.2vw,40px)}
+  .mobile-model .story p{font-size:14px;line-height:1.43;min-height:0}
+}
+@media (max-height:680px) and (orientation:portrait){
+  .mobile-model .story h1{font-size:27px}
+  .mobile-model .story p{font-size:12.5px;line-height:1.4}
+}
+@media (orientation:landscape){
+  .mobile-model .story h1{font-size:clamp(25px,4.6vw,48px)}
+  .mobile-model .story p{font-size:13px;line-height:1.42;min-height:0}
+}
+@media (max-height:360px) and (orientation:landscape){
+  .mobile-model .story h1{font-size:25px}
+  .mobile-model .story p{font-size:12px;line-height:1.35}
+}
