@@ -1,4 +1,4 @@
-/* MODELERA / MEP-01 - isolated experience. GSAP + ScrollTrigger are local. */
+/* MODERNERA / MEP-01 - isolated experience. GSAP + ScrollTrigger are local. */
 (() => {
   'use strict';
   const $ = (id) => document.getElementById(id);
@@ -19,7 +19,7 @@
   if(isIOS) root.classList.add('ios-gestures');
   if(mobileGestures){
     root.classList.add('mobile-model');
-    host.setAttribute('aria-label','Interactive MODELERA can. Drag up, down, left or right to rotate; pinch to zoom; tap to spin. Scroll outside the model.');
+    host.setAttribute('aria-label','Interactive MODERNERA can. Drag up, down, left or right to rotate; pinch to zoom; tap to spin. Scroll outside the model.');
     hint.textContent='Drag in any direction · Pinch to zoom · Scroll outside';
   }
   const state = {yaw:0, tilt:0.12, roll:-0.12, zoom:1, focus:0, progress:0};
@@ -27,7 +27,7 @@
   let phase = -1, timeline, trigger, spinTween, zoomTween, copyTween;
   let three = null, lastScroll = 0, lastFrame = 0, active = true;
   const fallback = $('preview'), ctx = fallback.getContext('2d');
-  const label = new Image(); label.src = 'assets/models/modern-label-preview.jpg';
+  const label = new Image(); label.src = 'assets/models/modern-label-preview.jpg?v=1.4';
   const preview = {w:1,h:1,dpr:1};
   // V1.1: opt-in mobile shake detection; no click or desktop spray shortcut.
   const shakeUI=$('shake-hint'), shakeButton=$('shake-enable'), shakeStatus=$('shake-status');
@@ -371,7 +371,7 @@
         const sw=Math.max(1,iw/strips*.65);
         ctx.drawImage(label,Math.min(iw-sw,u*iw),0,sw,ih,left+i*width/strips,top,width/strips+1,height);
       }
-    }else{ctx.fillStyle='#237eb6';ctx.fillRect(left,top,width,height);ctx.fillStyle='#fff';ctx.font='bold '+width*.14+'px Arial';ctx.textAlign='center';ctx.fillText('MODELERA',0,0);}
+    }else{ctx.fillStyle='#237eb6';ctx.fillRect(left,top,width,height);ctx.fillStyle='#fff';ctx.font='bold '+width*.14+'px Arial';ctx.textAlign='center';ctx.fillText('MODERNERA',0,0);}
     const shade=ctx.createLinearGradient(left,0,-left,0);shade.addColorStop(0,'rgba(0,10,26,.45)');shade.addColorStop(.26,'rgba(210,242,255,.10)');shade.addColorStop(.52,'rgba(255,255,255,.03)');shade.addColorStop(.84,'rgba(0,14,33,.12)');shade.addColorStop(1,'rgba(0,8,25,.52)');ctx.fillStyle=shade;ctx.fillRect(left,top,width,height);ctx.restore();
     const silver=ctx.createLinearGradient(left,0,-left,0);silver.addColorStop(0,'#4e6982');silver.addColorStop(.32,'#d5e7f3');silver.addColorStop(.66,'#91afc5');silver.addColorStop(1,'#40566e');ctx.fillStyle=silver;
     ctx.beginPath();ctx.ellipse(0,top+cap*.55,width*.44,cap*.70,0,0,TAU);ctx.fill();ctx.fillRect(-width*.44,top+cap*.3,width*.88,cap*.42);
@@ -387,7 +387,7 @@
       renderer.setClearColor(0x000000,0);renderer.outputColorSpace=THREE.SRGBColorSpace;
       renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;
       const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(36,1,.05,100);
-      const model=await new GLTFLoader().loadAsync('assets/models/modern.glb');
+      const model=await new GLTFLoader().loadAsync('assets/models/modern.glb?v=1.4');
       const object=model.scene;
       object.updateMatrixWorld(true);
       const box=new THREE.Box3().setFromObject(object),size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());
@@ -408,7 +408,7 @@
       renderer.domElement.setAttribute('aria-hidden','true');host.appendChild(renderer.domElement);
       renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();three=null;renderer.domElement.remove();fallback.hidden=false;status.textContent='2D PREVIEW / GPU LOST';});
       fallback.hidden=true;status.textContent='LIVE 3D / READY';resize();
-    }catch(e){console.warn('MODELERA: 3D unavailable, showing label preview.',e);if(renderer){renderer.domElement.remove();renderer.dispose();}three=null;fallback.hidden=false;status.textContent='2D PREVIEW / 3D UNAVAILABLE';hint.textContent=mobileGestures?'Drag / pinch · Scroll outside · Preview mode':'Scroll to explore the label · Drag or tap · 3D requires WebGL and network access';}
+    }catch(e){console.warn('MODERNERA: 3D unavailable, showing label preview.',e);if(renderer){renderer.domElement.remove();renderer.dispose();}three=null;fallback.hidden=false;status.textContent='2D PREVIEW / 3D UNAVAILABLE';hint.textContent=mobileGestures?'Drag / pinch · Scroll outside · Preview mode':'Scroll to explore the label · Drag or tap · 3D requires WebGL and network access';}
   }
   // Keep the preview visible during loading, even on slow connections.
   status.textContent='LOADING LIVE 3D';setupThree();
