@@ -27,6 +27,8 @@
     <link rel="stylesheet" href="hero-motion.css?v=20261208-4"/>
     <script async id="mep-gsap-core" src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
     <script defer src="hero-motion.js?v=20261208-4"></script>
+    <link rel="stylesheet" href="contact-nav.css?v=1.8"/>
+    <script defer src="contact-nav.js?v=1.8"></script>
 </head>
 
     <body data-page="downloads">
@@ -158,9 +160,13 @@
                     <a aria-current="page" class="active" href="download.html">
                         Downloads
                     </a>
-                    <a class="contact-nav" href="contact.html">
-                        Contact
-                    </a>
+                    <div class="nav-drop contact-drop" id="contact-drop">
+                        <button type="button" class="contact-nav" id="contact-toggle" aria-controls="contact-subnav" aria-expanded="false">Contact <span class="contact-caret" aria-hidden="true">⌄</span></button>
+                        <div class="contact-subnav" id="contact-subnav">
+                            <a href="contact.html">Contact</a>
+                            <a href="submit.html">3D Modern Era Can</a>
+                        </div>
+                    </div>
 
                 </nav>
                 <button aria-controls="mobile-panel" aria-expanded="false" aria-label="Open navigation" class="mobile-button" id="mobile-toggle">
@@ -252,9 +258,13 @@
                                 <a aria-current="page" href="download.html">
                     Downloads
                 </a>
-                <a href="contact.html">
-                    Contact
-                </a>
+                <details class="mobile-capabilities mobile-contact">
+                    <summary>Contact <span class="contact-mobile-caret" aria-hidden="true">⌄</span></summary>
+                    <div class="mobile-subnav contact-mobile-subnav">
+                        <a href="contact.html">Contact</a>
+                        <a href="submit.html">3D Modern Era Can</a>
+                    </div>
+                </details>
 
             </nav>
 
