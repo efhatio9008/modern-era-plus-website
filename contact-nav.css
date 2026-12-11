@@ -1,8 +1,7 @@
-/* V1.8: isolated Contact navigation, desktop and mobile. */
+/* V1.9: isolated Contact navigation, desktop and mobile. */
 @media (min-width:901px) {
   .site-header .desktop-nav .contact-drop > .contact-nav { gap:5px; cursor:pointer; }
   .site-header .desktop-nav .contact-drop > .contact-nav::after { content:none; }
-  .site-header .desktop-nav .contact-drop > .contact-nav > .contact-caret { display:inline-block; visibility:visible; font-size:inherit; margin:0; line-height:1; }
   .contact-drop .contact-subnav { display:none; position:absolute; top:100%; right:0; z-index:110; min-width:210px; padding:8px; background:#0e2a40; border:1px solid #285166; border-radius:7px; box-shadow:0 18px 40px rgba(0,0,0,.4); }
   .contact-drop.open .contact-subnav, html:not(.has-js) .contact-drop:is(:hover,:focus-within) .contact-subnav { display:block; }
   .site-header .contact-subnav a { display:block; padding:10px 12px; color:#d2e2eb; font-size:15px; font-weight:720; line-height:1.45; white-space:nowrap; border-radius:5px; }
@@ -12,8 +11,6 @@
 @media (max-width:900px) {
   .site-header .mobile-contact > summary, .site-header .mobile-contact .contact-mobile-subnav a { font-size:16px; }
   .site-header .mobile-contact > summary { min-height:44px; }
-  .site-header .mobile-contact .contact-mobile-caret { display:grid; place-items:center; flex:0 0 22px; height:22px; border:1px solid var(--line2); border-radius:5px; color:var(--cyan); font-size:18px; line-height:1; transition:transform .2s; }
-  .site-header .mobile-contact[open] .contact-mobile-caret { transform:rotate(180deg); }
   .site-header .mobile-contact .contact-mobile-subnav { max-height:none; overflow:visible; }
   .site-header .mobile-contact .contact-mobile-subnav a { min-height:44px; font-weight:650; color:#b6cdd8; }
   .site-header .mobile-contact .contact-mobile-subnav a[aria-current] { color:#a5f3ec; font-weight:750; }
