@@ -27,6 +27,9 @@
     <link rel="stylesheet" href="hero-motion.css?v=20261208-4"/>
     <script async id="mep-gsap-core" src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
     <script defer src="hero-motion.js?v=20261208-4"></script>
+    <link rel="stylesheet" href="card-effects.css?v=20261206-1"/>
+    <link rel="stylesheet" href="download-effects.css?v=2.0"/>
+    <script defer src="download-effects.js?v=2.0"></script>
     <link rel="stylesheet" href="contact-nav.css?v=1.9"/>
     <script defer src="contact-nav.js?v=1.8"></script>
 </head>
@@ -276,7 +279,11 @@
                     <div class="download-kicker">MODERN ERA PLUS · SOFTWARE LIBRARY</div>
                     <h1>Software Downloads</h1>
                     <p>Explore our Windows desktop applications. Choose the software you need and download the installer directly.</p>
-                    <div class="download-tags"><span>Windows installers</span><span>Direct downloads</span><span>Product support available</span></div>
+                    <div class="download-tags" aria-label="Software download information">
+                        <button type="button" class="download-fx-tag" data-download-fx="windows" aria-haspopup="dialog" aria-controls="mep-card-effect">Windows installers<svg class="download-fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z" fill="currentColor" stroke="none"/></svg></button>
+                        <button type="button" class="download-fx-tag" data-download-fx="direct" aria-haspopup="dialog" aria-controls="mep-card-effect">Direct downloads<svg class="download-fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z" fill="currentColor" stroke="none"/></svg></button>
+                        <button type="button" class="download-fx-tag" data-download-fx="support" aria-haspopup="dialog" aria-controls="mep-card-effect">Product support available<svg class="download-fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z" fill="currentColor" stroke="none"/></svg></button>
+                    </div>
                 </div>
             </section>
             <section class="download-content">

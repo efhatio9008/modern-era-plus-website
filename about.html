@@ -33,6 +33,32 @@
     <script defer src="hero-motion.js?v=20261208-4"></script>
     <link rel="stylesheet" href="contact-nav.css?v=1.9"/>
     <script defer src="contact-nav.js?v=1.8"></script>
+    <!-- V2.1: iPhone-only archive description wrapping. -->
+    <script>
+        if (/iPhone|iPod/i.test(navigator.userAgent) || /iPhone|iPod/i.test(navigator.platform || '')) {
+            document.documentElement.classList.add('mep-ios-phone');
+        }
+    </script>
+    <style>
+        html.mep-ios-phone body[data-page="about"] main .section-header > p.archive-description {
+            -webkit-hyphens: none;
+            hyphens: none;
+            word-break: normal;
+            overflow-wrap: normal;
+            white-space: normal;
+            text-align: start;
+            text-align-last: auto;
+        }
+        @media (max-width: 900px) {
+            html.mep-ios-phone body[data-page="about"] main .section-header > p.archive-description {
+                align-self: stretch;
+                width: 100%;
+                max-width: none;
+                min-width: 0;
+                box-sizing: border-box;
+            }
+        }
+    </style>
 </head>
 
     <body data-page="about">
@@ -413,7 +439,7 @@
                                 Company &amp; safety imagery
                             </h2>
                         </div>
-                        <p>
+                        <p class="archive-description">
                             Supporting imagery supplied with the original website, including safety equipment and site references.
                         </p>
                     </div>

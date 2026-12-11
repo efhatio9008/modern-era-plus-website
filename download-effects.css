@@ -1,0 +1,43 @@
+/* Download page only: short SVG cards, keep all three badges in one row. */
+body[data-page="downloads"] .download-tags {
+  display:flex; flex-wrap:nowrap; align-items:stretch; gap:8px;
+  width:100%; container-type:inline-size;
+}
+body[data-page="downloads"] .download-tags > .download-fx-tag {
+  appearance:none; box-sizing:border-box; display:inline-flex;
+  align-items:center; justify-content:center; gap:5px;
+  flex:0 0 auto; min-width:0; margin:0; padding:6px 11px;
+  border:1px solid rgba(117,212,227,.28); border-radius:50px;
+  background:transparent; color:#b8e7ee; font:inherit; font-size:17px;
+  line-height:1.5; text-align:center; white-space:nowrap; cursor:pointer;
+}
+body[data-page="downloads"] .download-fx-icon {
+  width:16px; height:16px; flex:none; display:block; color:inherit;
+}
+@media (hover:hover) and (pointer:fine) {
+  body[data-page="downloads"] .download-fx-tag:hover {border-color:#70e1da; background:rgba(112,225,218,.09);}
+}
+body[data-page="downloads"] .download-fx-tag:focus-visible {outline:2px solid #70e1da;outline-offset:2px;}
+@media (max-width:900px) {
+  body[data-page="downloads"] .download-tags {gap:4px;justify-content:space-between;}
+  body[data-page="downloads"] .download-tags > .download-fx-tag {
+    flex:1 0 auto; gap:2px; padding:6px 2px; font-size:9px;
+    gap:clamp(2px,.5cqw,4px); padding-inline:clamp(2px,.7cqw,7px);
+    font-size:clamp(8px,2.8cqw,15px);
+  }
+  body[data-page="downloads"] .download-fx-icon {
+    width:11px;height:11px;
+    width:clamp(10px,3.1cqw,16px);height:clamp(10px,3.1cqw,16px);
+  }
+}
+/* The existing HSE dialog styling is reused, with viewport-safe sizing. */
+body[data-page="downloads"] #mep-card-effect {
+  zoom:1; width:min(586px,calc(100% - 24px));
+  max-height:calc(100vh - 24px); max-height:calc(100dvh - 24px);
+}
+body[data-page="downloads"] #mep-card-effect .mep-fx-head {position:sticky;top:0;z-index:1;}
+body[data-page="downloads"] #mep-card-effect .mep-fx-close {width:44px;height:44px;}
+body[data-page="downloads"] #mep-card-effect .mep-fx-replay {min-height:44px;}
+@media(max-height:460px) and (orientation:landscape) {
+  body[data-page="downloads"] #mep-card-effect {width:min(760px,calc(100% - 24px));}
+}
