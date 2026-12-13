@@ -1,4 +1,4 @@
-/* V2.4 | All Services quick preview. No shared application changes. */
+/* V2.5 | All Services quick preview. No shared application changes. */
 (() => {
     'use strict';
 
@@ -11,6 +11,7 @@
     }
 
     const duration = 2.4;
+    const completionPhoto = { url: new URL('quick-preview-complete.jpg', document.currentScript.src).href };
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let active = null;
 
@@ -172,6 +173,9 @@
         dialog.showModal();
         closeButton.focus();
 
+        // Preload the shared completion image while the gallery plays.
+        const completionReady = loadPhoto(completionPhoto);
+
         let shown = 0;
         for (const [index, photo] of service.images.entries()) {
             if (active !== session) {
@@ -204,7 +208,18 @@
             await animatePhoto(session);
         }
 
+        const completionLoaded = await completionReady;
         if (active === session) {
+            // Keep the completion image static and clear the outgoing animation state.
+            if (completionLoaded) {
+                window.gsap?.set?.(image, { clearProps: 'transform,opacity' });
+                image.style.removeProperty('transform');
+                image.style.removeProperty('opacity');
+                image.src = completionPhoto.url;
+                image.alt = 'Preview complete — thumbs up';
+                image.style.visibility = 'visible';
+            }
+
             status.textContent = shown === service.images.length
                 ? `Preview complete · ${shown} IMAGES`
                 : `Preview complete · ${shown} of ${service.images.length} images available`;
