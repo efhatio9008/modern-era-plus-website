@@ -1,0 +1,116 @@
+/* V2.3 | Capability quick preview: isolated card controls and gallery. */
+#service-grid .mep-quick-card {
+    position: relative;
+    --quick-inset: 14px;
+    --quick-bottom: 12px;
+}
+
+#service-grid .mep-quick-card .card-foot {
+    min-height: 40px;
+    gap: 8px;
+}
+
+#service-grid .mep-quick-card .card-foot > :first-child {
+    margin-right: 76px;
+}
+
+#service-grid .mep-quick-button {
+    position: absolute;
+    right: calc(var(--quick-inset) + 30px);
+    bottom: var(--quick-bottom);
+    height: 30px;
+    padding: 0 8px;
+    border: 1px solid currentColor;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--teal, #17676d);
+    font: inherit;
+    letter-spacing: .07em;
+    cursor: pointer;
+}
+
+#service-grid .mep-quick-button:hover,
+#service-grid .mep-quick-button:focus-visible,
+#service-grid .mep-quick-button[aria-expanded="true"] {
+    background: var(--teal, #17676d);
+    color: white;
+}
+
+@media (max-width: 900px) {
+    #service-grid .mep-quick-card {
+        --quick-inset: 12px;
+        --quick-bottom: 11px;
+    }
+}
+
+@media (max-width: 600px) {
+    #service-grid .mep-quick-card {
+        --quick-bottom: 10px;
+    }
+}
+
+.mep-quick-dialog {
+    width: min(90vw, 760px);
+    max-width: 90vw;
+    max-height: 90vh;
+    padding: 18px;
+    border: 1px solid var(--line, #b5c8cd);
+    border-radius: 10px;
+    background: #fff;
+    color: #173747;
+    overflow: auto;
+    margin: auto;
+}
+
+.mep-quick-dialog::backdrop {
+    background: rgba(8, 25, 38, .78);
+}
+
+.mep-quick-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.mep-quick-title {
+    margin: 0;
+    font-size: clamp(15px, 2.2vw, 21px);
+}
+
+.mep-quick-close {
+    flex: none;
+    min-width: 44px;
+    min-height: 44px;
+    border: 1px solid currentColor;
+    border-radius: 5px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.mep-quick-stage {
+    display: grid;
+    place-items: center;
+    height: min(52vh, 440px);
+    overflow: hidden;
+    perspective: 1000px;
+    background: #edf3f4;
+    border-radius: 6px;
+}
+
+.mep-quick-stage img {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: contain;
+    backface-visibility: hidden;
+}
+
+.mep-quick-status {
+    margin: 12px 0 0;
+    text-align: center;
+    font-size: 12px;
+}

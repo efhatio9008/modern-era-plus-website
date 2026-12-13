@@ -1,0 +1,214 @@
+/* V2.3 | All Services quick preview. No shared application changes. */
+(() => {
+    'use strict';
+
+    const grid = document.getElementById('service-grid');
+    const allFilter = document.querySelector('[data-service-filter="All"]');
+    const services = window.MEP_DATA?.services;
+
+    if (!grid || !allFilter || !Array.isArray(services)) {
+        return;
+    }
+
+    const duration = 2.4;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let active = null;
+
+    // Gallery markup is independent of the existing service lightbox.
+    const dialog = document.createElement('dialog');
+    dialog.className = 'mep-quick-dialog';
+    dialog.setAttribute('aria-labelledby', 'mep-quick-title');
+    dialog.innerHTML = `
+        <div class="mep-quick-header">
+            <h2 class="mep-quick-title" id="mep-quick-title"></h2>
+            <button class="mep-quick-close" type="button" aria-label="Close preview">×</button>
+        </div>
+        <div class="mep-quick-stage"><img alt=""></div>
+        <p class="mep-quick-status" role="status"></p>
+    `;
+    document.body.append(dialog);
+
+    const title = dialog.querySelector('.mep-quick-title');
+    const closeButton = dialog.querySelector('.mep-quick-close');
+    const image = dialog.querySelector('img');
+    const status = dialog.querySelector('.mep-quick-status');
+
+    // Keep the original card link intact; the button is its sibling.
+    function syncCards() {
+        const enabled = allFilter.getAttribute('aria-pressed') === 'true';
+
+        grid.querySelectorAll('.service-card').forEach(card => {
+            const existing = card.querySelector('.mep-quick-button');
+
+            if (!enabled) {
+                existing?.remove();
+                card.classList.remove('mep-quick-card');
+                return;
+            }
+
+            if (existing) {
+                return;
+            }
+
+            const link = card.querySelector('a');
+            const foot = card.querySelector('.card-foot');
+            if (!link || !foot) {
+                return;
+            }
+
+            const slug = new URL(link.href).searchParams.get('service');
+            const service = services.find(item => item.slug === slug);
+            if (!service?.images?.length) {
+                return;
+            }
+
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'mep-quick-button';
+            button.textContent = 'QUICK';
+            button.setAttribute('aria-label', `Quick preview: ${service.name}`);
+            button.setAttribute('aria-haspopup', 'dialog');
+            button.setAttribute('aria-expanded', 'false');
+            button.style.fontSize = getComputedStyle(foot).fontSize;
+            button.style.fontFamily = getComputedStyle(foot).fontFamily;
+            button.addEventListener('click', () => openPreview(service, button));
+            card.classList.add('mep-quick-card');
+            card.append(button);
+        });
+    }
+
+    // Load each photo before starting its rotation; failed images are skipped.
+    function loadPhoto(photo) {
+        return new Promise(resolve => {
+            const loader = new Image();
+            const timer = setTimeout(() => finish(false), 10000);
+
+            function finish(ok) {
+                clearTimeout(timer);
+                loader.onload = null;
+                loader.onerror = null;
+                resolve(ok);
+            }
+
+            loader.onload = () => finish(true);
+            loader.onerror = () => finish(false);
+            loader.src = photo.url;
+        });
+    }
+
+    function animatePhoto(session) {
+        return new Promise(resolve => {
+            const seconds = reducedMotion.matches ? 1.5 : duration;
+            const finish = () => {
+                clearTimeout(session.timer);
+                session.timer = null;
+                session.animation?.kill?.();
+                session.animation?.cancel?.();
+                session.animation = null;
+                session.finish = null;
+                image.style.removeProperty('transform');
+                image.style.removeProperty('opacity');
+                resolve();
+            };
+
+            session.finish = finish;
+            session.timer = setTimeout(finish, seconds * 1000 + 100);
+
+            if (reducedMotion.matches) {
+                return;
+            }
+
+            if (typeof window.gsap?.timeline === 'function') {
+                session.animation = window.gsap.timeline({ onComplete: finish });
+                session.animation
+                    .fromTo(image, { rotationY: -85, scale: .86, opacity: 0 }, {
+                        rotationY: 0, scale: 1, opacity: 1,
+                        duration: .7, ease: 'power2.out'
+                    })
+                    .to(image, { rotationY: 0, duration: 1 })
+                    .to(image, {
+                        rotationY: 85, scale: .86, opacity: 0,
+                        duration: .7, ease: 'power2.in'
+                    });
+            } else if (typeof image.animate === 'function') {
+                session.animation = image.animate([
+                    { transform: 'rotateY(-85deg) scale(.86)', opacity: 0 },
+                    { transform: 'rotateY(0deg)', opacity: 1, offset: .29 },
+                    { transform: 'rotateY(0deg)', opacity: 1, offset: .71 },
+                    { transform: 'rotateY(85deg) scale(.86)', opacity: 0 }
+                ], { duration: seconds * 1000, fill: 'both', easing: 'ease-in-out' });
+                session.animation.onfinish = finish;
+            }
+        });
+    }
+
+    async function openPreview(service, button) {
+        if (active || typeof dialog.showModal !== 'function') {
+            return;
+        }
+
+        const session = { button, animation: null, timer: null, finish: null };
+        active = session;
+        title.textContent = service.name;
+        status.textContent = 'Loading photos…';
+        image.removeAttribute('src');
+        button.setAttribute('aria-expanded', 'true');
+        dialog.showModal();
+        closeButton.focus();
+
+        let shown = 0;
+        for (const [index, photo] of service.images.entries()) {
+            if (active !== session) {
+                return;
+            }
+
+            const loaded = await loadPhoto(photo);
+            if (active !== session) {
+                return;
+            }
+            if (!loaded) {
+                continue;
+            }
+
+            image.src = photo.url;
+            image.alt = `${service.name} — image ${index + 1}`;
+            status.textContent = `${index + 1} / ${service.images.length} IMAGES`;
+            shown += 1;
+            await animatePhoto(session);
+        }
+
+        if (active === session) {
+            status.textContent = shown === service.images.length
+                ? `Preview complete · ${shown} IMAGES`
+                : `Preview complete · ${shown} of ${service.images.length} images available`;
+        }
+    }
+
+    function closePreview() {
+        const session = active;
+        active = null;
+        if (session) {
+            session.finish?.();
+            session.button.setAttribute('aria-expanded', 'false');
+            session.button.focus();
+        }
+        image.removeAttribute('src');
+    }
+
+    closeButton.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', closePreview);
+    dialog.addEventListener('click', event => {
+        if (event.target === dialog) {
+            const rect = dialog.getBoundingClientRect();
+            if (event.clientX < rect.left || event.clientX > rect.right ||
+                event.clientY < rect.top || event.clientY > rect.bottom) {
+                dialog.close();
+            }
+        }
+    });
+
+    const observer = new MutationObserver(syncCards);
+    observer.observe(grid, { childList: true });
+    observer.observe(allFilter, { attributes: true, attributeFilter: ['aria-pressed'] });
+    syncCards();
+})();
