@@ -110,6 +110,12 @@
 
     button.addEventListener('click', play);
     window.addEventListener('pagehide', stop);
+    document.addEventListener('mep:animation-suspend', stop);
+    window.addEventListener('pageshow', event => {
+        if (event.persisted) {
+            stop();
+        }
+    });
     document.addEventListener('visibilitychange', () => {
         if (document.hidden) {
             stop();

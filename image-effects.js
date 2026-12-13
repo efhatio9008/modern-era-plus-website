@@ -107,6 +107,12 @@
     document.addEventListener('visibilitychange', () => { if (document.hidden)
         stopAll(); });
     window.addEventListener('pagehide', stopAll);
+    document.addEventListener('mep:animation-suspend', stopAll);
+    window.addEventListener('pageshow', event => {
+        if (event.persisted) {
+            stopAll();
+        }
+    });
     if (reduce.addEventListener)
         reduce.addEventListener('change', stopAll);
     else if (reduce.addListener)
