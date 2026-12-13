@@ -1,0 +1,34 @@
+/* V2.2 | Only the two explicitly marked Company and HSE image frames. */
+.mep-image-fx[data-image-fx] { perspective: 1100px; }
+.mep-image-fx > .mep-image-stage {
+  width: 100%; margin: 0; position: relative;
+  transform-origin: center center;
+}
+.mep-image-fx .mep-image-trigger {
+  display: none;
+  appearance: none;
+  top: 12px; bottom: auto; left: 12px; right: auto;
+  border: 0; border-left: 2px solid #78e2d9;
+  font-family: inherit; font-weight: inherit;
+  text-align: left; cursor: pointer; z-index: 4;
+  min-width: 44px; white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+.mep-image-fx.mep-image-ready .mep-image-trigger { display: block; }
+.mep-image-fx .mep-image-trigger:focus-visible { outline: 2px solid #78e2d9; outline-offset: 3px; }
+@media (hover:hover) and (pointer:fine) {
+  .mep-image-fx .mep-image-trigger:hover { background: #17465a; color: #fff; }
+}
+.mep-image-fx .mep-image-trigger[aria-disabled="true"] { cursor: wait; }
+.mep-image-fx .mep-image-shine {
+  display: block; position: absolute; inset: 0; overflow: hidden;
+  pointer-events: none; border-radius: var(--radius, 8px); opacity: 0;
+  background: linear-gradient(115deg, transparent 24%, rgba(160,235,255,.14) 40%, rgba(255,255,255,.6) 50%, rgba(160,235,255,.14) 60%, transparent 76%);
+  background-size: 250% 100%; background-position: 100% 0;
+  z-index: 1;
+}
+.mep-image-fx .mep-image-stage > .frame-caption:not(.mep-image-trigger) { z-index: 2; }
+.mep-image-fx.mep-image-playing { z-index: 2; }
+@media (prefers-reduced-motion:reduce) {
+  .mep-image-fx .mep-image-shine { background: rgba(160,235,255,.18); }
+}
