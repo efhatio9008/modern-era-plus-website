@@ -1,4 +1,4 @@
-/* V2.3 | All Services quick preview. No shared application changes. */
+/* V2.4 | All Services quick preview. No shared application changes. */
 (() => {
     'use strict';
 
@@ -99,7 +99,16 @@
     function animatePhoto(session) {
         return new Promise(resolve => {
             const seconds = reducedMotion.matches ? 1.5 : duration;
+            let finished = false;
+
             const finish = () => {
+                if (finished) {
+                    return;
+                }
+
+                finished = true;
+                // Hide the outgoing photo before releasing animation styles.
+                image.style.visibility = 'hidden';
                 clearTimeout(session.timer);
                 session.timer = null;
                 session.animation?.kill?.();
@@ -115,11 +124,12 @@
             session.timer = setTimeout(finish, seconds * 1000 + 100);
 
             if (reducedMotion.matches) {
+                image.style.visibility = 'visible';
                 return;
             }
 
             if (typeof window.gsap?.timeline === 'function') {
-                session.animation = window.gsap.timeline({ onComplete: finish });
+                session.animation = window.gsap.timeline({ paused: true, onComplete: finish });
                 session.animation
                     .fromTo(image, { rotationY: -85, scale: .86, opacity: 0 }, {
                         rotationY: 0, scale: 1, opacity: 1,
@@ -130,6 +140,8 @@
                         rotationY: 85, scale: .86, opacity: 0,
                         duration: .7, ease: 'power2.in'
                     });
+                session.animation.play(0);
+                image.style.visibility = 'visible';
             } else if (typeof image.animate === 'function') {
                 session.animation = image.animate([
                     { transform: 'rotateY(-85deg) scale(.86)', opacity: 0 },
@@ -138,6 +150,9 @@
                     { transform: 'rotateY(85deg) scale(.86)', opacity: 0 }
                 ], { duration: seconds * 1000, fill: 'both', easing: 'ease-in-out' });
                 session.animation.onfinish = finish;
+                image.style.visibility = 'visible';
+            } else {
+                image.style.visibility = 'visible';
             }
         });
     }
@@ -151,6 +166,7 @@
         active = session;
         title.textContent = service.name;
         status.textContent = 'Loading photos…';
+        image.style.visibility = 'hidden';
         image.removeAttribute('src');
         button.setAttribute('aria-expanded', 'true');
         dialog.showModal();
@@ -170,7 +186,18 @@
                 continue;
             }
 
+            // Keep the stage hidden until the next photo is decoded and ready.
             image.src = photo.url;
+            if (typeof image.decode === 'function') {
+                try {
+                    await image.decode();
+                } catch {
+                    continue;
+                }
+            }
+            if (active !== session) {
+                return;
+            }
             image.alt = `${service.name} — image ${index + 1}`;
             status.textContent = `${index + 1} / ${service.images.length} IMAGES`;
             shown += 1;
@@ -192,6 +219,7 @@
             session.button.setAttribute('aria-expanded', 'false');
             session.button.focus();
         }
+        image.style.visibility = 'hidden';
         image.removeAttribute('src');
     }
 
