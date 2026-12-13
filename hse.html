@@ -19,21 +19,23 @@
         <script defer="" src="app.js?v=1.28-ui">
         </script>
 
-    <link rel="stylesheet" href="christmas.css?v=20261204-1"/>
+        <link rel="stylesheet" href="christmas.css?v=20261204-1"/>
         <script defer src="christmas.js?v=20261204-1"></script>
-    <link rel="stylesheet" href="assistant-robot.css?v=20261206-1"/>
+        <link rel="stylesheet" href="assistant-robot.css?v=20261206-1"/>
         <script defer src="assistant-robot.js?v=20261206-1"></script>
         <link rel="stylesheet" href="card-effects.css?v=20261206-1"/>
         <script defer src="card-effects.js?v=20261206-1"></script>
         <!-- MEP Hero Typography V1.1: GSAP + click/tap; independent of the 3D viewer. -->
-    <link rel="stylesheet" href="hero-motion.css?v=20261208-4"/>
-    <script async id="mep-gsap-core" src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-    <script defer src="hero-motion.js?v=20261208-4"></script>
-    <link rel="stylesheet" href="contact-nav.css?v=1.9"/>
-    <script defer src="contact-nav.js?v=1.8"></script>
-    <link rel="stylesheet" href="image-effects.css?v=2.2"/>
-    <script defer src="image-effects.js?v=2.2"></script>
-</head>
+        <link rel="stylesheet" href="hero-motion.css?v=20261208-4"/>
+        <script async id="mep-gsap-core" src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+        <script defer src="hero-motion.js?v=20261208-4"></script>
+        <link rel="stylesheet" href="contact-nav.css?v=1.9"/>
+        <script defer src="contact-nav.js?v=1.8"></script>
+        <link rel="stylesheet" href="image-effects.css?v=2.2"/>
+        <script defer src="image-effects.js?v=2.2"></script>
+        <link rel="stylesheet" href="flying-birds.css?v=2.6"/>
+        <script defer src="flying-birds.js?v=2.6"></script>
+    </head>
 
     <body data-page="hse">
 
@@ -260,7 +262,7 @@
                 <a aria-current="page" href="hse.html">
                     HSE &amp; Quality
                 </a>
-                                <a href="download.html">
+                <a href="download.html">
                     Downloads
                 </a>
                 <details class="mobile-capabilities mobile-contact">
@@ -328,10 +330,10 @@
                     </div>
                     <div class="split-visual reveal mep-image-fx" data-image-fx="hse">
                         <div class="split-visual mep-image-stage">
-                        <img alt="Industrial workplace safety helmet and protection equipment" decoding="async" loading="lazy" src="assets/images/home-photo/01.webp" style="object-fit:contain;background:#edf2f3"/>
-                        <div class="frame-caption">
+                            <img alt="Industrial workplace safety helmet and protection equipment" decoding="async" loading="lazy" src="assets/images/home-photo/01.webp" style="object-fit:contain;background:#edf2f3"/>
+                            <div class="frame-caption">
                             SAFETY · QUALITY · RESPONSIBILITY
-                        </div>
+                            </div>
                             <span class="mep-image-shine" aria-hidden="true"></span>
                             <button class="frame-caption mep-image-trigger" type="button" aria-label="Play HSE and Quality image animation">CLICK</button>
                         </div>
@@ -553,19 +555,21 @@
         </div>
 
         <script>
-            document.addEventListener('DOMContentLoaded', function () {
-                if (!window.matchMedia('(min-width: 901px)').matches) return;
-                document.querySelectorAll('footer a[href^="mailto:moderneraplus@gmail.com"]').forEach(function (link) {
-                    link.addEventListener('click', function (event) {
-                        event.preventDefault();
-                        var mailto = new URL(link.href);
-                        var subject = mailto.searchParams.get('subject') || '';
-                        var gmail = 'https://mail.google.com/mail/?view=cm&fs=1&to=moderneraplus%40gmail.com';
-                        if (subject) gmail += '&su=' + encodeURIComponent(subject);
-                        window.location.href = gmail;
-                    });
-                });
-            });
+document.addEventListener('DOMContentLoaded', function () {
+    if (!window.matchMedia('(min-width: 901px)').matches)
+        return;
+    document.querySelectorAll('footer a[href^="mailto:moderneraplus@gmail.com"]').forEach(function (link) {
+        link.addEventListener('click', function (event) {
+            event.preventDefault();
+            var mailto = new URL(link.href);
+            var subject = mailto.searchParams.get('subject') || '';
+            var gmail = 'https://mail.google.com/mail/?view=cm&fs=1&to=moderneraplus%40gmail.com';
+            if (subject)
+                gmail += '&su=' + encodeURIComponent(subject);
+            window.location.href = gmail;
+        });
+    });
+});
         </script>
     </body>
 </html>

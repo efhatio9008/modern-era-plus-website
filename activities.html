@@ -17,17 +17,19 @@
         <script defer="" src="app.js?v=1.28-ui">
         </script>
 
-    <link rel="stylesheet" href="christmas.css?v=20261204-1"/>
+        <link rel="stylesheet" href="christmas.css?v=20261204-1"/>
         <script defer src="christmas.js?v=20261204-1"></script>
-    <link rel="stylesheet" href="assistant-robot.css?v=20261206-1"/>
+        <link rel="stylesheet" href="assistant-robot.css?v=20261206-1"/>
         <script defer src="assistant-robot.js?v=20261206-1"></script>
         <!-- MEP Hero Typography V1.1: GSAP + click/tap; independent of the 3D viewer. -->
-    <link rel="stylesheet" href="hero-motion.css?v=20261208-4"/>
-    <script async id="mep-gsap-core" src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-    <script defer src="hero-motion.js?v=20261208-4"></script>
-    <link rel="stylesheet" href="contact-nav.css?v=1.9"/>
-    <script defer src="contact-nav.js?v=1.8"></script>
-</head>
+        <link rel="stylesheet" href="hero-motion.css?v=20261208-4"/>
+        <script async id="mep-gsap-core" src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+        <script defer src="hero-motion.js?v=20261208-4"></script>
+        <link rel="stylesheet" href="contact-nav.css?v=1.9"/>
+        <script defer src="contact-nav.js?v=1.8"></script>
+        <link rel="stylesheet" href="flying-birds.css?v=2.6"/>
+        <script defer src="flying-birds.js?v=2.6"></script>
+    </head>
 
     <body data-page="activities">
 
@@ -254,7 +256,7 @@
                 <a href="hse.html">
                     HSE &amp; Quality
                 </a>
-                                <a href="download.html">
+                <a href="download.html">
                     Downloads
                 </a>
                 <details class="mobile-capabilities mobile-contact">
@@ -394,9 +396,9 @@
             </button>
             <div class="activity-zoom-stage"><img alt="Expanded project image" id="lightbox-image" draggable="false"/></div>
             <div class="activity-zoom-tools">
-              <button type="button" data-scale="1.25" aria-label="Zoom in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6 M6 10h8 M10 6v8"/></svg></button>
-              <button type="button" data-scale="0.8" aria-label="Zoom out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6 M6 10h8"/></svg></button>
-              <button type="button" data-scale="reset" aria-label="Reset zoom">1:1</button>
+                <button type="button" data-scale="1.25" aria-label="Zoom in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6 M6 10h8 M10 6v8"/></svg></button>
+                <button type="button" data-scale="0.8" aria-label="Zoom out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6 M6 10h8"/></svg></button>
+                <button type="button" data-scale="reset" aria-label="Reset zoom">1:1</button>
             </div>
             <button aria-label="Next image" class="next">
                 ›
@@ -405,51 +407,65 @@
             </div>
         </div>
 
-    <script>
-(() => {
- const stage=document.querySelector('.activity-zoom-stage'), img=document.querySelector('#lightbox-image');
- let scale=1,x=0,y=0,points=new Map();
- function render(){
-   const w=img.offsetWidth,h=img.offsetHeight;
-   const bx=Math.max(0,(w*scale-stage.clientWidth)/2), by=Math.max(0,(h*scale-stage.clientHeight)/2);
-   x=Math.max(-bx,Math.min(bx,x)); y=Math.max(-by,Math.min(by,y));
-   img.style.transform=`translate(${x}px,${y}px) scale(${scale})`;
-   stage.style.cursor=scale>1?'grab':'zoom-in';
- }
- function reset(){scale=1;x=y=0;points.clear();render();}
- function zoom(f){scale=Math.max(1,Math.min(5,scale*f));render();}
- new MutationObserver(reset).observe(img,{attributes:true,attributeFilter:['src']});
- img.addEventListener('load',reset);
- stage.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.002));},{passive:false});
- document.querySelectorAll('.activity-zoom-tools button').forEach(b=>b.addEventListener('click',()=>b.dataset.scale==='reset'?reset():zoom(Number(b.dataset.scale))));
- const distance=()=>{const [a,b]=points.values();return Math.hypot(a.x-b.x,a.y-b.y);};
- stage.addEventListener('pointerdown',e=>{stage.setPointerCapture(e.pointerId);points.set(e.pointerId,{x:e.clientX,y:e.clientY});});
- stage.addEventListener('pointermove',e=>{
-   const old=points.get(e.pointerId);if(!old)return;
-   const d=points.size===2?distance():0;
-   points.set(e.pointerId,{x:e.clientX,y:e.clientY});
-   if(d>0)zoom(distance()/d);else if(points.size===1&&scale>1){const z=stage.getBoundingClientRect().width/stage.clientWidth||1;x+=(e.clientX-old.x)/z;y+=(e.clientY-old.y)/z;render();}
- });
- for(const name of ['pointerup','pointercancel','lostpointercapture'])stage.addEventListener(name,e=>points.delete(e.pointerId));
- // Prevent the shared swipe handler from switching photos during pinch or pan.
- for(const name of ['touchstart','touchend','touchmove'])stage.addEventListener(name,e=>e.stopPropagation(),{passive:true});
- window.addEventListener('resize',render);
-})();
-</script>
         <script>
-            document.addEventListener('DOMContentLoaded', function () {
-                if (!window.matchMedia('(min-width: 901px)').matches) return;
-                document.querySelectorAll('footer a[href^="mailto:moderneraplus@gmail.com"]').forEach(function (link) {
-                    link.addEventListener('click', function (event) {
-                        event.preventDefault();
-                        var mailto = new URL(link.href);
-                        var subject = mailto.searchParams.get('subject') || '';
-                        var gmail = 'https://mail.google.com/mail/?view=cm&fs=1&to=moderneraplus%40gmail.com';
-                        if (subject) gmail += '&su=' + encodeURIComponent(subject);
-                        window.location.href = gmail;
-                    });
-                });
-            });
+(() => {
+    const stage = document.querySelector('.activity-zoom-stage'), img = document.querySelector('#lightbox-image');
+    let scale = 1, x = 0, y = 0, points = new Map();
+    function render() {
+        const w = img.offsetWidth, h = img.offsetHeight;
+        const bx = Math.max(0, (w * scale - stage.clientWidth) / 2), by = Math.max(0, (h * scale - stage.clientHeight) / 2);
+        x = Math.max(-bx, Math.min(bx, x));
+        y = Math.max(-by, Math.min(by, y));
+        img.style.transform = `translate(${x}px,${y}px) scale(${scale})`;
+        stage.style.cursor = scale > 1 ? 'grab' : 'zoom-in';
+    }
+    function reset() { scale = 1; x = y = 0; points.clear(); render(); }
+    function zoom(f) { scale = Math.max(1, Math.min(5, scale * f)); render(); }
+    new MutationObserver(reset).observe(img, { attributes: true, attributeFilter: ['src'] });
+    img.addEventListener('load', reset);
+    stage.addEventListener('wheel', e => { e.preventDefault(); zoom(Math.exp(-e.deltaY * .002)); }, { passive: false });
+    document.querySelectorAll('.activity-zoom-tools button').forEach(b => b.addEventListener('click', () => b.dataset.scale === 'reset' ? reset() : zoom(Number(b.dataset.scale))));
+    const distance = () => { const [a, b] = points.values(); return Math.hypot(a.x - b.x, a.y - b.y); };
+    stage.addEventListener('pointerdown', e => { stage.setPointerCapture(e.pointerId); points.set(e.pointerId, { x: e.clientX, y: e.clientY }); });
+    stage.addEventListener('pointermove', e => {
+        const old = points.get(e.pointerId);
+        if (!old)
+            return;
+        const d = points.size === 2 ? distance() : 0;
+        points.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (d > 0)
+            zoom(distance() / d);
+        else if (points.size === 1 && scale > 1) {
+            const z = stage.getBoundingClientRect().width / stage.clientWidth || 1;
+            x += (e.clientX - old.x) / z;
+            y += (e.clientY - old.y) / z;
+            render();
+        }
+    });
+    for (const name of ['pointerup', 'pointercancel', 'lostpointercapture'])
+        stage.addEventListener(name, e => points.delete(e.pointerId));
+    // Prevent the shared swipe handler from switching photos during pinch or pan.
+    for (const name of ['touchstart', 'touchend', 'touchmove'])
+        stage.addEventListener(name, e => e.stopPropagation(), { passive: true });
+    window.addEventListener('resize', render);
+})();
         </script>
-</body>
+        <script>
+document.addEventListener('DOMContentLoaded', function () {
+    if (!window.matchMedia('(min-width: 901px)').matches)
+        return;
+    document.querySelectorAll('footer a[href^="mailto:moderneraplus@gmail.com"]').forEach(function (link) {
+        link.addEventListener('click', function (event) {
+            event.preventDefault();
+            var mailto = new URL(link.href);
+            var subject = mailto.searchParams.get('subject') || '';
+            var gmail = 'https://mail.google.com/mail/?view=cm&fs=1&to=moderneraplus%40gmail.com';
+            if (subject)
+                gmail += '&su=' + encodeURIComponent(subject);
+            window.location.href = gmail;
+        });
+    });
+});
+        </script>
+    </body>
 </html>
