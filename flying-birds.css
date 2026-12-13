@@ -1,10 +1,60 @@
-/* V2.6 | Independent, user-triggered flying birds. */
+/* V2.7 | Independent, user-triggered flying birds. */
 .mep-bird-controls {
     display: flex;
     justify-content: flex-end;
     align-items: center;
     padding: 3px clamp(5px, 1.3vw, 16px);
     background: #103b42;
+}
+
+/* Seasonal controls share the existing banner height. */
+#mep-christmas.mep-birds-inline {
+    --mep-bird-edge: clamp(5px, 1.3vw, 16px);
+    --mep-bird-size: 30px;
+    --mep-bird-gap: 6px;
+}
+
+#mep-christmas.mep-birds-inline .mep-bird-controls {
+    position: absolute;
+    z-index: 3;
+    right: var(--mep-bird-edge);
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 0;
+    background: transparent;
+}
+
+#mep-christmas.mep-birds-inline .mep-xmas-toggle {
+    right: calc(var(--mep-bird-edge) + var(--mep-bird-size) + var(--mep-bird-gap));
+}
+
+#mep-christmas.mep-birds-inline .mep-xmas-right {
+    padding-right: calc(2 * var(--mep-bird-size) + var(--mep-bird-gap));
+}
+
+#mep-christmas.mep-birds-inline .mep-bird-trigger {
+    width: var(--mep-bird-size);
+    height: var(--mep-bird-size);
+    box-sizing: border-box;
+}
+
+@media (max-width: 900px) {
+    #mep-christmas.mep-birds-inline {
+        --mep-bird-edge: 5px;
+        --mep-bird-size: 28px;
+    }
+}
+
+@media (max-width: 420px) {
+    #mep-christmas.mep-birds-inline .mep-xmas-right {
+        visibility: hidden;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #mep-christmas.mep-birds-inline .mep-xmas-right {
+        padding-right: var(--mep-bird-size);
+    }
 }
 
 .mep-bird-trigger {

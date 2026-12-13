@@ -1,4 +1,4 @@
-/* V2.6 | One-shot SVG bird flock, with GSAP and native fallback. */
+/* V2.7 | One-shot SVG bird flock, with GSAP and native fallback. */
 (() => {
     'use strict';
 
@@ -17,7 +17,7 @@
         return;
     }
 
-    // Controls are placed after the seasonal banner when it exists.
+    // Place the bird button beside the seasonal snowfall control.
     const controls = document.createElement('div');
     controls.className = 'mep-bird-controls';
     const button = document.createElement('button');
@@ -28,7 +28,15 @@
     button.setAttribute('aria-pressed', 'false');
     button.title = 'Flying birds';
     controls.append(button);
-    (document.getElementById('mep-christmas') || header).insertAdjacentElement('afterend', controls);
+    const seasonalBanner = document.getElementById('mep-christmas');
+    const snowfallToggle = seasonalBanner?.querySelector('.mep-xmas-toggle');
+
+    if (snowfallToggle) {
+        seasonalBanner.classList.add('mep-birds-inline');
+        snowfallToggle.insertAdjacentElement('afterend', controls);
+    } else {
+        header.insertAdjacentElement('afterend', controls);
+    }
 
     // Remove every animation and overlay after playback or navigation.
     function stop() {
