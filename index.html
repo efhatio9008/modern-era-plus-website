@@ -10,39 +10,25 @@
         <meta content="Modern Era Plus Sdn. Bhd. - engineering, fabrication, industrial maintenance, offshore and onshore technical services in Miri, Sarawak." property="og:description"/>
         <meta content="assets/images/contact-us/01.webp" property="og:image"/>
         <link href="assets/images/mep-official-logo.jpg" rel="icon" type="image/jpeg"/>
-        <link href="style.css?v=1.28-ui" rel="stylesheet"/>
+        <link href="style.css?v=2.9" rel="stylesheet"/>
         <title>
             Modern Era Plus Sdn. Bhd. | Offshore &amp; Onshore Engineering Solutions
         </title>
-        <script type="importmap">
-{
-    "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/"
-    }
-}
-        </script>
+
         <script defer="" src="data/catalog.js">
         </script>
-        <script defer="" src="app.js?v=1.28-ui">
-        </script>
-        <script src="viewer.js" type="module">
+        <script defer="" src="app.js?v=2.9">
         </script>
 
-        <link rel="stylesheet" href="christmas.css?v=20261204-1"/>
-        <script defer src="christmas.js?v=20261204-1"></script>
+
         <link rel="stylesheet" href="assistant-robot.css?v=20261206-1"/>
-        <script defer src="assistant-robot.js?v=20261206-1"></script>
+        <script defer src="assistant-robot.js?v=2.9"></script>
         <link rel="stylesheet" href="card-effects.css?v=20261207-1"/>
         <script defer src="card-effects.js?v=20261207-1"></script>
-        <!-- MEP Hero Typography V1.1: GSAP + click/tap; independent of the 3D viewer. -->
+        <!-- MEP Hero Typography V1.1: GSAP + click/tap. -->
         <link rel="stylesheet" href="hero-motion.css?v=20261208-4"/>
         <script async id="mep-gsap-core" src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-        <script defer src="hero-motion.js?v=2.8"></script>
-        <link rel="stylesheet" href="contact-nav.css?v=1.9"/>
-        <script defer src="contact-nav.js?v=1.8"></script>
-        <link rel="stylesheet" href="flying-birds.css?v=2.7"/>
-        <script defer src="flying-birds.js?v=2.8"></script>
+        <script defer src="hero-motion.js?v=2.9"></script>
     </head>
 
     <body data-page="home">
@@ -172,16 +158,7 @@
                     <a class="" href="hse.html">
                         HSE &amp; Quality
                     </a>
-                    <a class="" href="download.html">
-                        Downloads
-                    </a>
-                    <div class="nav-drop contact-drop" id="contact-drop">
-                        <button type="button" class="contact-nav" id="contact-toggle" aria-controls="contact-subnav" aria-expanded="false">Contact</button>
-                        <div class="contact-subnav" id="contact-subnav">
-                            <a href="contact.html">Contact</a>
-                            <a href="submit.html">3D Modern Era Can</a>
-                        </div>
-                    </div>
+                    <a class="contact-nav" href="contact.html">Contact</a>
 
                 </nav>
                 <button aria-controls="mobile-panel" aria-expanded="false" aria-label="Open navigation" class="mobile-button" id="mobile-toggle">
@@ -270,16 +247,7 @@
                 <a href="hse.html">
                     HSE &amp; Quality
                 </a>
-                <a href="download.html">
-                    Downloads
-                </a>
-                <details class="mobile-capabilities mobile-contact">
-                    <summary>Contact <span class="mobile-capabilities-hint" aria-hidden="true">+</span></summary>
-                    <div class="mobile-subnav contact-mobile-subnav">
-                        <a href="contact.html">Contact</a>
-                        <a href="submit.html">3D Modern Era Can</a>
-                    </div>
-                </details>
+                <a href="contact.html">Contact</a>
 
             </nav>
 
@@ -352,79 +320,7 @@
                         </div>
                     </div>
                     <div class="hero-visual">
-                        <div class="viewer-shell" id="offshore-viewer">
-                            <div aria-hidden="true" class="viewer-grid">
-                            </div>
-                            <div aria-label="Interactive 3D offshore platform model" id="viewer-canvas">
-                            </div>
-                            <div class="viewer-head">
-                                <span class="viewer-code">
-                                    INTERACTIVE / OFFSHORE PLATFORM
-                                </span>
-                                <span aria-live="polite" class="viewer-status" id="viewer-status">
-                                    READY TO LOAD
-                                </span>
-                            </div>
-                            <div class="viewer-caption">
-                                MODEL EXPERIENCE
-                                <br/>
-                                <b>
-                                    01 / OFFSHORE
-                                </b>
-                            </div>
-                            <div class="viewer-overlay" id="viewer-overlay">
-                                <div class="viewer-round">
-                                    ◇
-                                </div>
-                                <h3>
-                                    Discover the platform in 3D
-                                </h3>
-                                <p>
-                                    Explore a real offshore platform model in original, hologram or wireframe mode.
-                                </p>
-                                <button class="btn btn-primary btn-small" id="viewer-start" type="button">
-                                    Load interactive 3D
-                                    <span>
-                                        →
-                                    </span>
-                                </button>
-                                <p id="viewer-load-note">
-                                    Model file ~69 MB. On mobile, tap to start.
-                                </p>
-                            </div>
-                            <div class="viewer-note">
-                                MOVE TO EXPLORE ·
-                                <strong>
-                                    DRAG TO ROTATE
-                                </strong>
-                                · SCROLL TO ZOOM
-                            </div>
-                            <div class="viewer-actions">
-                                <div aria-label="3D display mode" class="viewer-modes" role="group">
-                                    <button aria-pressed="false" class="view-btn" data-view-mode="original">
-                                        ◉ Original
-                                    </button>
-                                    <button aria-pressed="true" class="view-btn" data-view-mode="holo">
-                                        ✧ Hologram
-                                    </button>
-                                    <button aria-pressed="false" class="view-btn" data-view-mode="wire">
-                                        ◇ Wireframe
-                                    </button>
-                                </div>
-                                <div class="view-tools">
-                                    <button aria-pressed="true" class="view-tool" id="viewer-rotate" type="button">
-                                        ⟳ Auto Rotate: ON
-                                    </button>
-                                    <button class="view-tool" id="viewer-reset" type="button">
-                                        ⌖ Reset View
-                                    </button>
-                                </div>
-                            </div>
-                            <div class="viewer-progress">
-                                <span id="viewer-bar">
-                                </span>
-                            </div>
-                        </div>
+                        <img class="hero-photo" src="assets/images/contact-us/01.webp" alt="Offshore industrial platform"/>
                     </div>
                 </div>
 
@@ -807,9 +703,6 @@
                         </a>
                         <a href="service.html?service=industrial-hygiene-services">
                             Industrial Hygiene
-                        </a>
-                        <a href="download.html">
-                            Software Downloads
                         </a>
                         <a href="contact.html">
                             Contact Us

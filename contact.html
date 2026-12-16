@@ -10,40 +10,22 @@
         <meta content="Modern Era Plus Sdn. Bhd., based in Miri, Sarawak, Malaysia. Engineering, fabrication, industrial services and project experience." property="og:description"/>
         <meta content="assets/images/contact-us/01.webp" property="og:image"/>
         <link href="assets/images/mep-official-logo.jpg" rel="icon" type="image/jpeg"/>
-        <link href="style.css?v=1.28-ui" rel="stylesheet"/>
-        <link href="contact-viewer.css" rel="stylesheet"/>
-        <script type="importmap">
-{
-    "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/"
-    }
-}
-        </script>
-        <script type="module" src="contact-viewer.js"></script>
+        <link href="style.css?v=2.9" rel="stylesheet"/>
+
         <title>
             Contact Us | Modern Era Plus Sdn. Bhd.
         </title>
         <script defer="" src="data/catalog.js">
         </script>
-        <script defer="" src="app.js?v=1.28-ui">
+        <script defer="" src="app.js?v=2.9">
         </script>
 
-        <link rel="stylesheet" href="christmas.css?v=20261204-1"/>
-        <script defer src="christmas.js?v=20261204-1"></script>
         <link rel="stylesheet" href="assistant-robot.css?v=20261206-1"/>
-        <script defer src="assistant-robot.js?v=20261206-1"></script>
-        <!-- MEP Hero Typography V1.1: GSAP + click/tap; independent of the 3D viewer. -->
+        <script defer src="assistant-robot.js?v=2.9"></script>
+        <!-- MEP Hero Typography V1.1: GSAP + click/tap. -->
         <link rel="stylesheet" href="hero-motion.css?v=20261208-4"/>
         <script async id="mep-gsap-core" src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-        <script defer src="hero-motion.js?v=2.8"></script>
-        <style>
-        @media (min-width:901px) { body[data-page="contact"] .text-link[href="submit.html"] { font-size:17px; } }
-        </style>
-        <link rel="stylesheet" href="contact-nav.css?v=1.9"/>
-        <script defer src="contact-nav.js?v=1.8"></script>
-        <link rel="stylesheet" href="flying-birds.css?v=2.7"/>
-        <script defer src="flying-birds.js?v=2.8"></script>
+        <script defer src="hero-motion.js?v=2.9"></script>
     </head>
 
     <body data-page="contact">
@@ -173,16 +155,7 @@
                     <a class="" href="hse.html">
                         HSE &amp; Quality
                     </a>
-                    <a class="" href="download.html">
-                        Downloads
-                    </a>
-                    <div class="nav-drop contact-drop" id="contact-drop">
-                        <button type="button" class="contact-nav active" id="contact-toggle" aria-controls="contact-subnav" aria-expanded="false">Contact</button>
-                        <div class="contact-subnav" id="contact-subnav">
-                            <a href="contact.html" aria-current="page">Contact</a>
-                            <a href="submit.html">3D Modern Era Can</a>
-                        </div>
-                    </div>
+                    <a class="contact-nav active" href="contact.html" aria-current="page">Contact</a>
 
                 </nav>
                 <button aria-controls="mobile-panel" aria-expanded="false" aria-label="Open navigation" class="mobile-button" id="mobile-toggle">
@@ -271,16 +244,7 @@
                 <a href="hse.html">
                     HSE &amp; Quality
                 </a>
-                <a href="download.html">
-                    Downloads
-                </a>
-                <details class="mobile-capabilities mobile-contact">
-                    <summary>Contact <span class="mobile-capabilities-hint" aria-hidden="true">+</span></summary>
-                    <div class="mobile-subnav contact-mobile-subnav">
-                        <a href="contact.html" aria-current="page">Contact</a>
-                        <a href="submit.html">3D Modern Era Can</a>
-                    </div>
-                </details>
+                <a href="contact.html" aria-current="page">Contact</a>
 
             </nav>
 
@@ -374,46 +338,6 @@
                             Email and phone links open your device's own applications. This website does not collect enquiries or store personal information.
                         </p>
                     </div>
-                    <div class="contact-aside reveal" id="contact-tanker">
-                        <div class="viewer-head">
-                            <span class="viewer-code">INTERACTIVE / OIL TANKER</span>
-                            <span class="viewer-status" id="tanker-status" aria-live="polite">READY TO LOAD</span>
-                        </div>
-                        <div class="tanker-stage" id="tanker-stage" aria-label="Interactive 3D oil tanker model">
-                            <div class="viewer-overlay" id="tanker-overlay">
-                                <div class="viewer-round" aria-hidden="true">◇</div>
-                                <h3>Discover the oil tanker in 3D</h3>
-                                <button class="btn btn-primary btn-small" id="tanker-start" type="button">Load interactive 3D →</button>
-                                <p id="tanker-load-note">Model file ~16.2 MiB. On mobile, tap to start.</p>
-                            </div>
-                        </div>
-                        <div class="viewer-note">
-                            <strong>DRAG TO ROTATE</strong> · <span class="tanker-desktop-hint">CTRL + SCROLL TO ZOOM</span><span class="tanker-mobile-hint">PINCH TO ZOOM</span>
-                        </div>
-                        <div class="viewer-actions">
-                            <div aria-label="3D display mode" class="viewer-modes" role="group">
-                                <button aria-pressed="false" class="view-btn" data-view-mode="original" type="button">◉ Original</button>
-                                <button aria-pressed="true" class="view-btn" data-view-mode="holo" type="button">✧ Hologram</button>
-                                <button aria-pressed="false" class="view-btn" data-view-mode="wire" type="button">◇ Wireframe</button>
-                            </div>
-                            <div class="view-tools">
-                                <button aria-pressed="true" class="view-tool" id="tanker-rotate" type="button">⟳ Auto Rotate: ON</button>
-                                <button class="view-tool" id="tanker-reset" type="button">⌖ Reset View</button>
-                            </div>
-                        </div>
-                        <div class="viewer-progress"><span id="tanker-bar"></span></div>
-                        <div class="tanker-contact-copy">
-                            <div class="eyebrow gold">
-                                BASED IN SARAWAK
-                            </div>
-                            <h3>
-                                Connected to industry
-                            </h3>
-                            <p>
-                                Supporting projects and facilities from Miri, Malaysia.
-                            </p>
-                        </div>
-                    </div>
                 </div>
 
             </section>
@@ -435,9 +359,7 @@
                         <a class="text-link" href="mailto:moderneraplus@gmail.com?subject=Career%20Enquiry">
                             Send a career enquiry ↗
                         </a>
-                        <div style="margin-top:12px">
-                            <a class="text-link" href="submit.html">3D Modern Era Can ↗</a>
-                        </div>
+
                     </div>
                     <div class="image-figure">
                         <img alt="Legacy company contact and expandable house information" decoding="async" loading="lazy" src="assets/images/contact-us/02.webp" style="width:100%;object-fit:contain;background:#f7f9fa"/>
@@ -499,9 +421,6 @@
                         </a>
                         <a href="service.html?service=industrial-hygiene-services">
                             Industrial Hygiene
-                        </a>
-                        <a href="download.html">
-                            Software Downloads
                         </a>
                         <a href="contact.html">
                             Contact Us
