@@ -30,23 +30,6 @@
         });
         mobileLayout.addEventListener('change', () => setMobile(false));
     }
-    // V1.2.3: Let the page scroll normally when a desktop mouse is over the
-    // 3D canvas. OrbitControls otherwise consumes wheel events for zooming,
-    // making scrolling appear stuck. Ctrl + wheel still zooms the 3D model;
-    // drag-to-rotate and all mobile touch gestures are unchanged.
-    const viewerStage = $('#viewer-canvas');
-    if (viewerStage) {
-        const fineDesktop = () => window.matchMedia('(min-width:901px) and (pointer:fine)').matches;
-        viewerStage.addEventListener('wheel', e => {
-            if (fineDesktop() && !e.ctrlKey)
-                e.stopPropagation();
-        }, { capture: true, passive: true });
-        if (fineDesktop()) {
-            const hint = $('.viewer-note');
-            if (hint)
-                hint.innerHTML = 'MOVE TO EXPLORE · <strong>DRAG TO ROTATE</strong> · CTRL + SCROLL TO ZOOM';
-        }
-    }
     const drop = $('#services-drop'), dropBtn = $('#services-toggle');
     let dropPinned = false;
     function setDrop(open) {
@@ -107,12 +90,14 @@
         window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
     });
     if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        const io = new IntersectionObserver(entries => { for (const entry of entries) {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-                io.unobserve(entry.target);
+        const io = new IntersectionObserver(entries => {
+            for (const entry of entries) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    io.unobserve(entry.target);
+                }
             }
-        } }, { threshold: .075, rootMargin: '0px 0px 35px 0px' });
+        }, { threshold: .075, rootMargin: '0px 0px 35px 0px' });
         $$('.reveal').forEach(el => io.observe(el));
     }
     else {
@@ -216,8 +201,11 @@
                     link.setAttribute('aria-current', 'page');
             });
             document.title = service.name + ' | Modern Era Plus Sdn. Bhd.';
-            const txt = (id, value) => { const el = document.getElementById(id); if (el)
-                el.textContent = value; };
+            const txt = (id, value) => {
+                const el = document.getElementById(id);
+                if (el)
+                    el.textContent = value;
+            };
             txt('service-title', service.name);
             txt('service-intro', service.summary);
             txt('service-group', service.group.toUpperCase());
@@ -238,27 +226,60 @@
     // Lightbox: mouse, keyboard and touch-swipe controls.
     const modal = $('#lightbox'), modalImg = $('#lightbox-image'), modalMeta = $('#lightbox-meta');
     let photos = [], position = 0, priorFocus = null, touchStart = null;
-    function showPhoto(index) { if (!photos.length)
-        return; position = (index + photos.length) % photos.length; const el = photos[position]; modalImg.src = el.dataset.zoomSrc; modalImg.alt = el.dataset.zoomCaption || 'Project gallery image'; modalMeta.textContent = (el.dataset.zoomCaption || 'Project photo') + ' · ' + (position + 1) + ' / ' + photos.length; }
-    function openLightbox(btn) { if (!modal)
-        return; const context = btn.dataset.galleryContext || 'single'; photos = $$('[data-zoom-src]').filter(el => (el.dataset.galleryContext || 'single') === context); if (!photos.length)
-        photos = [btn]; priorFocus = document.activeElement; modal.hidden = false; document.body.classList.add('modal-open'); showPhoto(photos.indexOf(btn)); modal.querySelector('.close')?.focus(); }
-    function closeLightbox() { if (!modal || modal.hidden)
-        return; modal.hidden = true; document.body.classList.remove('modal-open'); modalImg.removeAttribute('src'); priorFocus?.focus?.(); }
-    document.addEventListener('click', e => { const btn = e.target.closest('[data-zoom-src]'); if (btn) {
-        openLightbox(btn);
-        return;
-    } });
+    function showPhoto(index) {
+        if (!photos.length)
+            return;
+        position = (index + photos.length) % photos.length;
+        const el = photos[position];
+        modalImg.src = el.dataset.zoomSrc;
+        modalImg.alt = el.dataset.zoomCaption || 'Project gallery image';
+        modalMeta.textContent = (el.dataset.zoomCaption || 'Project photo') + ' · ' + (position + 1) + ' / ' + photos.length;
+    }
+    function openLightbox(btn) {
+        if (!modal)
+            return;
+        const context = btn.dataset.galleryContext || 'single';
+        photos = $$('[data-zoom-src]').filter(el => (el.dataset.galleryContext || 'single') === context);
+        if (!photos.length)
+            photos = [btn];
+        priorFocus = document.activeElement;
+        modal.hidden = false;
+        document.body.classList.add('modal-open');
+        showPhoto(photos.indexOf(btn));
+        modal.querySelector('.close')?.focus();
+    }
+    function closeLightbox() {
+        if (!modal || modal.hidden)
+            return;
+        modal.hidden = true;
+        document.body.classList.remove('modal-open');
+        modalImg.removeAttribute('src');
+        priorFocus?.focus?.();
+    }
+    document.addEventListener('click', e => {
+        const btn = e.target.closest('[data-zoom-src]');
+        if (btn) {
+            openLightbox(btn);
+            return;
+        }
+    });
     if (modal) {
         modal.querySelector('.close')?.addEventListener('click', closeLightbox);
         modal.querySelector('.prev')?.addEventListener('click', () => showPhoto(position - 1));
         modal.querySelector('.next')?.addEventListener('click', () => showPhoto(position + 1));
-        modal.addEventListener('click', e => { if (e.target === modal)
-            closeLightbox(); });
+        modal.addEventListener('click', e => {
+            if (e.target === modal)
+                closeLightbox();
+        });
         modal.addEventListener('touchstart', e => { touchStart = e.changedTouches[0]?.clientX ?? null; }, { passive: true });
-        modal.addEventListener('touchend', e => { if (touchStart == null)
-            return; const diff = (e.changedTouches[0]?.clientX ?? touchStart) - touchStart; if (Math.abs(diff) > 55)
-            showPhoto(position + (diff < 0 ? 1 : -1)); touchStart = null; }, { passive: true });
+        modal.addEventListener('touchend', e => {
+            if (touchStart == null)
+                return;
+            const diff = (e.changedTouches[0]?.clientX ?? touchStart) - touchStart;
+            if (Math.abs(diff) > 55)
+                showPhoto(position + (diff < 0 ? 1 : -1));
+            touchStart = null;
+        }, { passive: true });
     }
     document.addEventListener('keydown', e => {
         if (!modal || modal.hidden)
@@ -281,4 +302,3 @@
         }
     });
 })();
-
