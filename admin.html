@@ -7,7 +7,7 @@
   <title>Site editor | Modern Era Plus</title>
   <link rel="icon" href="assets/images/mep-official-logo.jpg">
   <link rel="stylesheet" href="admin.css">
-  <script defer src="admin.js"></script>
+  <script defer src="admin.js?v=2.10.1"></script>
 </head>
 <body>
   <header class="editor-top">
@@ -15,7 +15,13 @@
     <nav><a href="index.html">View website</a><button id="logout" hidden>Sign out</button></nav>
   </header>
   <main>
-    <section id="signin" class="signin">
+    <section id="desktop-required" class="signin" hidden>
+      <h1>Desktop access only</h1>
+      <p>To edit the website, open this Admin link on a desktop or laptop computer. Mobile phones and tablets are not supported.</p>
+      <a href="index.html">Return to website</a>
+    </section>
+    <noscript><p class="signin">JavaScript is required to use the website editor on a computer.</p></noscript>
+    <section id="signin" class="signin" hidden>
       <h1>Admin sign in</h1>
       <form id="login-form">
         <label>Username<input name="username" autocomplete="username" required></label>

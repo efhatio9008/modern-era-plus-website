@@ -12,12 +12,12 @@
    ```
 
 3. `setup_admin.py` 会提示你在自己电脑上输入用户名和密码。它会把用户名及密码验证值写入本机 `.env`。请把该文件留在电脑上。
-4. 打开 `http://127.0.0.1:8890/`，点导航里的 **Admin**。本地测试用 SQLite，资料在用户主目录的 `.modern-era-plus/content.sqlite`。
+4. 在电脑浏览器直接打开 `http://127.0.0.1:8890/admin.html`。本地测试用 SQLite，资料在用户主目录的 `.modern-era-plus/content.sqlite`。
 5. 编辑页面、在右侧看预览、点 **Publish changes**，然后另开浏览器窗口访问网站确认。遇到文字编辑时，也可点右侧预览中的可编辑文字，把光标带到对应字段。正式的 PostgreSQL 从网站原始内容开始，本地测试数据需在正式站重新发布。
 
 ## 编辑范围
 
-- 网站使用现有版面、字体、大小和动效。可编辑区域是白底正文。顶部主横幅、底部色带、页脚、导航、公司标志和 Company Activities 照片档案由源码固定。导航新增了 Admin 入口。
+- 网站使用现有版面、字体、大小和动效。可编辑区域是白底正文。顶部主横幅、底部色带、页脚、导航、公司标志和 Company Activities 照片档案由源码固定。公开的电脑与手机导航都不显示 Admin。管理员在电脑浏览器直接打开 Render 服务网址加 `/admin.html`；手机和平板不提供登录和编辑功能。设备识别基于浏览器信息，并非防伪的硬件认证。
 - 首页的公司轮播可使用 0–2 张照片。Capability 卡片、Maintenance in Action、Projects 的 Progress You Can See 封面和 ASOE Technology 的 Pipe-in-Liner 预览各自读取对应页面的资料。首页服务总览的两张图片固定。
 - 每个 Capability 类别可用 0–20 张照片。Technology 的 Pipe-in-Liner 图库可用 0–20 张；ASOE 图纸从对应 Capability 类别编辑。Company 安全图库最多 10 张。
 - Projects 主图、Company 与 HSE 动效照片、Contact 底图、Capabilities 的 QUICK 结尾图各最多 1 张。Company 的三个 Quick 卡片各可选一张参考照，原来卡片里的矢量动画仍会播放。

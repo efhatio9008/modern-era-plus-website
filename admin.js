@@ -1,6 +1,21 @@
 (() => {
     'use strict';
     const $ = id => document.getElementById(id);
+    // Keep the public site responsive, but restrict the editor to desktop devices.
+    const ua = navigator.userAgent || '';
+    const platform = navigator.userAgentData?.platform || navigator.platform || '';
+    const mobileDevice = navigator.userAgentData?.mobile === true ||
+        /Android|iPhone|iPad|iPod|Mobile|Windows Phone|IEMobile|BlackBerry|BB10|webOS|Opera Mini|Opera Mobi|Kindle|Silk|Tablet/i.test(ua) ||
+        /Android|iOS|iPhone|iPad|iPod/i.test(platform) ||
+        (/Mac/i.test(platform) && navigator.maxTouchPoints > 1) ||
+        (navigator.maxTouchPoints > 0 && matchMedia('(pointer: coarse) and (hover: none)').matches &&
+            Math.min(screen.width, screen.height) < 800);
+    const desktopDevice = /Windows|Macintosh|MacIntel|MacPPC|Linux|X11|CrOS|Chrome OS/i.test(ua + ' ' + platform);
+    if (mobileDevice || !desktopDevice) {
+        $('desktop-required').hidden = false;
+        return;
+    }
+    $('signin').hidden = false;
     const loginForm = $('login-form'), pageSelect = $('page'), filter = $('filter'), preview = $('preview');
     const publishButton = $('publish');
     const previewKey = 'mep-editor-preview';

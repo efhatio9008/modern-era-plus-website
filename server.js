@@ -167,10 +167,25 @@ async function staticFile(req,res,pathname) {
     stream.pipe(res);
 }
 
+// User-agent/client-hint checks enforce the desktop-only editor policy for
+// ordinary browsers. These headers are not hardware authentication.
+function desktopAdminRequest(req) {
+    const ua = String(req.headers['user-agent'] || '');
+    const platform = String(req.headers['sec-ch-ua-platform'] || '');
+    if (req.headers['sec-ch-ua-mobile'] === '?1' ||
+        /Android|iPhone|iPad|iPod|Mobile|Windows Phone|IEMobile|BlackBerry|BB10|webOS|Opera Mini|Opera Mobi|Kindle|Silk|Tablet/i.test(ua) ||
+        /Android|iOS/i.test(platform)) return false;
+    return /Windows|Macintosh|Linux|X11|CrOS|Chrome OS/i.test(ua);
+}
+
 async function api(req,res,pathname) {
     const method = req.method;
     if (req.headers.origin && new URL(req.headers.origin).host !== req.headers.host)
         throw failure(403,'Use the admin page on this website.');
+    // Allow logout from any device to release an existing session, but block
+    // login, content access, upload, session renewal and publishing on mobile.
+    if (!(pathname === '/api/admin/logout' && method === 'POST') && !desktopAdminRequest(req))
+        throw failure(403,'Admin access is only available on a desktop or laptop computer.');
     if (pathname === '/api/admin/login' && method === 'POST') return login(req,res);
     const token = req.headers.authorization?.match(/^Bearer ([0-9a-f]{64})$/)?.[1];
     if (pathname === '/api/admin/logout' && method === 'POST') {
