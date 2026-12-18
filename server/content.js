@@ -2,7 +2,9 @@ import { readFileSync } from 'node:fs';
 
 const fieldsURL = new URL('../data/editor-fields.json', import.meta.url);
 export const registry = JSON.parse(readFileSync(fieldsURL, 'utf8'));
-export const mediaPattern = /^\/media\/([0-9a-f-]{36})$/;
+export const mediaPattern = /^assets\/admin-published\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(jpg|png|webp|pdf|mp4)$/;
+export const extensionFor = {'image/jpeg':'jpg','image/png':'png','image/webp':'webp','application/pdf':'pdf','video/mp4':'mp4'};
+export const typeFor = Object.fromEntries(Object.entries(extensionFor).map(([type,ext]) => [ext,type]));
 const categories = { image: 'image/', video: 'video/', pdf: 'application/pdf' };
 
 function invalid(message) {
@@ -31,13 +33,13 @@ export function validateContent(input) {
                 seen.add(item.url);
                 const original = field.default.find(asset => asset.url === item.url);
                 if (original) return original;
-                const id = mediaPattern.exec(item.url)?.[1];
-                if (!id) invalid('Upload a file before publishing.');
+                const ext = mediaPattern.exec(item.url)?.[1];
+                if (!ext) invalid('Upload a file before publishing.');
                 const type = categories[field.mediaType];
-                if (refs.has(id) && refs.get(id) !== type) invalid('Invalid file type.');
-                refs.set(id, type);
+                if (!typeFor[ext].startsWith(type)) invalid('Invalid file type.');
+                refs.set(item.url, type);
                 const dimension = x => Number.isInteger(x) && x > 0 && x <= 20000 ? x : 0;
-                return { url: '/media/' + id, width: dimension(item.width), height: dimension(item.height) };
+                return { url: item.url, width: dimension(item.width), height: dimension(item.height) };
             });
         }
     }

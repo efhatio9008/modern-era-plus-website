@@ -1,5 +1,5 @@
 import { createServer } from 'node:http';
-import { createHash, randomBytes, randomUUID, scrypt, timingSafeEqual } from 'node:crypto';
+import { createHash, randomBytes, scrypt, timingSafeEqual } from 'node:crypto';
 import { promisify } from 'node:util';
 import { createReadStream } from 'node:fs';
 import { readFile, stat } from 'node:fs/promises';
@@ -7,6 +7,7 @@ import { extname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { openStorage } from './server/storage.js';
 import { checkMedia, mediaPattern, registry, uploadLimits, validateContent } from './server/content.js';
+import { createGithubClient, decodePublished } from './server/github.js';
 
 const root = fileURLToPath(new URL('./', import.meta.url));
 const env = process.env;
@@ -15,11 +16,12 @@ const username = env.MEP_USERNAME?.trim().toLowerCase();
 if (!verifier || !username) throw new Error('Set MEP_USERNAME and MEP_PASSWORD_VERIFIER.');
 const salt = Buffer.from(verifier[1], 'hex'), expected = Buffer.from(verifier[2], 'hex');
 const derive = promisify(scrypt);
-const db = await openStorage(env);
-let published = await db.snapshot();
+const github = createGithubClient(env.MEP_GITHUB_TOKEN);
+const db = await openStorage();
+let published = decodePublished(await readFile(resolve(root,'data/published-content.js'),'utf8'));
 const sessionDuration = 180000;
 const loginAttempts = [];
-let checking = 0, uploading = false;
+let checking = 0, uploading = false, publishing = false;
 
 const mimeTypes = {
     '.html':'text/html; charset=utf-8', '.js':'application/javascript; charset=utf-8', '.css':'text/css; charset=utf-8',
@@ -31,7 +33,7 @@ const publicRoot = new Set([
     'index.html','404.html','about.html','activities.html','contact.html','hse.html','projects.html','service.html','services.html',
     'technology.html','admin.html','admin.js','admin.css','app.js','site-content.js','style.css','assistant-robot.css','assistant-robot.js',
     'card-effects.js','card-effects.css','client-slides.js','client-slides.css','hero-motion.js','hero-motion.css',
-    'image-effects.js','image-effects.css','quick-preview.js','quick-preview.css','quick-preview-complete.jpg','robots.txt','data/catalog.js'
+    'image-effects.js','image-effects.css','quick-preview.js','quick-preview.css','quick-preview-complete.jpg','robots.txt','data/catalog.js','data/published-content.js'
 ]);
 const hash = token => createHash('sha256').update(token).digest('hex');
 const failure = (status,message) => Object.assign(new Error(message), { status });
@@ -112,40 +114,30 @@ function mediaHeaders(res,type,range) {
     res.writeHead(range.partial ? 206 : 200, headers);
 }
 
-async function uploaded(req,res,id) {
-    const item = await db.mediaInfo(id);
-    if (!item) throw failure(404,'Media unavailable.');
-    const range = rangeFor(req,res,item.size);
-    if (!range) return;
-    mediaHeaders(res,item.type,range);
-    if (req.method === 'HEAD') return res.end();
-    for (let offset = range.start; offset <= range.end && !res.destroyed;) {
-        const size = Math.min(512 * 1024, range.end - offset + 1);
-        const body = await db.mediaBytes(id,offset,size);
-        if (!body?.length) return res.destroy();
-        if (!res.write(body)) await new Promise(resolve => {
-            const resume = () => { res.off('close',resume); res.off('drain',resume); resolve(); };
-            res.once('drain',resume);
-            res.once('close',resume);
-        });
-        offset += body.length;
-    }
-    res.end();
-}
-
 async function staticFile(req,res,pathname) {
     let name = decodeURIComponent(pathname).slice(1);
     if (!name) name = 'index.html';
     const ext = extname(name).toLowerCase(), type = mimeTypes[ext];
-    const file = resolve(root,name);
+    let file = resolve(root,name);
     if (!type || !file.startsWith(root.endsWith(sep) ? root : root+sep) ||
         !(publicRoot.has(name) || /^(assets|libraries)\//.test(name) && !name.split('/').some(part => part.startsWith('.')))) {
         res.writeHead(404, { 'Content-Type':mimeTypes['.html'] });
         return res.end(req.method === 'HEAD' ? undefined : await readFile(resolve(root,'404.html')));
     }
+    const managed = mediaPattern.test(name);
+    if (managed) {
+        if (!published.refs.has(name)) throw failure(404,'Media not published.');
+        const cached = db.publishedFile(name);
+        if (cached) file = cached.file;
+    }
     let meta;
     try { meta = await stat(file); }
     catch (error) {
+        if (error.code === 'ENOENT' && managed) {
+            // GitHub Pages serves committed files after its deployment completes.
+            res.writeHead(302,{'Location':'https://moderneraplus.com.my/'+name,'Cache-Control':'no-store'});
+            return res.end();
+        }
         if (error.code === 'ENOENT') throw failure(404,'File not found.');
         throw error;
     }
@@ -180,8 +172,12 @@ function desktopAdminRequest(req) {
 
 async function api(req,res,pathname) {
     const method = req.method;
-    if (req.headers.origin && new URL(req.headers.origin).host !== req.headers.host)
-        throw failure(403,'Use the admin page on this website.');
+    if (req.headers.origin) {
+        let origin;
+        try { origin=new URL(req.headers.origin); }
+        catch { throw failure(403,'Use the admin page on this website.'); }
+        if (origin.host!==req.headers.host) throw failure(403,'Use the admin page on this website.');
+    }
     // Allow logout from any device to release an existing session, but block
     // login, content access, upload, session renewal and publishing on mobile.
     if (!(pathname === '/api/admin/logout' && method === 'POST') && !desktopAdminRequest(req))
@@ -195,27 +191,45 @@ async function api(req,res,pathname) {
     const now = Date.now(), owner = token && hash(token);
     if (!owner || !await db.renew(owner,now,now + sessionDuration)) throw failure(401,'Session expired. Sign in again.');
     if (pathname === '/api/admin/session' && method === 'POST') return json(res,200,{ok:true});
-    if (pathname === '/api/admin/content' && method === 'GET') return json(res,200,{...published,registry});
+    if (pathname === '/api/admin/content' && method === 'GET') {
+        if (publishing) throw failure(409,'A publication is in progress. Wait and try again.');
+        published = await github.snapshot();
+        db.assert(owner);
+        return json(res,200,{revision:published.revision,values:published.values,baseCommit:published.baseCommit,registry});
+    }
     if (pathname === '/api/admin/upload' && method === 'POST') {
         const type = req.headers['content-type'];
         if (!Object.hasOwn(uploadLimits,type)) throw failure(415,'Choose a JPG, PNG, WebP, PDF or MP4 file.');
-        if (uploading) throw failure(429,'Another upload is still running. Try again.');
+        if (uploading || publishing) throw failure(429,'Another upload or publication is still running. Try again.');
         uploading = true;
         try {
             const body = await readBody(req,uploadLimits[type]);
             if (!checkMedia(type,body)) throw failure(400,'The contents do not match the selected file format.');
-            const id = randomUUID();
-            await db.upload(id,type,body,owner,Date.now());
-            return json(res,201,{url:'/media/'+id});
+            const url = await db.upload(type,body,owner);
+            return json(res,201,{url});
         } finally { uploading = false; }
     }
     if (pathname === '/api/admin/content' && method === 'PUT') {
-        const input = await readJSON(req,2*1024**2);
-        if (!Number.isSafeInteger(input?.revision) || input.revision < 0) throw failure(400,'Invalid revision.');
-        const result = validateContent(input.values);
-        const revision = await db.publish(input.revision,result.values,result.refs,owner,Date.now());
-        published = { revision, values:result.values };
-        return json(res,200,published);
+        if (uploading || publishing) throw failure(429,'Another upload or publication is still running.');
+        publishing = true;
+        try {
+            const input = await readJSON(req,2*1024**2);
+            if (!Number.isSafeInteger(input?.revision) || input.revision < 0 || !/^[0-9a-f]{40}$/.test(input.baseCommit || ''))
+                throw failure(400,'Invalid revision or commit. Reload the editor.');
+            const previous = await github.snapshot();
+            if (input.revision !== previous.revision || input.baseCommit !== previous.baseCommit)
+                throw failure(409,'GitHub has changed since the editor was loaded. Sign out and sign in again before publishing.');
+            const result = validateContent(input.values);
+            const staged = db.files(owner);
+            for (const path of result.refs.keys()) {
+                if (!previous.refs.has(path) && !staged.has(path))
+                    throw failure(400,'A new file is missing. Upload it again before publishing.');
+            }
+            const committed = await github.publish(previous,result,staged,()=>db.assert(owner));
+            published = committed;
+            await db.complete(owner,committed.refs);
+            return json(res,200,{revision:committed.revision,values:committed.values,baseCommit:committed.baseCommit});
+        } finally { publishing = false; }
     }
     throw failure(404,'Route not found.');
 }
@@ -229,8 +243,6 @@ const server = createServer(async (req,res) => {
         if (pathname.startsWith('/api/admin/')) return await api(req,res,pathname);
         if (req.method !== 'GET' && req.method !== 'HEAD') throw failure(405,'Method not allowed.');
         if (pathname === '/health') return json(res,200,{status:'ok'});
-        const id = mediaPattern.exec(pathname)?.[1];
-        if (id) return await uploaded(req,res,id);
         return await staticFile(req,res,pathname);
     } catch (error) {
         if (!error.status) console.error('Request failed:',error.code || error.name);
@@ -238,4 +250,4 @@ const server = createServer(async (req,res) => {
         else if (!res.destroyed) json(res,error.status || 500,{error:error.status ? error.message : 'The server could not complete the request.'});
     }
 });
-server.listen(Number(env.PORT || 8890),env.RENDER ? '0.0.0.0' : '127.0.0.1',() => console.log('Modern Era Plus is ready.'));
+server.listen(Number(env.PORT || 8890),env.RENDER ? '0.0.0.0' : '127.0.0.1',() => console.log('Modern Era Plus V2.11 GitHub publisher is ready.'));

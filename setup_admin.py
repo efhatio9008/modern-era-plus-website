@@ -16,7 +16,7 @@ salt = token_bytes(16)
 digest = scrypt(password.encode("utf-8"), salt=salt, n=16384, r=8, p=1)
 try:
     with Path(__file__).with_name(".env").open("x", encoding="utf-8") as config:
-        config.write(f"MEP_USERNAME={username}\nMEP_PASSWORD_VERIFIER={salt.hex()}:{digest.hex()}\nMEP_STORAGE=sqlite\n")
+        config.write(f"MEP_USERNAME={username}\nMEP_PASSWORD_VERIFIER={salt.hex()}:{digest.hex()}\n")
 except FileExistsError:
     raise SystemExit(".env already exists. Move it elsewhere before creating a new one.")
-print("Saved .env. Keep it private.")
+print("Saved .env. Keep it private. Add MEP_GITHUB_TOKEN to .env for local editing or to Render Environment Variables for deployed editing.")

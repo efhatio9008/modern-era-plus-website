@@ -1,7 +1,7 @@
 (() => {
     'use strict';
     const embedded = document.getElementById('mep-published-content');
-    let edits = embedded ? JSON.parse(embedded.textContent) : {};
+    let edits = embedded ? JSON.parse(embedded.textContent) : (window.MEP_PUBLISHED_CONTENT?.values || {});
     let editorPreview = false;
     if (window.parent !== window && new URLSearchParams(location.search).has('editor-preview')) {
         try {

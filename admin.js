@@ -15,12 +15,16 @@
         $('desktop-required').hidden = false;
         return;
     }
+    if (/^(www\.)?moderneraplus\.com\.my$/i.test(location.hostname) || location.hostname.endsWith('.github.io')) {
+        $('render-required').hidden = false;
+        return;
+    }
     $('signin').hidden = false;
     const loginForm = $('login-form'), pageSelect = $('page'), filter = $('filter'), preview = $('preview');
     const publishButton = $('publish');
     const previewKey = 'mep-editor-preview';
     const blobs = new Map();
-    let token, registry, draft, revision, timer, busy = false, dirty = false;
+    let token, registry, draft, revision, baseCommit, timer, busy = false, dirty = false;
     const notes = {
         index: 'Edit the two-photo slideshow here. Engineering and maintenance covers follow their Capability galleries. The catalogue spotlight covers stay fixed. Edit the project montage in Projects and the video in ASOE Technology.',
         about: 'The Activities archive and company branding stay fixed. The three Quick effects can each display one optional photo.',
@@ -56,7 +60,9 @@
         if (token) headers.Authorization = 'Bearer ' + token;
         if (body !== undefined) headers['Content-Type'] = type;
         const response = await fetch('/api/admin/' + action,{method,headers,body});
-        const data = await response.json();
+        let data;
+        try { data = await response.json(); }
+        catch { throw new Error('The Admin service returned an unexpected response. Try again after it has finished starting or deploying.'); }
         if (!response.ok) throw Object.assign(new Error(data.error), {status:response.status});
         return data;
     }
@@ -116,6 +122,7 @@
             registry = content.registry;
             draft = content.values;
             revision = content.revision;
+            baseCommit = content.baseCommit;
             pageSelect.replaceChildren(...registry.pages.map(page => new Option(page.title,page.id)));
             filter.value = '';
             $('signin').hidden = true;
@@ -124,7 +131,7 @@
             setBusy(false);
             render();
             refreshPreview();
-            message('Published website is up to date.');
+            message('Ready to edit and publish to GitHub.');
             timer = setInterval(async () => {
                 try { await request('session','POST'); }
                 catch (error) {
@@ -250,7 +257,7 @@
                 image.src = local?.href || item.url;
                 image.alt = field.label + ' ' + (index+1);
                 row.append(image);
-            } else row.append(el('span',local?.name || (item.url.startsWith('/media/') ? 'Uploaded file' : item.url.split('/').pop()),'file-label'));
+            } else row.append(el('span',local?.name || (item.url.startsWith('assets/admin-published/') ? 'Uploaded file' : item.url.split('/').pop()),'file-label'));
             const actions = el('div',undefined,'asset-actions');
             actions.append(
                 button('Replace',() => pick(index)),
@@ -273,15 +280,16 @@
         setBusy(true);
         message('Publishing…');
         try {
-            const result = await request('content','PUT',JSON.stringify({revision,values:draft}));
+            const result = await request('content','PUT',JSON.stringify({revision,baseCommit,values:draft}));
             draft = result.values;
             revision = result.revision;
+            baseCommit = result.baseCommit;
             dirty = false;
             blobs.forEach(item => URL.revokeObjectURL(item.href));
             blobs.clear();
             render();
             refreshPreview();
-            message('Published. Visitors can now see your changes.');
+            message('Published to GitHub (' + result.baseCommit.slice(0,7) + '). Wait for GitHub Pages to finish deployment, then refresh the official website.');
         } catch (error) { message(error.message || 'Publishing failed.',true); }
         finally { setBusy(false); }
     });

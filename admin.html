@@ -7,18 +7,23 @@
   <title>Site editor | Modern Era Plus</title>
   <link rel="icon" href="assets/images/mep-official-logo.jpg">
   <link rel="stylesheet" href="admin.css">
-  <script defer src="admin.js?v=2.10.1"></script>
+  <script defer src="admin.js?v=2.11.0"></script>
 </head>
 <body>
   <header class="editor-top">
     <a class="editor-brand" href="index.html"><img src="assets/images/mep-official-logo.jpg" alt="">Modern Era Plus</a>
-    <nav><a href="index.html">View website</a><button id="logout" hidden>Sign out</button></nav>
+    <nav><a href="https://moderneraplus.com.my/">View website</a><button id="logout" hidden>Sign out</button></nav>
   </header>
   <main>
     <section id="desktop-required" class="signin" hidden>
       <h1>Desktop access only</h1>
       <p>To edit the website, open this Admin link on a desktop or laptop computer. Mobile phones and tablets are not supported.</p>
       <a href="index.html">Return to website</a>
+    </section>
+    <section id="render-required" class="signin" hidden>
+      <h1>Administrator access</h1>
+      <p>Open the dedicated Admin service on your computer to edit and publish the website.</p>
+      <a href="https://modern-era-plus-website.onrender.com/admin.html">Open Admin</a>
     </section>
     <noscript><p class="signin">JavaScript is required to use the website editor on a computer.</p></noscript>
     <section id="signin" class="signin" hidden>
@@ -32,7 +37,7 @@
     </section>
     <section id="editor" hidden>
       <header class="workspace-bar">
-        <div><h1>Website editor</h1><p id="publish-message" role="status">Published website is up to date.</p></div>
+        <div><h1>Website editor</h1><p id="publish-message" role="status">Ready to edit the GitHub website.</p></div>
         <div class="toolbar"><button id="refresh-preview" type="button">Refresh preview</button><button id="publish" class="primary" type="button" disabled>Publish changes</button></div>
       </header>
       <div class="workspace">
