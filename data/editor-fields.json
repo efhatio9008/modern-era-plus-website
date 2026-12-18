@@ -11,6 +11,11 @@
       "url": "about.html"
     },
     {
+      "id": "activities",
+      "title": "Company Activities",
+      "url": "activities.html"
+    },
+    {
       "id": "services",
       "title": "Capabilities overview",
       "url": "services.html"
@@ -2520,6 +2525,94 @@
       "limit": 1,
       "mediaType": "image",
       "default": []
+    },
+    "activities.eyebrow": {
+      "page": "activities",
+      "kind": "text",
+      "label": "Archive / section label",
+      "default": "COMPANY ARCHIVE / 2011",
+      "max": 300,
+      "section": "Activity details"
+    },
+    "activities.title": {
+      "page": "activities",
+      "kind": "text",
+      "label": "Activity title",
+      "default": "Parent Company – Modern Pyramid Staff Gathering",
+      "max": 500,
+      "section": "Activity details"
+    },
+    "activities.description": {
+      "page": "activities",
+      "kind": "text",
+      "label": "Activity description",
+      "default": "Staff Gathering 2011",
+      "max": 3000,
+      "multiline": true,
+      "section": "Activity details"
+    },
+    "activities.backLabel": {
+      "page": "activities",
+      "kind": "text",
+      "label": "Back to Company link text",
+      "default": "← Back to Company",
+      "max": 150,
+      "section": "Activity details"
+    },
+    "activities.gallery": {
+      "page": "activities",
+      "kind": "media",
+      "label": "Company Activities photographs",
+      "default": [
+        {
+          "url": "assets/images/company%20activities/01-lrg.jpg",
+          "width": 600,
+          "height": 400
+        },
+        {
+          "url": "assets/images/company%20activities/02-lrg.jpg",
+          "width": 600,
+          "height": 400
+        },
+        {
+          "url": "assets/images/company%20activities/03-lrg.jpg",
+          "width": 600,
+          "height": 400
+        },
+        {
+          "url": "assets/images/company%20activities/04-lrg.jpg",
+          "width": 600,
+          "height": 400
+        },
+        {
+          "url": "assets/images/company%20activities/05-lrg.jpg",
+          "width": 600,
+          "height": 400
+        },
+        {
+          "url": "assets/images/company%20activities/06-lrg.jpg",
+          "width": 600,
+          "height": 400
+        },
+        {
+          "url": "assets/images/company%20activities/07-lrg.jpg",
+          "width": 600,
+          "height": 400
+        },
+        {
+          "url": "assets/images/company%20activities/08-lrg.jpg",
+          "width": 600,
+          "height": 400
+        },
+        {
+          "url": "assets/images/company%20activities/09-lrg.jpg",
+          "width": 600,
+          "height": 400
+        }
+      ],
+      "limit": 20,
+      "mediaType": "image",
+      "section": "Media"
     }
   }
 }

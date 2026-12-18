@@ -1,4 +1,6 @@
-# Modern Era Plus V2.11 Admin — GitHub publishing
+# Modern Era Plus V2.11.1 Admin — GitHub publishing
+
+> **已经部署 V2.11？** 只把 V2.11.1 Company Activities 更新文件覆盖至原仓库 `main`，等待两个平台部署。不要覆盖 `data/published-content.js`、删除已发布媒体或重新运行旧版迁移；不需要重新生成 Token 或设置管理员账号。
 
 ## 保持现有正式网站
 
@@ -32,7 +34,13 @@
 
 ## 可以编辑
 
-完整保留 V2.10 可编辑字段、预览、Restore original、文字/图库、照片排序、PDF、MP4、Assistant Robot 职缺及联系资料。公司品牌、导航、Activities 历史档案、顶端/页脚及外观源码不变。
+完整保留 V2.10 可编辑字段、预览、Restore original、文字/图库、照片排序、PDF、MP4、Assistant Robot 职缺及联系资料。公司品牌、导航、顶端/页脚及外观源码不变。
+
+### V2.11.1 — Company Activities
+
+在 Page 选择 Company Activities：白色正文的 Archive / section label、Activity title、Activity description、Back to Company link text，以及照片图库均可编辑。默认保留原 9 张照片，可增至最多 20 张，也可删除、替换、调整顺序或恢复原始内容；青色主横幅、导航、返回按钮的链接目的地和 Footer 保持固定。
+
+**已运行 V2.11 的用户只上传 V2.11.1 的更新文件，绝不要覆盖 `data/published-content.js` 或删除 `assets/admin-published/`。** 不需要更换 GitHub Token 或管理员设置，也不用执行旧版迁移。
 
 - 图片：JPG / PNG / WebP 单文件最多 8 MiB；PDF 15 MiB；MP4 64 MiB。
 - 暂存文件总量最多 160 MiB（含最近发布的短期预览缓存）。未发布的文件在登出、会话失效或服务重启后需要重新上传。请保存原始大文件。

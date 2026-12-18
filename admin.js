@@ -27,7 +27,8 @@
     let token, registry, draft, revision, baseCommit, timer, busy = false, dirty = false;
     const notes = {
         index: 'Edit the two-photo slideshow here. Engineering and maintenance covers follow their Capability galleries. The catalogue spotlight covers stay fixed. Edit the project montage in Projects and the video in ASOE Technology.',
-        about: 'The Activities archive and company branding stay fixed. The three Quick effects can each display one optional photo.',
+        about: 'Company branding stays fixed. Edit the Company Activities archive on its separate Company Activities page. The three Quick effects can each display one optional photo.',
+        activities: 'Edit the white activity section: its archive label, title, description and back-link text. Add, replace, remove or reorder up to 20 photographs. The top banner, navigation and footer stay fixed.',
         technology: 'The Pipe-in-Liner first photo also appears on Home and as the video poster. ASOE reference diagrams are edited in the ASOE Trenchless Pipe Solution capability.',
         careers: 'Set each vacancy count. Zero shows Not Available. A positive count shows a green indicator in the Assistant Robot.',
         contact: 'The office telephone and email edit the matching links and Assistant Robot details.',
@@ -181,7 +182,7 @@
     }
     function textField(key,field) {
         const label = el('label',field.label);
-        const input = el(field.kind === 'text' && field.default.length > 85 ? 'textarea' : 'input');
+        const input = el(field.kind === 'text' && (field.multiline || field.default.length > 85) ? 'textarea' : 'input');
         if (field.kind === 'number') {
             input.type = 'number';
             input.min = 0;
