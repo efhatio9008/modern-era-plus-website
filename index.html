@@ -10,21 +10,22 @@
         <meta content="Modern Era Plus Sdn. Bhd. - engineering, fabrication, industrial maintenance, offshore and onshore technical services in Miri, Sarawak." property="og:description"/>
         <meta content="assets/images/contact-us/01.webp" property="og:image"/>
         <link href="assets/images/mep-official-logo.jpg" rel="icon" type="image/jpeg"/>
-        <link href="style.css?v=2.9" rel="stylesheet"/>
+        <link href="style.css?v=2.10-admin1" rel="stylesheet"/>
         <title>
             Modern Era Plus Sdn. Bhd. | Offshore &amp; Onshore Engineering Solutions
         </title>
 
         <script defer="" src="data/catalog.js">
         </script>
-        <script defer="" src="app.js?v=2.9">
+        <script defer src="site-content.js?v=admin1"></script>
+        <script defer="" src="app.js?v=2.10-admin1">
         </script>
 
 
-        <link rel="stylesheet" href="assistant-robot.css?v=20261206-1"/>
-        <script defer src="assistant-robot.js?v=2.9"></script>
+        <link rel="stylesheet" href="assistant-robot.css?v=2.10-admin1"/>
+        <script defer src="assistant-robot.js?v=2.10-admin1"></script>
         <link rel="stylesheet" href="card-effects.css?v=20261207-1"/>
-        <script defer src="card-effects.js?v=20261207-1"></script>
+        <script defer src="card-effects.js?v=2.10-admin1"></script>
         <!-- MEP Hero Typography V1.1: GSAP + click/tap. -->
         <link rel="stylesheet" href="hero-motion.css?v=20261208-4"/>
         <script async id="mep-gsap-core" src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
@@ -160,6 +161,7 @@
                     </a>
                     <a class="contact-nav" href="contact.html">Contact</a>
 
+                    <a class="mep-admin-link" href="admin.html">Admin</a>
                 </nav>
                 <button aria-controls="mobile-panel" aria-expanded="false" aria-label="Open navigation" class="mobile-button" id="mobile-toggle">
                     ☰
@@ -249,7 +251,8 @@
                 </a>
                 <a href="contact.html">Contact</a>
 
-            </nav>
+                <a class="mep-admin-link" href="admin.html">Admin</a>
+                </nav>
 
         </header>
 
@@ -368,18 +371,18 @@
                 <div class="container">
                     <div class="section-header reveal">
                         <div>
-                            <div class="eyebrow">
+                            <div data-cms-text="index.text.0" class="eyebrow">
                                 WHAT WE DO
                             </div>
-                            <h2>
+                            <h2 data-cms-text="index.text.1">
                                 Built around real-world
                                 <br/>
-                                <span class="accent">
+                                <span data-cms-text="index.text.2" class="accent">
                                     industrial demands
                                 </span>
                             </h2>
                         </div>
-                        <a class="text-link" href="services.html">
+                        <a data-cms-text="index.text.3" class="text-link" href="services.html">
                             View all 17 capabilities
                             <span class="arr">
                                 ↗
@@ -388,12 +391,12 @@
                     </div>
                     <div class="feature-grid">
                         <a class="feature-card reveal" href="service.html?service=structure-fabrication-insulation-work">
-                            <img alt="Structure fabrication work" decoding="async" loading="lazy" src="assets/images/structure-fabrication-insulation-work/01.webp"/>
+                            <img data-cms-cover="structure-fabrication-insulation-work:0" alt="Structure fabrication work" decoding="async" loading="lazy" src="assets/images/structure-fabrication-insulation-work/01.webp"/>
                             <div class="feature-body">
                                 <span>
                                     01 / ENGINEERING
                                 </span>
-                                <h3>
+                                <h3 data-cms-related="structure-fabrication-insulation-work:name">
                                     Fabrication &amp; structural works
                                 </h3>
                                 <span class="feature-arr">
@@ -402,12 +405,12 @@
                             </div>
                         </a>
                         <a class="feature-card reveal" href="service.html?service=design-engineering-services">
-                            <img alt="Engineering and facility design project" decoding="async" loading="lazy" src="assets/images/design-engineering-services/01.webp"/>
+                            <img data-cms-cover="design-engineering-services:0" alt="Engineering and facility design project" decoding="async" loading="lazy" src="assets/images/design-engineering-services/01.webp"/>
                             <div class="feature-body">
                                 <span>
                                     02 / FACILITIES
                                 </span>
-                                <h3>
+                                <h3 data-cms-related="design-engineering-services:name">
                                     Design &amp; facility solutions
                                 </h3>
                                 <span class="feature-arr">
@@ -416,12 +419,12 @@
                             </div>
                         </a>
                         <a class="feature-card reveal" href="service.html?service=industrial-hygiene-services">
-                            <img alt="Industrial hygiene services" decoding="async" loading="lazy" src="assets/images/industrial-hygiene-services/01.webp"/>
+                            <img data-cms-cover="industrial-hygiene-services:0" alt="Industrial hygiene services" decoding="async" loading="lazy" src="assets/images/industrial-hygiene-services/01.webp"/>
                             <div class="feature-body">
                                 <span>
                                     03 / TECHNICAL
                                 </span>
-                                <h3>
+                                <h3 data-cms-related="industrial-hygiene-services:name">
                                     Industrial hygiene &amp; maintenance
                                 </h3>
                                 <span class="feature-arr">
@@ -436,10 +439,10 @@
 
             <section class="section section-alt">
                 <div class="container split">
-                    <div class="split-visual reveal company-slideshow">
+                    <div data-cms-group="index.slideshow" class="split-visual reveal company-slideshow">
                         <img alt="Offshore oil and gas platform" class="company-slide company-slide-offshore" decoding="async" loading="lazy" src="assets/images/contact-us/01.webp"/>
                         <img alt="Onshore industrial plant and engineering facilities" class="company-slide company-slide-onshore" decoding="async" loading="lazy" src="assets/images/home/company-onshore.webp"/>
-                        <div class="frame-caption">
+                        <div data-cms-text="index.text.4" class="frame-caption">
                             MIRI · SARAWAK · MALAYSIA
                         </div>
                         <button aria-label="Pause automatic photo changes" aria-pressed="false" class="slide-toggle" id="company-slide-toggle" type="button">
@@ -447,52 +450,52 @@
                         </button>
                     </div>
                     <div class="reveal">
-                        <div class="eyebrow">
+                        <div data-cms-text="index.text.5" class="eyebrow">
                             THE COMPANY
                         </div>
-                        <h2>
+                        <h2 data-cms-text="index.text.6 index.text.7">
                             Capability
                             <br/>
                             Commitment
                             <br/>
-                            <span class="accent">
+                            <span data-cms-text="index.text.8" class="accent">
                                 Confidence
                             </span>
                         </h2>
-                        <p class="lead">
+                        <p data-cms-text="index.text.9" class="lead">
                             Established in 2012 and based in Miri, Modern Era Plus is a Malaysian-owned company supporting the needs of industrial operations and facilities.
                         </p>
-                        <p>
+                        <p data-cms-text="index.text.10">
                             Our approach brings together practical site knowledge, technical coordination and a strong emphasis on safety, quality and dependable project delivery.
                         </p>
                         <div class="stat-list">
                             <div class="stat-box">
-                                <div class="n">
+                                <div data-cms-text="index.text.11" class="n">
                                     2012
                                 </div>
-                                <div class="s">
+                                <div data-cms-text="index.text.12" class="s">
                                     Established in Miri
                                 </div>
                             </div>
                             <div class="stat-box">
-                                <div class="n">
+                                <div data-cms-text="index.text.13" class="n">
                                     Onshore
                                 </div>
-                                <div class="s">
+                                <div data-cms-text="index.text.14" class="s">
                                     Facility environments
                                 </div>
                             </div>
                             <div class="stat-box">
-                                <div class="n">
+                                <div data-cms-text="index.text.15" class="n">
                                     Offshore
                                 </div>
-                                <div class="s">
+                                <div data-cms-text="index.text.16" class="s">
                                     Industry-focused works
                                 </div>
                             </div>
                         </div>
                         <div style="margin-top:30px">
-                            <a class="text-link" href="about.html">
+                            <a data-cms-text="index.text.17" class="text-link" href="about.html">
                                 Learn about the company
                                 <span class="arr">
                                     ↗
@@ -508,18 +511,18 @@
                 <div class="container">
                     <div class="section-header reveal">
                         <div>
-                            <div class="eyebrow">
+                            <div data-cms-text="index.text.18" class="eyebrow">
                                 CAPABILITY SPOTLIGHT
                             </div>
-                            <h2>
+                            <h2 data-cms-text="index.text.19">
                                 From design to
                                 <br/>
-                                <span class="accent">
+                                <span data-cms-text="index.text.20" class="accent">
                                     delivery
                                 </span>
                             </h2>
                         </div>
-                        <p>
+                        <p data-cms-text="index.text.21">
                             An extensive service portfolio spanning engineering, living-quarter fit-outs, industrial safety and maintenance support.
                         </p>
                     </div>
@@ -528,7 +531,7 @@
                         <img alt="Site facility installation" decoding="async" loading="lazy" src="assets/images/laboratory-construction/01.webp"/>
                     </div>
                     <div class="btn-row" style="margin-top:29px">
-                        <a class="btn btn-outline" href="services.html">
+                        <a data-cms-text="index.text.22" class="btn btn-outline" href="services.html">
                             Browse the full service catalogue
                             <span>
                                 ↗
@@ -542,7 +545,7 @@
             <section class="section section-alt">
                 <div class="container tech-teaser">
                     <a aria-label="View Pipe-in-Liner technology video" class="video-visual reveal" href="technology.html">
-                        <img alt="Pipe rehabilitation workers on site" decoding="async" loading="lazy" src="assets/images/photo-pipe-in-liner/01.webp"/>
+                        <img data-cms-pipeline="first" alt="Pipe rehabilitation workers on site" decoding="async" loading="lazy" src="assets/images/photo-pipe-in-liner/01.webp"/>
                         <span class="video-play">
                             <span>
                                 ▶
@@ -550,21 +553,21 @@
                         </span>
                     </a>
                     <div class="reveal">
-                        <div class="eyebrow">
+                        <div data-cms-text="index.text.23" class="eyebrow">
                             ENGINEERING TECHNOLOGY
                         </div>
-                        <h2>
+                        <h2 data-cms-text="index.text.24">
                             A closer look at
                             <br/>
-                            <span class="accent">
+                            <span data-cms-text="index.text.25" class="accent">
                                 Pipe-in-Liner
                             </span>
                         </h2>
-                        <p class="lead">
+                        <p data-cms-text="index.text.26" class="lead">
                             Explore the original engineering reference diagrams, on-site imagery and technical demonstration video from the company's ASOE material.
                         </p>
                         <div class="btn-row">
-                            <a class="btn btn-primary" href="technology.html">
+                            <a data-cms-text="index.text.27" class="btn btn-primary" href="technology.html">
                                 Explore pipe technology
                                 <span>
                                     ↗
@@ -580,18 +583,18 @@
                 <div class="container">
                     <div class="section-header reveal">
                         <div>
-                            <div class="eyebrow">
+                            <div data-cms-text="index.text.28" class="eyebrow">
                                 WORK IN PICTURES
                             </div>
-                            <h2>
+                            <h2 data-cms-text="index.text.29">
                                 Experience that
                                 <br/>
-                                <span class="accent">
+                                <span data-cms-text="index.text.30" class="accent">
                                     speaks visually
                                 </span>
                             </h2>
                         </div>
-                        <a class="text-link" href="projects.html">
+                        <a data-cms-text="index.text.31" class="text-link" href="projects.html">
                             More project imagery
                             <span class="arr">
                                 ↗
@@ -600,23 +603,23 @@
                     </div>
                     <div class="project-grid">
                         <a class="project-panel reveal" href="projects.html">
-                            <img alt="Before and after project experience montage" decoding="async" loading="lazy" src="assets/images/project-experience/01.webp" style="object-fit:contain;background:#e6edf0"/>
+                            <img data-cms-image="projects.progress" alt="Before and after project experience montage" decoding="async" loading="lazy" src="assets/images/project-experience/01.webp" style="object-fit:contain;background:#e6edf0"/>
                             <div class="body">
-                                <h3>
+                                <h3 data-cms-text="index.text.32">
                                     Before / After
                                 </h3>
-                                <p>
+                                <p data-cms-text="index.text.33">
                                     See transformation and refurbishment examples documented in the original company portfolio.
                                 </p>
                             </div>
                         </a>
                         <a class="project-panel reveal" href="service.html?service=offshore-onshore-drain-and-sewage-line">
-                            <img alt="Drain and sewage maintenance work" decoding="async" loading="lazy" src="assets/images/offshore-onshore-drain-and-sewage-line/02.webp"/>
+                            <img data-cms-cover="offshore-onshore-drain-and-sewage-line:1" alt="Drain and sewage maintenance work" decoding="async" loading="lazy" src="assets/images/offshore-onshore-drain-and-sewage-line/02.webp"/>
                             <div class="body">
-                                <h3>
+                                <h3 data-cms-related="offshore-onshore-drain-and-sewage-line:name">
                                     Maintenance in action
                                 </h3>
-                                <p>
+                                <p data-cms-related="offshore-onshore-drain-and-sewage-line:summary">
                                     Field photographs from pipe-cleaning and industrial maintenance activities.
                                 </p>
                             </div>

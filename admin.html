@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Site editor | Modern Era Plus</title>
+  <link rel="icon" href="assets/images/mep-official-logo.jpg">
+  <link rel="stylesheet" href="admin.css">
+  <script defer src="admin.js"></script>
+</head>
+<body>
+  <header class="editor-top">
+    <a class="editor-brand" href="index.html"><img src="assets/images/mep-official-logo.jpg" alt="">Modern Era Plus</a>
+    <nav><a href="index.html">View website</a><button id="logout" hidden>Sign out</button></nav>
+  </header>
+  <main>
+    <section id="signin" class="signin">
+      <h1>Admin sign in</h1>
+      <form id="login-form">
+        <label>Username<input name="username" autocomplete="username" required></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+        <button class="primary">Sign in</button>
+      </form>
+      <p id="login-message" class="message" role="status"></p>
+    </section>
+    <section id="editor" hidden>
+      <header class="workspace-bar">
+        <div><h1>Website editor</h1><p id="publish-message" role="status">Published website is up to date.</p></div>
+        <div class="toolbar"><button id="refresh-preview" type="button">Refresh preview</button><button id="publish" class="primary" type="button" disabled>Publish changes</button></div>
+      </header>
+      <div class="workspace">
+        <section class="inspector" aria-label="Page controls">
+          <label>Page<select id="page"></select></label>
+          <label>Find a field<input id="filter" type="search" placeholder="Title, slideshow, photo…"></label>
+          <p id="page-notes" class="page-notes"></p>
+          <div id="fields"></div>
+        </section>
+        <section class="preview">
+          <iframe id="preview" title="Website preview" sandbox="allow-same-origin allow-scripts allow-forms"></iframe>
+        </section>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

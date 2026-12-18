@@ -1,0 +1,2525 @@
+{
+  "pages": [
+    {
+      "id": "index",
+      "title": "Home",
+      "url": "index.html"
+    },
+    {
+      "id": "about",
+      "title": "Company",
+      "url": "about.html"
+    },
+    {
+      "id": "services",
+      "title": "Capabilities overview",
+      "url": "services.html"
+    },
+    {
+      "id": "service",
+      "title": "Capability page copy",
+      "url": "service.html"
+    },
+    {
+      "id": "projects",
+      "title": "Projects",
+      "url": "projects.html"
+    },
+    {
+      "id": "technology",
+      "title": "ASOE Technology",
+      "url": "technology.html"
+    },
+    {
+      "id": "hse",
+      "title": "HSE & Quality",
+      "url": "hse.html"
+    },
+    {
+      "id": "contact",
+      "title": "Contact",
+      "url": "contact.html"
+    },
+    {
+      "id": "cap:design-engineering-services",
+      "title": "Design & Engineering Services",
+      "url": "service.html?service=design-engineering-services"
+    },
+    {
+      "id": "cap:structure-fabrication-insulation-work",
+      "title": "Structure Fabrication & Insulation Work",
+      "url": "service.html?service=structure-fabrication-insulation-work"
+    },
+    {
+      "id": "cap:steel-fabrication",
+      "title": "Steel Fabrication",
+      "url": "service.html?service=steel-fabrication"
+    },
+    {
+      "id": "cap:automated-orbital-welding-machine",
+      "title": "Automated Orbital Welding Machine",
+      "url": "service.html?service=automated-orbital-welding-machine"
+    },
+    {
+      "id": "cap:laboratory-construction",
+      "title": "Laboratory Construction",
+      "url": "service.html?service=laboratory-construction"
+    },
+    {
+      "id": "cap:expandable-house",
+      "title": "Expandable House",
+      "url": "service.html?service=expandable-house"
+    },
+    {
+      "id": "cap:ceiling",
+      "title": "Ceiling",
+      "url": "service.html?service=ceiling"
+    },
+    {
+      "id": "cap:deck-covering",
+      "title": "Deck Covering",
+      "url": "service.html?service=deck-covering"
+    },
+    {
+      "id": "cap:door",
+      "title": "Door",
+      "url": "service.html?service=door"
+    },
+    {
+      "id": "cap:furniture",
+      "title": "Furniture",
+      "url": "service.html?service=furniture"
+    },
+    {
+      "id": "cap:lighting-fixture",
+      "title": "Lighting Fixture",
+      "url": "service.html?service=lighting-fixture"
+    },
+    {
+      "id": "cap:unit-toilet",
+      "title": "Unit Toilet",
+      "url": "service.html?service=unit-toilet"
+    },
+    {
+      "id": "cap:wall",
+      "title": "Wall",
+      "url": "service.html?service=wall"
+    },
+    {
+      "id": "cap:industrial-hygiene-services",
+      "title": "Industrial Hygiene Services",
+      "url": "service.html?service=industrial-hygiene-services"
+    },
+    {
+      "id": "cap:offshore-onshore-drain-and-sewage-line",
+      "title": "Offshore-Onshore Drain and Sewage Line",
+      "url": "service.html?service=offshore-onshore-drain-and-sewage-line"
+    },
+    {
+      "id": "cap:asoe-trenchless-pipe-solution",
+      "title": "Asoe Trenchless Pipe Solution",
+      "url": "service.html?service=asoe-trenchless-pipe-solution"
+    },
+    {
+      "id": "cap:supplies-consumable-tools-ppe-safety-equipment",
+      "title": "Supplies, Consumable Tools, PPE & Safety Equipment",
+      "url": "service.html?service=supplies-consumable-tools-ppe-safety-equipment"
+    },
+    {
+      "id": "careers",
+      "title": "Assistant Robot · Careers",
+      "url": "contact.html"
+    }
+  ],
+  "fields": {
+    "cap:design-engineering-services.name": {
+      "page": "cap:design-engineering-services",
+      "kind": "text",
+      "label": "Title",
+      "default": "Design & Engineering Services",
+      "max": 400,
+      "section": "Capability"
+    },
+    "cap:design-engineering-services.summary": {
+      "page": "cap:design-engineering-services",
+      "kind": "text",
+      "label": "Summary",
+      "default": "Engineering-led planning, technical coordination and project delivery support.",
+      "max": 400,
+      "section": "Capability"
+    },
+    "cap:design-engineering-services.detail": {
+      "page": "cap:design-engineering-services",
+      "kind": "text",
+      "label": "Description",
+      "default": "Explore visual references to engineering coordination, interiors and project works.",
+      "max": 3000,
+      "section": "Capability"
+    },
+    "cap:design-engineering-services.images": {
+      "page": "cap:design-engineering-services",
+      "kind": "media",
+      "label": "Capability photographs",
+      "default": [
+        {
+          "url": "assets/images/design-engineering-services/01.webp",
+          "width": 216,
+          "height": 164
+        },
+        {
+          "url": "assets/images/design-engineering-services/02.webp",
+          "width": 185,
+          "height": 144
+        },
+        {
+          "url": "assets/images/design-engineering-services/03.webp",
+          "width": 294,
+          "height": 133
+        },
+        {
+          "url": "assets/images/design-engineering-services/04.webp",
+          "width": 214,
+          "height": 164
+        },
+        {
+          "url": "assets/images/design-engineering-services/05.webp",
+          "width": 294,
+          "height": 133
+        },
+        {
+          "url": "assets/images/design-engineering-services/06.webp",
+          "width": 218,
+          "height": 167
+        },
+        {
+          "url": "assets/images/design-engineering-services/07.webp",
+          "width": 216,
+          "height": 164
+        },
+        {
+          "url": "assets/images/design-engineering-services/08.webp",
+          "width": 216,
+          "height": 162
+        },
+        {
+          "url": "assets/images/design-engineering-services/09.webp",
+          "width": 216,
+          "height": 164
+        },
+        {
+          "url": "assets/images/design-engineering-services/10.webp",
+          "width": 294,
+          "height": 134
+        }
+      ],
+      "limit": 20,
+      "mediaType": "image",
+      "section": "Media"
+    },
+    "cap:structure-fabrication-insulation-work.name": {
+      "page": "cap:structure-fabrication-insulation-work",
+      "kind": "text",
+      "label": "Title",
+      "default": "Structure Fabrication & Insulation Work",
+      "max": 400,
+      "section": "Capability"
+    },
+    "cap:structure-fabrication-insulation-work.summary": {
+      "page": "cap:structure-fabrication-insulation-work",
+      "kind": "text",
+      "label": "Summary",
+      "default": "Structural fabrication, installation and insulation-related work.",
+      "max": 400,
+      "section": "Capability"
+    },
+    "cap:structure-fabrication-insulation-work.detail": {
+      "page": "cap:structure-fabrication-insulation-work",
+      "kind": "text",
+      "label": "Description",
+      "default": "An overview of documented structural works, installation stages and insulation applications.",
+      "max": 3000,
+      "section": "Capability"
+    },
+    "cap:structure-fabrication-insulation-work.images": {
+      "page": "cap:structure-fabrication-insulation-work",
+      "kind": "media",
+      "label": "Capability photographs",
+      "default": [
+        {
+          "url": "assets/images/structure-fabrication-insulation-work/01.webp",
+          "width": 382,
+          "height": 206
+        },
+        {
+          "url": "assets/images/structure-fabrication-insulation-work/02.webp",
+          "width": 416,
+          "height": 225
+        },
+        {
+          "url": "assets/images/structure-fabrication-insulation-work/03.webp",
+          "width": 382,
+          "height": 206
+        },
+        {
+          "url": "assets/images/structure-fabrication-insulation-work/04.webp",
+          "width": 406,
+          "height": 219
+        },
+        {
+          "url": "assets/images/structure-fabrication-insulation-work/05.webp",
+          "width": 394,
+          "height": 212
+        },
+        {
+          "url": "assets/images/structure-fabrication-insulation-work/06.webp",
+          "width": 366,
+          "height": 197
+        }
+      ],
+      "limit": 20,
+      "mediaType": "image",
+      "section": "Media"
+    },
+    "cap:steel-fabrication.name": {
+      "page": "cap:steel-fabrication",
+      "kind": "text",
+      "label": "Title",
+      "default": "Steel Fabrication",
+      "max": 400,
+      "section": "Capability"
+    },
+    "cap:steel-fabrication.summary": {
+      "page": "cap:steel-fabrication",
+      "kind": "text",
+      "label": "Summary",
+      "default": "Practical fabrication solutions and steel-based equipment.",
+      "max": 400,
+      "section": "Capability"
+    },
+    "cap:steel-fabrication.detail": {
+      "page": "cap:steel-fabrication",
+      "kind": "text",
+      "label": "Description",
+      "default": "Project imagery includes fabricated units and steelwork applications.",
+      "max": 3000,
+      "section": "Capability"
+    },
+    "cap:steel-fabrication.images": {
+      "page": "cap:steel-fabrication",
+      "kind": "media",
+      "label": "Capability photographs",
+      "default": [
+        {
+          "url": "assets/images/steel-fabrication/01.webp",
+          "width": 262,
+          "height": 141
+        },
+        {
+          "url": "assets/images/steel-fabrication/02.webp",
+          "width": 275,
+          "height": 148
+        },
+        {
+          "url": "assets/images/steel-fabrication/03.webp",
+          "width": 114,
+          "height": 148
+        },
+        {
+          "url": "assets/images/steel-fabrication/04.webp",
+          "width": 258,
+          "height": 137
+        }
+      ],
+      "limit": 20,
+      "mediaType": "image",
+      "section": "Media"
+    },
+    "cap:automated-orbital-welding-machine.name": {
+      "page": "cap:automated-orbital-welding-machine",
+      "kind": "text",
+      "label": "Title",
+      "default": "Automated Orbital Welding Machine",
+      "max": 400,
+      "section": "Capability"
+    },
+    "cap:automated-orbital-welding-machine.summary": {
+      "page": "cap:automated-orbital-welding-machine",
+      "kind": "text",
+      "label": "Summary",
+      "default": "Specialised orbital welding equipment and related applications.",
+      "max": 400,
+      "section": "Capability"
+    },
+    "cap:automated-orbital-welding-machine.detail": {
+      "page": "cap:automated-orbital-welding-machine",
+      "kind": "text",
+      "label": "Description",
+      "default": "Images from the company archive illustrating orbital welding equipment and examples.",
+      "max": 3000,
+      "section": "Capability"
+    },
+    "cap:automated-orbital-welding-machine.images": {
+      "page": "cap:automated-orbital-welding-machine",
+      "kind": "media",
+      "label": "Capability photographs",
+      "default": [
+        {
+          "url": "assets/images/automated-orbital-welding-machine/01.webp",
+          "width": 210,
+          "height": 279
+        },
+        {
+          "url": "assets/images/automated-orbital-welding-machine/02.webp",
+          "width": 474,
+          "height": 269
+        },
+        {
+          "url": "assets/images/automated-orbital-welding-machine/03.webp",
+          "width": 210,
+          "height": 279
+        },
+        {
+          "url": "assets/images/automated-orbital-welding-machine/04.webp",
+          "width": 468,
+          "height": 253
+        }
+      ],
+      "limit": 20,
+      "mediaType": "image",
+      "section": "Media"
+    },
+    "cap:laboratory-construction.name": {
+      "page": "cap:laboratory-construction",
+      "kind": "text",
+      "label": "Title",
+      "default": "Laboratory Construction",
+      "max": 400,
+      "section": "Capability"
+    },
+    "cap:laboratory-construction.summary": {
+      "page": "cap:laboratory-construction",
+      "kind": "text",
+      "label": "Summary",
+      "default": "Facility fit-out and laboratory-related construction work.",
+      "max": 400,
+      "section": "Capability"
+    },
+    "cap:laboratory-construction.detail": {
+      "page": "cap:laboratory-construction",
+      "kind": "text",
+      "label": "Description",
+      "default": "A selection of facilities, fit-out and site installation photographs.",
+      "max": 3000,
+      "section": "Capability"
+    },
+    "cap:laboratory-construction.images": {
+      "page": "cap:laboratory-construction",
+      "kind": "media",
+      "label": "Capability photographs",
+      "default": [
+        {
+          "url": "assets/images/laboratory-construction/01.webp",
+          "width": 329,
+          "height": 177
+        },
+        {
+          "url": "assets/images/laboratory-construction/02.webp",
+          "width": 146,
+          "height": 216
+        },
+        {
+          "url": "assets/images/laboratory-construction/03.webp",
+          "width": 279,
+          "height": 149
+        },
+        {
+          "url": "assets/images/laboratory-construction/04.webp",
+          "width": 144,
+          "height": 216
+        },
+        {
+          "url": "assets/images/laboratory-construction/05.webp",
+          "width": 303,
+          "height": 163
+        }
+      ],
+      "limit": 20,
+      "mediaType": "image",
+      "section": "Media"
+    },
+    "cap:expandable-house.name": {
+      "page": "cap:expandable-house",
+      "kind": "text",
+      "label": "Title",
+      "default": "Expandable House",
+      "max": 400,
+      "section": "Capability"
+    },
+    "cap:expandable-house.summary": {
+      "page": "cap:expandable-house",
+      "kind": "text",
+      "label": "Summary",
+      "default": "Expandable and modular accommodation concepts.",
+      "max": 400,
+      "section": "Capability"
+    },
+    "cap:expandable-house.detail": {
+      "page": "cap:expandable-house",
+      "kind": "text",
+      "label": "Description",
+      "default": "Visual references to expandable housing and modular building concepts.",
+      "max": 3000,
+      "section": "Capability"
+    },
+    "cap:expandable-house.images": {
+      "page": "cap:expandable-house",
+      "kind": "media",
+      "label": "Capability photographs",
+      "default": [
+        {
+          "url": "assets/images/expandable-house/01.webp",
+          "width": 594,
+          "height": 403
+        },
+        {
+          "url": "assets/images/expandable-house/02.webp",
+          "width": 349,
+          "height": 244
+        },
+        {
+          "url": "assets/images/expandable-house/03.webp",
+          "width": 352,
+          "height": 252
+        }
+      ],
+      "limit": 20,
+      "mediaType": "image",
+      "section": "Media"
+    },
+    "cap:ceiling.name": {
+      "page": "cap:ceiling",
+      "kind": "text",
+      "label": "Title",
+      "default": "Ceiling",
+      "max": 400,
+      "section": "Capability"
+    },
+    "cap:ceiling.summary": {
+      "page": "cap:ceiling",
+      "kind": "text",
+      "label": "Summary",
+      "default": "Ceiling installations and refurbishment details.",
+      "max": 400,
+      "section": "Capability"
+    },
+    "cap:ceiling.detail": {
+      "page": "cap:ceiling",
+      "kind": "text",
+      "label": "Description",
+      "default": "Photographic examples from interior ceiling and accommodation work.",
+      "max": 3000,
+      "section": "Capability"
+    },
+    "cap:ceiling.images": {
+      "page": "cap:ceiling",
+      "kind": "media",
+      "label": "Capability photographs",
+      "default": [
+        {
+          "url": "assets/images/ceiling/01.webp",
+          "width": 214,
+          "height": 163
+        },
+        {
+          "url": "assets/images/ceiling/02.webp",
+          "width": 214,
+          "height": 165
+        }
+      ],
+      "limit": 20,
+      "mediaType": "image",
+      "section": "Media"
+    },
+    "cap:deck-covering.name": {
+      "page": "cap:deck-covering",
+      "kind": "text",
+      "label": "Title",
+      "default": "Deck Covering",
+      "max": 400,
+      "section": "Capability"
+    },
+    "cap:deck-covering.summary": {
+      "page": "cap:deck-covering",
+      "kind": "text",
+      "label": "Summary",
+      "default": "Floor and deck covering for functional interior environments.",
+      "max": 400,
+      "section": "Capability"
+    },
+    "cap:deck-covering.detail": {
+      "page": "cap:deck-covering",
+      "kind": "text",
+      "label": "Description",
+      "default": "A gallery of floor/deck covering solutions from the original website materials.",
+      "max": 3000,
+      "section": "Capability"
+    },
+    "cap:deck-covering.images": {
+      "page": "cap:deck-covering",
+      "kind": "media",
+      "label": "Capability photographs",
+      "default": [
+        {
+          "url": "assets/images/deck-covering/01.webp",
+          "width": 213,
+          "height": 164
+        },
+        {
+          "url": "assets/images/deck-covering/02.webp",
+          "width": 125,
+          "height": 167
+        },
+        {
+          "url": "assets/images/deck-covering/03.webp",
+          "width": 217,
+          "height": 163
+        },
+        {
+          "url": "assets/images/deck-covering/04.webp",
+          "width": 216,
+          "height": 163
+        },
+        {
+          "url": "assets/images/deck-covering/05.webp",
+          "width": 185,
+          "height": 140
+        },
+        {
+          "url": "assets/images/deck-covering/06.webp",
+          "width": 214,
+          "height": 164
+        },
+        {
+          "url": "assets/images/deck-covering/07.webp",
+          "width": 214,
+          "height": 165
+        }
+      ],
+      "limit": 20,
+      "mediaType": "image",
+      "section": "Media"
+    },
+    "cap:door.name": {
+      "page": "cap:door",
+      "kind": "text",
+      "label": "Title",
+      "default": "Door",
+      "max": 400,
+      "section": "Capability"
+    },
+    "cap:door.summary": {
+      "page": "cap:door",
+      "kind": "text",
+      "label": "Summary",
+      "default": "Doors and associated interior installation works.",
+      "max": 400,
+      "section": "Capability"
+    },
+    "cap:door.detail": {
+      "page": "cap:door",
+      "kind": "text",
+      "label": "Description",
+      "default": "Existing site photographs showing door and enclosure applications.",
+      "max": 3000,
+      "section": "Capability"
+    },
+    "cap:door.images": {
+      "page": "cap:door",
+      "kind": "media",
+      "label": "Capability photographs",
+      "default": [
+        {
+          "url": "assets/images/door/01.webp",
+          "width": 219,
+          "height": 166
+        },
+        {
+          "url": "assets/images/door/02.webp",
+          "width": 120,
+          "height": 170
+        },
+        {
+          "url": "assets/images/door/03.webp",
+          "width": 218,
+          "height": 166
+        }
+      ],
+      "limit": 20,
+      "mediaType": "image",
+      "section": "Media"
+    },
+    "cap:furniture.name": {
+      "page": "cap:furniture",
+      "kind": "text",
+      "label": "Title",
+      "default": "Furniture",
+      "max": 400,
+      "section": "Capability"
+    },
+    "cap:furniture.summary": {
+      "page": "cap:furniture",
+      "kind": "text",
+      "label": "Summary",
+      "default": "Furniture provision and interior furnishing work.",
+      "max": 400,
+      "section": "Capability"
+    },
+    "cap:furniture.detail": {
+      "page": "cap:furniture",
+      "kind": "text",
+      "label": "Description",
+      "default": "Interior furnishings and accommodation references from the company archive.",
+      "max": 3000,
+      "section": "Capability"
+    },
+    "cap:furniture.images": {
+      "page": "cap:furniture",
+      "kind": "media",
+      "label": "Capability photographs",
+      "default": [
+        {
+          "url": "assets/images/furniture/01.webp",
+          "width": 214,
+          "height": 163
+        },
+        {
+          "url": "assets/images/furniture/02.webp",
+          "width": 217,
+          "height": 167
+        },
+        {
+          "url": "assets/images/furniture/03.webp",
+          "width": 214,
+          "height": 164
+        }
+      ],
+      "limit": 20,
+      "mediaType": "image",
+      "section": "Media"
+    },
+    "cap:lighting-fixture.name": {
+      "page": "cap:lighting-fixture",
+      "kind": "text",
+      "label": "Title",
+      "default": "Lighting Fixture",
+      "max": 400,
+      "section": "Capability"
+    },
+    "cap:lighting-fixture.summary": {
+      "page": "cap:lighting-fixture",
+      "kind": "text",
+      "label": "Summary",
+      "default": "Lighting fixture installation and modernisation.",
+      "max": 400,
+      "section": "Capability"
+    },
+    "cap:lighting-fixture.detail": {
+      "page": "cap:lighting-fixture",
+      "kind": "text",
+      "label": "Description",
+      "default": "Project photographs of mounted lighting and associated fittings.",
+      "max": 3000,
+      "section": "Capability"
+    },
+    "cap:lighting-fixture.images": {
+      "page": "cap:lighting-fixture",
+      "kind": "media",
+      "label": "Capability photographs",
+      "default": [
+        {
+          "url": "assets/images/lighting-fixture/01.webp",
+          "width": 218,
+          "height": 161
+        },
+        {
+          "url": "assets/images/lighting-fixture/02.webp",
+          "width": 185,
+          "height": 141
+        },
+        {
+          "url": "assets/images/lighting-fixture/03.webp",
+          "width": 214,
+          "height": 163
+        }
+      ],
+      "limit": 20,
+      "mediaType": "image",
+      "section": "Media"
+    },
+    "cap:unit-toilet.name": {
+      "page": "cap:unit-toilet",
+      "kind": "text",
+      "label": "Title",
+      "default": "Unit Toilet",
+      "max": 400,
+      "section": "Capability"
+    },
+    "cap:unit-toilet.summary": {
+      "page": "cap:unit-toilet",
+      "kind": "text",
+      "label": "Summary",
+      "default": "Toilet unit and washroom fit-out work.",
+      "max": 400,
+      "section": "Capability"
+    },
+    "cap:unit-toilet.detail": {
+      "page": "cap:unit-toilet",
+      "kind": "text",
+      "label": "Description",
+      "default": "Original photographs documenting toilet and washroom installations.",
+      "max": 3000,
+      "section": "Capability"
+    },
+    "cap:unit-toilet.images": {
+      "page": "cap:unit-toilet",
+      "kind": "media",
+      "label": "Capability photographs",
+      "default": [
+        {
+          "url": "assets/images/unit-toilet/01.webp",
+          "width": 114,
+          "height": 162
+        },
+        {
+          "url": "assets/images/unit-toilet/02.webp",
+          "width": 114,
+          "height": 162
+        },
+        {
+          "url": "assets/images/unit-toilet/03.webp",
+          "width": 114,
+          "height": 163
+        }
+      ],
+      "limit": 20,
+      "mediaType": "image",
+      "section": "Media"
+    },
+    "cap:wall.name": {
+      "page": "cap:wall",
+      "kind": "text",
+      "label": "Title",
+      "default": "Wall",
+      "max": 400,
+      "section": "Capability"
+    },
+    "cap:wall.summary": {
+      "page": "cap:wall",
+      "kind": "text",
+      "label": "Summary",
+      "default": "Wall finishes, partitioning and interior work.",
+      "max": 400,
+      "section": "Capability"
+    },
+    "cap:wall.detail": {
+      "page": "cap:wall",
+      "kind": "text",
+      "label": "Description",
+      "default": "Selected photographs covering wall and interior refurbishment.",
+      "max": 3000,
+      "section": "Capability"
+    },
+    "cap:wall.images": {
+      "page": "cap:wall",
+      "kind": "media",
+      "label": "Capability photographs",
+      "default": [
+        {
+          "url": "assets/images/wall/01.webp",
+          "width": 134,
+          "height": 163
+        },
+        {
+          "url": "assets/images/wall/02.webp",
+          "width": 214,
+          "height": 164
+        }
+      ],
+      "limit": 20,
+      "mediaType": "image",
+      "section": "Media"
+    },
+    "cap:industrial-hygiene-services.name": {
+      "page": "cap:industrial-hygiene-services",
+      "kind": "text",
+      "label": "Title",
+      "default": "Industrial Hygiene Services",
+      "max": 400,
+      "section": "Capability"
+    },
+    "cap:industrial-hygiene-services.summary": {
+      "page": "cap:industrial-hygiene-services",
+      "kind": "text",
+      "label": "Summary",
+      "default": "Industrial hygiene and workplace environment-related services.",
+      "max": 400,
+      "section": "Capability"
+    },
+    "cap:industrial-hygiene-services.detail": {
+      "page": "cap:industrial-hygiene-services",
+      "kind": "text",
+      "label": "Description",
+      "default": "The legacy website includes medical surveillance and local exhaust ventilation inspection references.",
+      "max": 3000,
+      "section": "Capability"
+    },
+    "cap:industrial-hygiene-services.images": {
+      "page": "cap:industrial-hygiene-services",
+      "kind": "media",
+      "label": "Capability photographs",
+      "default": [
+        {
+          "url": "assets/images/industrial-hygiene-services/01.webp",
+          "width": 304,
+          "height": 161
+        },
+        {
+          "url": "assets/images/industrial-hygiene-services/02.webp",
+          "width": 299,
+          "height": 161
+        },
+        {
+          "url": "assets/images/industrial-hygiene-services/03.webp",
+          "width": 271,
+          "height": 145
+        },
+        {
+          "url": "assets/images/industrial-hygiene-services/04.webp",
+          "width": 282,
+          "height": 151
+        }
+      ],
+      "limit": 20,
+      "mediaType": "image",
+      "section": "Media"
+    },
+    "cap:offshore-onshore-drain-and-sewage-line.name": {
+      "page": "cap:offshore-onshore-drain-and-sewage-line",
+      "kind": "text",
+      "label": "Title",
+      "default": "Offshore-Onshore Drain and Sewage Line",
+      "max": 400,
+      "section": "Capability"
+    },
+    "cap:offshore-onshore-drain-and-sewage-line.summary": {
+      "page": "cap:offshore-onshore-drain-and-sewage-line",
+      "kind": "text",
+      "label": "Summary",
+      "default": "Drain and sewage line cleaning and site maintenance.",
+      "max": 400,
+      "section": "Capability"
+    },
+    "cap:offshore-onshore-drain-and-sewage-line.detail": {
+      "page": "cap:offshore-onshore-drain-and-sewage-line",
+      "kind": "text",
+      "label": "Description",
+      "default": "Before, during and after field images of drain and pipe cleaning activities.",
+      "max": 3000,
+      "section": "Capability"
+    },
+    "cap:offshore-onshore-drain-and-sewage-line.images": {
+      "page": "cap:offshore-onshore-drain-and-sewage-line",
+      "kind": "media",
+      "label": "Capability photographs",
+      "default": [
+        {
+          "url": "assets/images/offshore-onshore-drain-and-sewage-line/01.webp",
+          "width": 204,
+          "height": 304
+        },
+        {
+          "url": "assets/images/offshore-onshore-drain-and-sewage-line/02.webp",
+          "width": 370,
+          "height": 199
+        },
+        {
+          "url": "assets/images/offshore-onshore-drain-and-sewage-line/03.webp",
+          "width": 204,
+          "height": 304
+        },
+        {
+          "url": "assets/images/offshore-onshore-drain-and-sewage-line/04.webp",
+          "width": 204,
+          "height": 304
+        },
+        {
+          "url": "assets/images/offshore-onshore-drain-and-sewage-line/05.webp",
+          "width": 204,
+          "height": 304
+        }
+      ],
+      "limit": 20,
+      "mediaType": "image",
+      "section": "Media"
+    },
+    "cap:asoe-trenchless-pipe-solution.name": {
+      "page": "cap:asoe-trenchless-pipe-solution",
+      "kind": "text",
+      "label": "Title",
+      "default": "Asoe Trenchless Pipe Solution",
+      "max": 400,
+      "section": "Capability"
+    },
+    "cap:asoe-trenchless-pipe-solution.summary": {
+      "page": "cap:asoe-trenchless-pipe-solution",
+      "kind": "text",
+      "label": "Summary",
+      "default": "Trenchless pipe rehabilitation concepts and field demonstrations.",
+      "max": 400,
+      "section": "Capability"
+    },
+    "cap:asoe-trenchless-pipe-solution.detail": {
+      "page": "cap:asoe-trenchless-pipe-solution",
+      "kind": "text",
+      "label": "Description",
+      "default": "Explore method illustrations, field images and the original Pipe-in-Liner technical video.",
+      "max": 3000,
+      "section": "Capability"
+    },
+    "cap:asoe-trenchless-pipe-solution.images": {
+      "page": "cap:asoe-trenchless-pipe-solution",
+      "kind": "media",
+      "label": "Capability photographs",
+      "default": [
+        {
+          "url": "assets/images/asoe-trenchless-pipe-solution/01.webp",
+          "width": 733,
+          "height": 398
+        },
+        {
+          "url": "assets/images/asoe-trenchless-pipe-solution/02.webp",
+          "width": 733,
+          "height": 398
+        },
+        {
+          "url": "assets/images/asoe-trenchless-pipe-solution/03.webp",
+          "width": 733,
+          "height": 398
+        },
+        {
+          "url": "assets/images/asoe-trenchless-pipe-solution/04.webp",
+          "width": 733,
+          "height": 398
+        },
+        {
+          "url": "assets/images/asoe-trenchless-pipe-solution/05.webp",
+          "width": 733,
+          "height": 398
+        },
+        {
+          "url": "assets/images/asoe-trenchless-pipe-solution/06.webp",
+          "width": 733,
+          "height": 398
+        }
+      ],
+      "limit": 20,
+      "mediaType": "image",
+      "section": "Media"
+    },
+    "cap:supplies-consumable-tools-ppe-safety-equipment.name": {
+      "page": "cap:supplies-consumable-tools-ppe-safety-equipment",
+      "kind": "text",
+      "label": "Title",
+      "default": "Supplies, Consumable Tools, PPE & Safety Equipment",
+      "max": 400,
+      "section": "Capability"
+    },
+    "cap:supplies-consumable-tools-ppe-safety-equipment.summary": {
+      "page": "cap:supplies-consumable-tools-ppe-safety-equipment",
+      "kind": "text",
+      "label": "Summary",
+      "default": "Site supplies, equipment and personal protective equipment.",
+      "max": 400,
+      "section": "Capability"
+    },
+    "cap:supplies-consumable-tools-ppe-safety-equipment.detail": {
+      "page": "cap:supplies-consumable-tools-ppe-safety-equipment",
+      "kind": "text",
+      "label": "Description",
+      "default": "Reference photographs of industrial supplies and workplace safety equipment.",
+      "max": 3000,
+      "section": "Capability"
+    },
+    "cap:supplies-consumable-tools-ppe-safety-equipment.images": {
+      "page": "cap:supplies-consumable-tools-ppe-safety-equipment",
+      "kind": "media",
+      "label": "Capability photographs",
+      "default": [
+        {
+          "url": "assets/images/supplies-consumable-tools-ppe-safety-equipment/01.webp",
+          "width": 263,
+          "height": 144
+        },
+        {
+          "url": "assets/images/supplies-consumable-tools-ppe-safety-equipment/02.webp",
+          "width": 165,
+          "height": 165
+        },
+        {
+          "url": "assets/images/supplies-consumable-tools-ppe-safety-equipment/03.webp",
+          "width": 151,
+          "height": 165
+        },
+        {
+          "url": "assets/images/supplies-consumable-tools-ppe-safety-equipment/04.webp",
+          "width": 247,
+          "height": 125
+        },
+        {
+          "url": "assets/images/supplies-consumable-tools-ppe-safety-equipment/05.webp",
+          "width": 207,
+          "height": 165
+        }
+      ],
+      "limit": 20,
+      "mediaType": "image",
+      "section": "Media"
+    },
+    "index.slideshow": {
+      "page": "index",
+      "kind": "media",
+      "label": "Company slideshow",
+      "default": [
+        {
+          "url": "assets/images/contact-us/01.webp",
+          "width": 0,
+          "height": 0
+        },
+        {
+          "url": "assets/images/home/company-onshore.webp",
+          "width": 0,
+          "height": 0
+        }
+      ],
+      "limit": 2,
+      "mediaType": "image",
+      "section": "Media"
+    },
+    "projects.progress": {
+      "page": "projects",
+      "kind": "media",
+      "label": "Progress You Can See image",
+      "default": [
+        {
+          "url": "assets/images/project-experience/01.webp",
+          "width": 0,
+          "height": 0
+        }
+      ],
+      "limit": 1,
+      "mediaType": "image",
+      "section": "Media"
+    },
+    "technology.pipeline": {
+      "page": "technology",
+      "kind": "media",
+      "label": "Pipe-in-Liner gallery",
+      "default": [
+        {
+          "url": "assets/images/photo-pipe-in-liner/01.webp",
+          "width": 1090,
+          "height": 811
+        },
+        {
+          "url": "assets/images/photo-pipe-in-liner/02.webp",
+          "width": 707,
+          "height": 872
+        },
+        {
+          "url": "assets/images/photo-pipe-in-liner/03.webp",
+          "width": 939,
+          "height": 620
+        },
+        {
+          "url": "assets/images/photo-pipe-in-liner/04.webp",
+          "width": 742,
+          "height": 849
+        },
+        {
+          "url": "assets/images/photo-pipe-in-liner/05.webp",
+          "width": 1124,
+          "height": 852
+        },
+        {
+          "url": "assets/images/photo-pipe-in-liner/06.webp",
+          "width": 1126,
+          "height": 842
+        },
+        {
+          "url": "assets/images/photo-pipe-in-liner/07.webp",
+          "width": 640,
+          "height": 516
+        },
+        {
+          "url": "assets/images/photo-pipe-in-liner/08.webp",
+          "width": 1129,
+          "height": 850
+        },
+        {
+          "url": "assets/images/photo-pipe-in-liner/09.webp",
+          "width": 709,
+          "height": 859
+        },
+        {
+          "url": "assets/images/photo-pipe-in-liner/10.webp",
+          "width": 1105,
+          "height": 838
+        },
+        {
+          "url": "assets/images/photo-pipe-in-liner/11.webp",
+          "width": 737,
+          "height": 868
+        },
+        {
+          "url": "assets/images/photo-pipe-in-liner/12.webp",
+          "width": 711,
+          "height": 845
+        }
+      ],
+      "limit": 20,
+      "mediaType": "image",
+      "section": "Media"
+    },
+    "technology.video": {
+      "page": "technology",
+      "kind": "media",
+      "label": "Pipe-in-Liner demonstration",
+      "default": [
+        {
+          "url": "assets/video/pipe-in-liner-demonstration.mp4",
+          "width": 0,
+          "height": 0
+        }
+      ],
+      "limit": 1,
+      "mediaType": "video",
+      "section": "Media"
+    },
+    "about.gallery": {
+      "page": "about",
+      "kind": "media",
+      "label": "Company and safety gallery",
+      "default": [
+        {
+          "url": "assets/images/home-photo/01.webp",
+          "width": 253,
+          "height": 178
+        },
+        {
+          "url": "assets/images/home-photo/02.webp",
+          "width": 264,
+          "height": 185
+        },
+        {
+          "url": "assets/images/home-photo/03.webp",
+          "width": 263,
+          "height": 188
+        },
+        {
+          "url": "assets/images/home-photo/04.webp",
+          "width": 252,
+          "height": 180
+        },
+        {
+          "url": "assets/images/home-photo/05.webp",
+          "width": 264,
+          "height": 186
+        },
+        {
+          "url": "assets/images/home-photo/06.webp",
+          "width": 1520,
+          "height": 481
+        }
+      ],
+      "limit": 10,
+      "mediaType": "image",
+      "section": "Media"
+    },
+    "about.animation": {
+      "page": "about",
+      "kind": "media",
+      "label": "Company animated image",
+      "default": [
+        {
+          "url": "assets/images/contact-us/01.webp",
+          "width": 0,
+          "height": 0
+        }
+      ],
+      "limit": 1,
+      "mediaType": "image",
+      "section": "Media"
+    },
+    "hse.animation": {
+      "page": "hse",
+      "kind": "media",
+      "label": "HSE animated image",
+      "default": [
+        {
+          "url": "assets/images/home-photo/01.webp",
+          "width": 0,
+          "height": 0
+        }
+      ],
+      "limit": 1,
+      "mediaType": "image",
+      "section": "Media"
+    },
+    "capabilities.quickComplete": {
+      "page": "services",
+      "kind": "media",
+      "label": "QUICK animation final image",
+      "default": [
+        {
+          "url": "quick-preview-complete.jpg",
+          "width": 0,
+          "height": 0
+        }
+      ],
+      "limit": 1,
+      "mediaType": "image",
+      "section": "Media"
+    },
+    "hse.pdf": {
+      "page": "hse",
+      "kind": "media",
+      "label": "Archived AGM PDF",
+      "default": [
+        {
+          "url": "assets/documents/agm-historical-certificate.pdf",
+          "width": 0,
+          "height": 0
+        }
+      ],
+      "limit": 1,
+      "mediaType": "pdf",
+      "section": "Media"
+    },
+    "contact.image": {
+      "page": "contact",
+      "kind": "media",
+      "label": "Contact bottom image",
+      "default": [
+        {
+          "url": "assets/images/contact-us/02.webp",
+          "width": 0,
+          "height": 0
+        }
+      ],
+      "limit": 1,
+      "mediaType": "image",
+      "section": "Media"
+    },
+    "careers.engineering": {
+      "page": "careers",
+      "kind": "number",
+      "label": "Engineering",
+      "default": 0,
+      "section": "Assistant Robot"
+    },
+    "careers.general": {
+      "page": "careers",
+      "kind": "number",
+      "label": "General Worker",
+      "default": 0,
+      "section": "Assistant Robot"
+    },
+    "careers.office": {
+      "page": "careers",
+      "kind": "number",
+      "label": "Office",
+      "default": 0,
+      "section": "Assistant Robot"
+    },
+    "careers.other": {
+      "page": "careers",
+      "kind": "number",
+      "label": "Other",
+      "default": 0,
+      "section": "Assistant Robot"
+    },
+    "about.text.0": {
+      "page": "about",
+      "kind": "text",
+      "label": "DIV · OUR COMPANY",
+      "default": "OUR COMPANY",
+      "max": 3000,
+      "section": "Quality and competency you can depend on"
+    },
+    "about.text.1": {
+      "page": "about",
+      "kind": "text",
+      "label": "H2 · Quality and competency",
+      "default": "Quality and competency",
+      "max": 3000,
+      "section": "Quality and competency you can depend on"
+    },
+    "about.text.2": {
+      "page": "about",
+      "kind": "text",
+      "label": "H2 · you can depend on",
+      "default": "you can depend on",
+      "max": 3000,
+      "section": "Quality and competency you can depend on"
+    },
+    "about.text.3": {
+      "page": "about",
+      "kind": "text",
+      "label": "P · Modern Era Plus Sdn. Bhd. is a Malaysian-owned company based in Miri",
+      "default": "Modern Era Plus Sdn. Bhd. is a Malaysian-owned company based in Miri, Sarawak, established in 2012.",
+      "max": 3000,
+      "section": "Quality and competency you can depend on"
+    },
+    "about.text.4": {
+      "page": "about",
+      "kind": "text",
+      "label": "P · Our company works with industrial facilities and project teams on en",
+      "default": "Our company works with industrial facilities and project teams on engineering, construction, fabrication, maintenance, living-quarter refurbishment and technical services.",
+      "max": 3000,
+      "section": "Quality and competency you can depend on"
+    },
+    "about.text.5": {
+      "page": "about",
+      "kind": "text",
+      "label": "P · The original corporate profile highlights an emphasis on timely comp",
+      "default": "The original corporate profile highlights an emphasis on timely completion, effective problem-solving and the adoption of health, safety, security and environmental practices.",
+      "max": 3000,
+      "section": "Quality and competency you can depend on"
+    },
+    "about.text.6": {
+      "page": "about",
+      "kind": "text",
+      "label": "A · Explore the service portfolio",
+      "default": "Explore the service portfolio",
+      "max": 3000,
+      "section": "Quality and competency you can depend on"
+    },
+    "about.text.7": {
+      "page": "about",
+      "kind": "text",
+      "label": "A · Our Activity",
+      "default": "Our Activity",
+      "max": 3000,
+      "section": "Quality and competency you can depend on"
+    },
+    "about.text.8": {
+      "page": "about",
+      "kind": "text",
+      "label": "DIV · QUALITY · COMPETENCY · COMMITMENT",
+      "default": "QUALITY · COMPETENCY · COMMITMENT",
+      "max": 3000,
+      "section": "Quality and competency you can depend on"
+    },
+    "about.text.9": {
+      "page": "about",
+      "kind": "text",
+      "label": "DIV · OUR APPROACH",
+      "default": "OUR APPROACH",
+      "max": 3000,
+      "section": "Built on the principles that matter"
+    },
+    "about.text.10": {
+      "page": "about",
+      "kind": "text",
+      "label": "H2 · Built on the principles",
+      "default": "Built on the principles",
+      "max": 3000,
+      "section": "Built on the principles that matter"
+    },
+    "about.text.11": {
+      "page": "about",
+      "kind": "text",
+      "label": "H2 · that matter",
+      "default": "that matter",
+      "max": 3000,
+      "section": "Built on the principles that matter"
+    },
+    "about.text.12": {
+      "page": "about",
+      "kind": "text",
+      "label": "H3 · Quality",
+      "default": "Quality",
+      "max": 3000,
+      "section": "Built on the principles that matter"
+    },
+    "about.text.13": {
+      "page": "about",
+      "kind": "text",
+      "label": "P · Attention to practical engineering requirements, workmanship and pro",
+      "default": "Attention to practical engineering requirements, workmanship and project outcomes.",
+      "max": 3000,
+      "section": "Built on the principles that matter"
+    },
+    "about.text.14": {
+      "page": "about",
+      "kind": "text",
+      "label": "H3 · Safety",
+      "default": "Safety",
+      "max": 3000,
+      "section": "Built on the principles that matter"
+    },
+    "about.text.15": {
+      "page": "about",
+      "kind": "text",
+      "label": "P · Responsibility for safe working practices, workplace health and envi",
+      "default": "Responsibility for safe working practices, workplace health and environmental awareness.",
+      "max": 3000,
+      "section": "Built on the principles that matter"
+    },
+    "about.text.16": {
+      "page": "about",
+      "kind": "text",
+      "label": "H3 · Delivery",
+      "default": "Delivery",
+      "max": 3000,
+      "section": "Built on the principles that matter"
+    },
+    "about.text.17": {
+      "page": "about",
+      "kind": "text",
+      "label": "P · Clear coordination, responsive problem-solving and a focus on agreed",
+      "default": "Clear coordination, responsive problem-solving and a focus on agreed project timelines.",
+      "max": 3000,
+      "section": "Built on the principles that matter"
+    },
+    "about.text.18": {
+      "page": "about",
+      "kind": "text",
+      "label": "DIV · FROM OUR ARCHIVE",
+      "default": "FROM OUR ARCHIVE",
+      "max": 3000,
+      "section": "Company & safety imagery"
+    },
+    "about.text.19": {
+      "page": "about",
+      "kind": "text",
+      "label": "H2 · Company & safety imagery",
+      "default": "Company & safety imagery",
+      "max": 3000,
+      "section": "Company & safety imagery"
+    },
+    "about.text.20": {
+      "page": "about",
+      "kind": "text",
+      "label": "P · Supporting imagery supplied with the original website, including saf",
+      "default": "Supporting imagery supplied with the original website, including safety equipment and site references.",
+      "max": 3000,
+      "section": "Company & safety imagery"
+    },
+    "about.text.21": {
+      "page": "about",
+      "kind": "text",
+      "label": "DIV · CLIENT REFERENCES",
+      "default": "CLIENT REFERENCES",
+      "max": 3000,
+      "section": "From the company archive"
+    },
+    "about.text.22": {
+      "page": "about",
+      "kind": "text",
+      "label": "H2 · From the company archive",
+      "default": "From the company archive",
+      "max": 3000,
+      "section": "From the company archive"
+    },
+    "about.text.23": {
+      "page": "about",
+      "kind": "text",
+      "label": "P · Brand marks reproduced from the provided legacy website artwork. Ple",
+      "default": "Brand marks reproduced from the provided legacy website artwork. Please confirm that public references remain current before launch.",
+      "max": 3000,
+      "section": "From the company archive"
+    },
+    "contact.text.0": {
+      "page": "contact",
+      "kind": "text",
+      "label": "DIV · GENERAL ENQUIRIES",
+      "default": "GENERAL ENQUIRIES",
+      "max": 3000,
+      "section": "Miri Office"
+    },
+    "contact.text.1": {
+      "page": "contact",
+      "kind": "text",
+      "label": "H2 · Miri Office",
+      "default": "Miri Office",
+      "max": 3000,
+      "section": "Miri Office"
+    },
+    "contact.text.2": {
+      "page": "contact",
+      "kind": "text",
+      "label": "P · Modern Era Plus Sdn. Bhd.",
+      "default": "Modern Era Plus Sdn. Bhd.",
+      "max": 3000,
+      "section": "Miri Office"
+    },
+    "contact.text.3": {
+      "page": "contact",
+      "kind": "text",
+      "label": "DT · Office address",
+      "default": "Office address",
+      "max": 3000,
+      "section": "Miri Office"
+    },
+    "contact.text.4": {
+      "page": "contact",
+      "kind": "text",
+      "label": "DD · Lot 1980–1981, Block 5,",
+      "default": "Lot 1980–1981, Block 5,",
+      "max": 3000,
+      "section": "Miri Office"
+    },
+    "contact.text.5": {
+      "page": "contact",
+      "kind": "text",
+      "label": "DD · Kuala Baram District, Senadin,",
+      "default": "Kuala Baram District, Senadin,",
+      "max": 3000,
+      "section": "Miri Office"
+    },
+    "contact.text.6": {
+      "page": "contact",
+      "kind": "text",
+      "label": "DD · 98000 Miri, Sarawak, Malaysia",
+      "default": "98000 Miri, Sarawak, Malaysia",
+      "max": 3000,
+      "section": "Miri Office"
+    },
+    "contact.text.7": {
+      "page": "contact",
+      "kind": "text",
+      "label": "DT · Telephone",
+      "default": "Telephone",
+      "max": 3000,
+      "section": "Miri Office"
+    },
+    "contact.text.8": {
+      "page": "contact",
+      "kind": "text",
+      "label": "A · +60 85-665028",
+      "default": "+60 85-665028",
+      "max": 3000,
+      "section": "Miri Office",
+      "format": "tel"
+    },
+    "contact.text.9": {
+      "page": "contact",
+      "kind": "text",
+      "label": "DT · Fax",
+      "default": "Fax",
+      "max": 3000,
+      "section": "Miri Office"
+    },
+    "contact.text.10": {
+      "page": "contact",
+      "kind": "text",
+      "label": "DD · +60 85-628002",
+      "default": "+60 85-628002",
+      "max": 3000,
+      "section": "Miri Office"
+    },
+    "contact.text.11": {
+      "page": "contact",
+      "kind": "text",
+      "label": "DT · Email",
+      "default": "Email",
+      "max": 3000,
+      "section": "Miri Office"
+    },
+    "contact.text.12": {
+      "page": "contact",
+      "kind": "text",
+      "label": "A · moderneraplus@gmail.com",
+      "default": "moderneraplus@gmail.com",
+      "max": 3000,
+      "section": "Miri Office",
+      "format": "email"
+    },
+    "contact.text.13": {
+      "page": "contact",
+      "kind": "text",
+      "label": "A · Email the office ↗",
+      "default": "Email the office ↗",
+      "max": 3000,
+      "section": "Miri Office"
+    },
+    "contact.text.14": {
+      "page": "contact",
+      "kind": "text",
+      "label": "A · View map ↗",
+      "default": "View map ↗",
+      "max": 3000,
+      "section": "Miri Office"
+    },
+    "contact.text.15": {
+      "page": "contact",
+      "kind": "text",
+      "label": "P · Email and phone links open your device's own applications. This webs",
+      "default": "Email and phone links open your device's own applications. This website does not collect enquiries or store personal information.",
+      "max": 3000,
+      "section": "Miri Office"
+    },
+    "contact.text.16": {
+      "page": "contact",
+      "kind": "text",
+      "label": "DIV · CAREER ENQUIRIES",
+      "default": "CAREER ENQUIRIES",
+      "max": 3000,
+      "section": "Interested in working with our team?"
+    },
+    "contact.text.17": {
+      "page": "contact",
+      "kind": "text",
+      "label": "H2 · Interested in working",
+      "default": "Interested in working",
+      "max": 3000,
+      "section": "Interested in working with our team?"
+    },
+    "contact.text.18": {
+      "page": "contact",
+      "kind": "text",
+      "label": "H2 · with our team?",
+      "default": "with our team?",
+      "max": 3000,
+      "section": "Interested in working with our team?"
+    },
+    "contact.text.19": {
+      "page": "contact",
+      "kind": "text",
+      "label": "P · For career-related enquiries, contact the office directly using the ",
+      "default": "For career-related enquiries, contact the office directly using the email listed above. Current vacancies and hiring status should be confirmed with the company.",
+      "max": 3000,
+      "section": "Interested in working with our team?"
+    },
+    "contact.text.20": {
+      "page": "contact",
+      "kind": "text",
+      "label": "A · Send a career enquiry ↗",
+      "default": "Send a career enquiry ↗",
+      "max": 3000,
+      "section": "Interested in working with our team?"
+    },
+    "hse.text.0": {
+      "page": "hse",
+      "kind": "text",
+      "label": "DIV · HSE & QUALITY",
+      "default": "HSE & QUALITY",
+      "max": 3000,
+      "section": "Safety belongs in every project discussion"
+    },
+    "hse.text.1": {
+      "page": "hse",
+      "kind": "text",
+      "label": "H2 · Safety belongs in",
+      "default": "Safety belongs in",
+      "max": 3000,
+      "section": "Safety belongs in every project discussion"
+    },
+    "hse.text.2": {
+      "page": "hse",
+      "kind": "text",
+      "label": "H2 · every project discussion",
+      "default": "every project discussion",
+      "max": 3000,
+      "section": "Safety belongs in every project discussion"
+    },
+    "hse.text.3": {
+      "page": "hse",
+      "kind": "text",
+      "label": "P · The company's original website emphasises health, safety, security, ",
+      "default": "The company's original website emphasises health, safety, security, environment and quality in the delivery of engineering and industrial services.",
+      "max": 3000,
+      "section": "Safety belongs in every project discussion"
+    },
+    "hse.text.4": {
+      "page": "hse",
+      "kind": "text",
+      "label": "P · Clear planning, responsible site behaviour and ongoing awareness of ",
+      "default": "Clear planning, responsible site behaviour and ongoing awareness of operating conditions help build confidence for everyone involved in the work.",
+      "max": 3000,
+      "section": "Safety belongs in every project discussion"
+    },
+    "hse.text.5": {
+      "page": "hse",
+      "kind": "text",
+      "label": "DIV · SAFETY · QUALITY · RESPONSIBILITY",
+      "default": "SAFETY · QUALITY · RESPONSIBILITY",
+      "max": 3000,
+      "section": "Safety belongs in every project discussion"
+    },
+    "hse.text.6": {
+      "page": "hse",
+      "kind": "text",
+      "label": "DIV · CORE PRINCIPLES",
+      "default": "CORE PRINCIPLES",
+      "max": 3000,
+      "section": "Our areas of focus"
+    },
+    "hse.text.7": {
+      "page": "hse",
+      "kind": "text",
+      "label": "H2 · Our areas of focus",
+      "default": "Our areas of focus",
+      "max": 3000,
+      "section": "Our areas of focus"
+    },
+    "hse.text.8": {
+      "page": "hse",
+      "kind": "text",
+      "label": "H3 · 01 · Health & safety",
+      "default": "01 · Health & safety",
+      "max": 3000,
+      "section": "Our areas of focus"
+    },
+    "hse.text.9": {
+      "page": "hse",
+      "kind": "text",
+      "label": "P · Promoting safer working practices and attention to personnel welfare",
+      "default": "Promoting safer working practices and attention to personnel welfare in industrial environments.",
+      "max": 3000,
+      "section": "Our areas of focus"
+    },
+    "hse.text.10": {
+      "page": "hse",
+      "kind": "text",
+      "label": "H3 · 02 · Environmental awareness",
+      "default": "02 · Environmental awareness",
+      "max": 3000,
+      "section": "Our areas of focus"
+    },
+    "hse.text.11": {
+      "page": "hse",
+      "kind": "text",
+      "label": "P · Considering site cleanliness, operational impacts and responsible wo",
+      "default": "Considering site cleanliness, operational impacts and responsible work practices.",
+      "max": 3000,
+      "section": "Our areas of focus"
+    },
+    "hse.text.12": {
+      "page": "hse",
+      "kind": "text",
+      "label": "H3 · 03 · Quality awareness",
+      "default": "03 · Quality awareness",
+      "max": 3000,
+      "section": "Our areas of focus"
+    },
+    "hse.text.13": {
+      "page": "hse",
+      "kind": "text",
+      "label": "P · Working toward consistent outcomes through coordination, checks and ",
+      "default": "Working toward consistent outcomes through coordination, checks and workmanship.",
+      "max": 3000,
+      "section": "Our areas of focus"
+    },
+    "hse.text.14": {
+      "page": "hse",
+      "kind": "text",
+      "label": "H3 · 04 · Continuous improvement",
+      "default": "04 · Continuous improvement",
+      "max": 3000,
+      "section": "Our areas of focus"
+    },
+    "hse.text.15": {
+      "page": "hse",
+      "kind": "text",
+      "label": "P · Seeking practical ways to improve project execution, communication a",
+      "default": "Seeking practical ways to improve project execution, communication and problem-solving.",
+      "max": 3000,
+      "section": "Our areas of focus"
+    },
+    "hse.text.16": {
+      "page": "hse",
+      "kind": "text",
+      "label": "DIV · DOCUMENT ARCHIVE",
+      "default": "DOCUMENT ARCHIVE",
+      "max": 3000,
+      "section": "Historical supporting record"
+    },
+    "hse.text.17": {
+      "page": "hse",
+      "kind": "text",
+      "label": "H2 · Historical supporting record",
+      "default": "Historical supporting record",
+      "max": 3000,
+      "section": "Historical supporting record"
+    },
+    "hse.text.18": {
+      "page": "hse",
+      "kind": "text",
+      "label": "STRONG · ARCHIVED DOCUMENT — EXPIRED:",
+      "default": "ARCHIVED DOCUMENT — EXPIRED:",
+      "max": 3000,
+      "section": "Historical supporting record"
+    },
+    "hse.text.19": {
+      "page": "hse",
+      "kind": "text",
+      "label": "STRONG · must not be treated as evidence of current certification.",
+      "default": "must not be treated as evidence of current certification.",
+      "max": 3000,
+      "section": "Historical supporting record"
+    },
+    "hse.text.20": {
+      "page": "hse",
+      "kind": "text",
+      "label": "A · Open the archived AGM PDF ↗",
+      "default": "Open the archived AGM PDF ↗",
+      "max": 3000,
+      "section": "Historical supporting record"
+    },
+    "index.text.0": {
+      "page": "index",
+      "kind": "text",
+      "label": "DIV · WHAT WE DO",
+      "default": "WHAT WE DO",
+      "max": 3000,
+      "section": "Built around real-world industrial demands"
+    },
+    "index.text.1": {
+      "page": "index",
+      "kind": "text",
+      "label": "H2 · Built around real-world",
+      "default": "Built around real-world",
+      "max": 3000,
+      "section": "Built around real-world industrial demands"
+    },
+    "index.text.2": {
+      "page": "index",
+      "kind": "text",
+      "label": "SPAN · industrial demands",
+      "default": "industrial demands",
+      "max": 3000,
+      "section": "Built around real-world industrial demands"
+    },
+    "index.text.3": {
+      "page": "index",
+      "kind": "text",
+      "label": "A · View all 17 capabilities",
+      "default": "View all 17 capabilities",
+      "max": 3000,
+      "section": "Built around real-world industrial demands"
+    },
+    "index.text.4": {
+      "page": "index",
+      "kind": "text",
+      "label": "DIV · MIRI · SARAWAK · MALAYSIA",
+      "default": "MIRI · SARAWAK · MALAYSIA",
+      "max": 3000,
+      "section": "Capability Commitment Confidence"
+    },
+    "index.text.5": {
+      "page": "index",
+      "kind": "text",
+      "label": "DIV · THE COMPANY",
+      "default": "THE COMPANY",
+      "max": 3000,
+      "section": "Capability Commitment Confidence"
+    },
+    "index.text.6": {
+      "page": "index",
+      "kind": "text",
+      "label": "H2 · Capability",
+      "default": "Capability",
+      "max": 3000,
+      "section": "Capability Commitment Confidence"
+    },
+    "index.text.7": {
+      "page": "index",
+      "kind": "text",
+      "label": "H2 · Commitment",
+      "default": "Commitment",
+      "max": 3000,
+      "section": "Capability Commitment Confidence"
+    },
+    "index.text.8": {
+      "page": "index",
+      "kind": "text",
+      "label": "SPAN · Confidence",
+      "default": "Confidence",
+      "max": 3000,
+      "section": "Capability Commitment Confidence"
+    },
+    "index.text.9": {
+      "page": "index",
+      "kind": "text",
+      "label": "P · Established in 2012 and based in Miri, Modern Era Plus is a Malaysia",
+      "default": "Established in 2012 and based in Miri, Modern Era Plus is a Malaysian-owned company supporting the needs of industrial operations and facilities.",
+      "max": 3000,
+      "section": "Capability Commitment Confidence"
+    },
+    "index.text.10": {
+      "page": "index",
+      "kind": "text",
+      "label": "P · Our approach brings together practical site knowledge, technical coo",
+      "default": "Our approach brings together practical site knowledge, technical coordination and a strong emphasis on safety, quality and dependable project delivery.",
+      "max": 3000,
+      "section": "Capability Commitment Confidence"
+    },
+    "index.text.11": {
+      "page": "index",
+      "kind": "text",
+      "label": "DIV · 2012",
+      "default": "2012",
+      "max": 3000,
+      "section": "Capability Commitment Confidence"
+    },
+    "index.text.12": {
+      "page": "index",
+      "kind": "text",
+      "label": "DIV · Established in Miri",
+      "default": "Established in Miri",
+      "max": 3000,
+      "section": "Capability Commitment Confidence"
+    },
+    "index.text.13": {
+      "page": "index",
+      "kind": "text",
+      "label": "DIV · Onshore",
+      "default": "Onshore",
+      "max": 3000,
+      "section": "Capability Commitment Confidence"
+    },
+    "index.text.14": {
+      "page": "index",
+      "kind": "text",
+      "label": "DIV · Facility environments",
+      "default": "Facility environments",
+      "max": 3000,
+      "section": "Capability Commitment Confidence"
+    },
+    "index.text.15": {
+      "page": "index",
+      "kind": "text",
+      "label": "DIV · Offshore",
+      "default": "Offshore",
+      "max": 3000,
+      "section": "Capability Commitment Confidence"
+    },
+    "index.text.16": {
+      "page": "index",
+      "kind": "text",
+      "label": "DIV · Industry-focused works",
+      "default": "Industry-focused works",
+      "max": 3000,
+      "section": "Capability Commitment Confidence"
+    },
+    "index.text.17": {
+      "page": "index",
+      "kind": "text",
+      "label": "A · Learn about the company",
+      "default": "Learn about the company",
+      "max": 3000,
+      "section": "Capability Commitment Confidence"
+    },
+    "index.text.18": {
+      "page": "index",
+      "kind": "text",
+      "label": "DIV · CAPABILITY SPOTLIGHT",
+      "default": "CAPABILITY SPOTLIGHT",
+      "max": 3000,
+      "section": "From design to delivery"
+    },
+    "index.text.19": {
+      "page": "index",
+      "kind": "text",
+      "label": "H2 · From design to",
+      "default": "From design to",
+      "max": 3000,
+      "section": "From design to delivery"
+    },
+    "index.text.20": {
+      "page": "index",
+      "kind": "text",
+      "label": "SPAN · delivery",
+      "default": "delivery",
+      "max": 3000,
+      "section": "From design to delivery"
+    },
+    "index.text.21": {
+      "page": "index",
+      "kind": "text",
+      "label": "P · An extensive service portfolio spanning engineering, living-quarter ",
+      "default": "An extensive service portfolio spanning engineering, living-quarter fit-outs, industrial safety and maintenance support.",
+      "max": 3000,
+      "section": "From design to delivery"
+    },
+    "index.text.22": {
+      "page": "index",
+      "kind": "text",
+      "label": "A · Browse the full service catalogue",
+      "default": "Browse the full service catalogue",
+      "max": 3000,
+      "section": "From design to delivery"
+    },
+    "index.text.23": {
+      "page": "index",
+      "kind": "text",
+      "label": "DIV · ENGINEERING TECHNOLOGY",
+      "default": "ENGINEERING TECHNOLOGY",
+      "max": 3000,
+      "section": "A closer look at Pipe-in-Liner"
+    },
+    "index.text.24": {
+      "page": "index",
+      "kind": "text",
+      "label": "H2 · A closer look at",
+      "default": "A closer look at",
+      "max": 3000,
+      "section": "A closer look at Pipe-in-Liner"
+    },
+    "index.text.25": {
+      "page": "index",
+      "kind": "text",
+      "label": "SPAN · Pipe-in-Liner",
+      "default": "Pipe-in-Liner",
+      "max": 3000,
+      "section": "A closer look at Pipe-in-Liner"
+    },
+    "index.text.26": {
+      "page": "index",
+      "kind": "text",
+      "label": "P · Explore the original engineering reference diagrams, on-site imagery",
+      "default": "Explore the original engineering reference diagrams, on-site imagery and technical demonstration video from the company's ASOE material.",
+      "max": 3000,
+      "section": "A closer look at Pipe-in-Liner"
+    },
+    "index.text.27": {
+      "page": "index",
+      "kind": "text",
+      "label": "A · Explore pipe technology",
+      "default": "Explore pipe technology",
+      "max": 3000,
+      "section": "A closer look at Pipe-in-Liner"
+    },
+    "index.text.28": {
+      "page": "index",
+      "kind": "text",
+      "label": "DIV · WORK IN PICTURES",
+      "default": "WORK IN PICTURES",
+      "max": 3000,
+      "section": "Experience that speaks visually"
+    },
+    "index.text.29": {
+      "page": "index",
+      "kind": "text",
+      "label": "H2 · Experience that",
+      "default": "Experience that",
+      "max": 3000,
+      "section": "Experience that speaks visually"
+    },
+    "index.text.30": {
+      "page": "index",
+      "kind": "text",
+      "label": "SPAN · speaks visually",
+      "default": "speaks visually",
+      "max": 3000,
+      "section": "Experience that speaks visually"
+    },
+    "index.text.31": {
+      "page": "index",
+      "kind": "text",
+      "label": "A · More project imagery",
+      "default": "More project imagery",
+      "max": 3000,
+      "section": "Experience that speaks visually"
+    },
+    "index.text.32": {
+      "page": "index",
+      "kind": "text",
+      "label": "H3 · Before / After",
+      "default": "Before / After",
+      "max": 3000,
+      "section": "Experience that speaks visually"
+    },
+    "index.text.33": {
+      "page": "index",
+      "kind": "text",
+      "label": "P · See transformation and refurbishment examples documented in the orig",
+      "default": "See transformation and refurbishment examples documented in the original company portfolio.",
+      "max": 3000,
+      "section": "Experience that speaks visually"
+    },
+    "projects.text.0": {
+      "page": "projects",
+      "kind": "text",
+      "label": "DIV · PROJECT EXPERIENCE",
+      "default": "PROJECT EXPERIENCE",
+      "max": 3000,
+      "section": "Progress you can see"
+    },
+    "projects.text.1": {
+      "page": "projects",
+      "kind": "text",
+      "label": "H2 · Progress you can see",
+      "default": "Progress you can see",
+      "max": 3000,
+      "section": "Progress you can see"
+    },
+    "projects.text.2": {
+      "page": "projects",
+      "kind": "text",
+      "label": "P · Projects are best explained with real documentation. The original we",
+      "default": "Projects are best explained with real documentation. The original website includes a before-and-after project montage and photographs of practical work at site.",
+      "max": 3000,
+      "section": "Progress you can see"
+    },
+    "projects.text.3": {
+      "page": "projects",
+      "kind": "text",
+      "label": "P · Browse project imagery and detailed service galleries. Photographs b",
+      "default": "Browse project imagery and detailed service galleries. Photographs below are original company-supplied references; specific contract scope is not inferred from the imagery.",
+      "max": 3000,
+      "section": "Progress you can see"
+    },
+    "projects.text.4": {
+      "page": "projects",
+      "kind": "text",
+      "label": "A · View service galleries ↗",
+      "default": "View service galleries ↗",
+      "max": 3000,
+      "section": "Progress you can see"
+    },
+    "projects.text.5": {
+      "page": "projects",
+      "kind": "text",
+      "label": "P · Original company before-and-after reference.",
+      "default": "Original company before-and-after reference.",
+      "max": 3000,
+      "section": "Progress you can see"
+    },
+    "projects.text.6": {
+      "page": "projects",
+      "kind": "text",
+      "label": "DIV · FABRICATION / SITE WORK",
+      "default": "FABRICATION / SITE WORK",
+      "max": 3000,
+      "section": "Industrial project imagery"
+    },
+    "projects.text.7": {
+      "page": "projects",
+      "kind": "text",
+      "label": "H2 · Industrial project imagery",
+      "default": "Industrial project imagery",
+      "max": 3000,
+      "section": "Industrial project imagery"
+    },
+    "projects.text.8": {
+      "page": "projects",
+      "kind": "text",
+      "label": "P · Selected project photographs from structural, fabrication, welding a",
+      "default": "Selected project photographs from structural, fabrication, welding and construction categories.",
+      "max": 3000,
+      "section": "Industrial project imagery"
+    },
+    "projects.text.9": {
+      "page": "projects",
+      "kind": "text",
+      "label": "H3 · Structural fabrication & insulation",
+      "default": "Structural fabrication & insulation",
+      "max": 3000,
+      "section": "Industrial project imagery"
+    },
+    "projects.text.10": {
+      "page": "projects",
+      "kind": "text",
+      "label": "H3 · Engineering & facility works",
+      "default": "Engineering & facility works",
+      "max": 3000,
+      "section": "Industrial project imagery"
+    },
+    "projects.text.11": {
+      "page": "projects",
+      "kind": "text",
+      "label": "DIV · MAINTENANCE & PIPEWORKS",
+      "default": "MAINTENANCE & PIPEWORKS",
+      "max": 3000,
+      "section": "Documented site activity"
+    },
+    "projects.text.12": {
+      "page": "projects",
+      "kind": "text",
+      "label": "H2 · Documented site activity",
+      "default": "Documented site activity",
+      "max": 3000,
+      "section": "Documented site activity"
+    },
+    "projects.text.13": {
+      "page": "projects",
+      "kind": "text",
+      "label": "A · ASOE technical showcase ↗",
+      "default": "ASOE technical showcase ↗",
+      "max": 3000,
+      "section": "Documented site activity"
+    },
+    "projects.text.14": {
+      "page": "projects",
+      "kind": "text",
+      "label": "SPAN · Completed Projects · 2006–2011",
+      "default": "Completed Projects · 2006–2011",
+      "max": 3000,
+      "section": "Page content"
+    },
+    "projects.text.15": {
+      "page": "projects",
+      "kind": "text",
+      "label": "SPAN · 22 archived project records from the former parent company of Modern",
+      "default": "22 archived project records from the former parent company of Modern Era Plus. Explore the original project listing and yearly totals.",
+      "max": 3000,
+      "section": "Page content"
+    },
+    "service.text.0": {
+      "page": "service",
+      "kind": "text",
+      "label": "A · ← All services",
+      "default": "← All services",
+      "max": 3000,
+      "section": "Service overview"
+    },
+    "service.text.1": {
+      "page": "service",
+      "kind": "text",
+      "label": "A · Ask about this service ↗",
+      "default": "Ask about this service ↗",
+      "max": 3000,
+      "section": "Service overview"
+    },
+    "service.text.2": {
+      "page": "service",
+      "kind": "text",
+      "label": "DIV · PROJECT IMAGE ARCHIVE",
+      "default": "PROJECT IMAGE ARCHIVE",
+      "max": 3000,
+      "section": "In the field In detail"
+    },
+    "service.text.3": {
+      "page": "service",
+      "kind": "text",
+      "label": "H2 · In the field",
+      "default": "In the field",
+      "max": 3000,
+      "section": "In the field In detail"
+    },
+    "service.text.4": {
+      "page": "service",
+      "kind": "text",
+      "label": "SPAN · In detail",
+      "default": "In detail",
+      "max": 3000,
+      "section": "In the field In detail"
+    },
+    "service.text.5": {
+      "page": "service",
+      "kind": "text",
+      "label": "A · ← Explore all categories",
+      "default": "← Explore all categories",
+      "max": 3000,
+      "section": "Page content"
+    },
+    "service.text.6": {
+      "page": "service",
+      "kind": "text",
+      "label": "A · Let's discuss your project ↗",
+      "default": "Let's discuss your project ↗",
+      "max": 3000,
+      "section": "Page content"
+    },
+    "services.text.0": {
+      "page": "services",
+      "kind": "text",
+      "label": "DIV · 17 DOCUMENTED CATEGORIES",
+      "default": "17 DOCUMENTED CATEGORIES",
+      "max": 3000,
+      "section": "Page content"
+    },
+    "technology.text.0": {
+      "page": "technology",
+      "kind": "text",
+      "label": "DIV · TRENCHLESS PIPE TECHNOLOGY",
+      "default": "TRENCHLESS PIPE TECHNOLOGY",
+      "max": 3000,
+      "section": "Explore the method See the application"
+    },
+    "technology.text.1": {
+      "page": "technology",
+      "kind": "text",
+      "label": "H2 · Explore the method",
+      "default": "Explore the method",
+      "max": 3000,
+      "section": "Explore the method See the application"
+    },
+    "technology.text.2": {
+      "page": "technology",
+      "kind": "text",
+      "label": "H2 · See the application",
+      "default": "See the application",
+      "max": 3000,
+      "section": "Explore the method See the application"
+    },
+    "technology.text.3": {
+      "page": "technology",
+      "kind": "text",
+      "label": "P · The company's original technology materials cover trenchless Pipe-in",
+      "default": "The company's original technology materials cover trenchless Pipe-in-Liner concepts and visual references to pipe rehabilitation.",
+      "max": 3000,
+      "section": "Explore the method See the application"
+    },
+    "technology.text.4": {
+      "page": "technology",
+      "kind": "text",
+      "label": "P · This archive includes diagrams of components, examples of installati",
+      "default": "This archive includes diagrams of components, examples of installation equipment and field documentation. Technical suitability, dimensions and pressure ratings should always be confirmed directly for individual projects.",
+      "max": 3000,
+      "section": "Explore the method See the application"
+    },
+    "technology.text.5": {
+      "page": "technology",
+      "kind": "text",
+      "label": "A · Watch the technical video ▶",
+      "default": "Watch the technical video ▶",
+      "max": 3000,
+      "section": "Explore the method See the application"
+    },
+    "technology.text.6": {
+      "page": "technology",
+      "kind": "text",
+      "label": "A · View solution gallery ↗",
+      "default": "View solution gallery ↗",
+      "max": 3000,
+      "section": "Explore the method See the application"
+    },
+    "technology.text.7": {
+      "page": "technology",
+      "kind": "text",
+      "label": "DIV · PIPE-IN-LINER / FIELD DEMONSTRATION",
+      "default": "PIPE-IN-LINER / FIELD DEMONSTRATION",
+      "max": 3000,
+      "section": "Explore the method See the application"
+    },
+    "technology.text.8": {
+      "page": "technology",
+      "kind": "text",
+      "label": "DIV · ORIGINAL TECHNICAL VIDEO",
+      "default": "ORIGINAL TECHNICAL VIDEO",
+      "max": 3000,
+      "section": "Pipe-in-Liner demonstration"
+    },
+    "technology.text.9": {
+      "page": "technology",
+      "kind": "text",
+      "label": "H2 · Pipe-in-Liner",
+      "default": "Pipe-in-Liner",
+      "max": 3000,
+      "section": "Pipe-in-Liner demonstration"
+    },
+    "technology.text.10": {
+      "page": "technology",
+      "kind": "text",
+      "label": "SPAN · demonstration",
+      "default": "demonstration",
+      "max": 3000,
+      "section": "Pipe-in-Liner demonstration"
+    },
+    "technology.text.11": {
+      "page": "technology",
+      "kind": "text",
+      "label": "P · Video supplied in the original company website archive. Tap play to ",
+      "default": "Video supplied in the original company website archive. Tap play to load the full presentation.",
+      "max": 3000,
+      "section": "Pipe-in-Liner demonstration"
+    },
+    "technology.text.12": {
+      "page": "technology",
+      "kind": "text",
+      "label": "DIV · ENGINEERING REFERENCE",
+      "default": "ENGINEERING REFERENCE",
+      "max": 3000,
+      "section": "Diagrams & components"
+    },
+    "technology.text.13": {
+      "page": "technology",
+      "kind": "text",
+      "label": "H2 · Diagrams & components",
+      "default": "Diagrams & components",
+      "max": 3000,
+      "section": "Diagrams & components"
+    },
+    "technology.text.14": {
+      "page": "technology",
+      "kind": "text",
+      "label": "P · Illustrations from the company's ASOE Trenchless Pipe Solution mater",
+      "default": "Illustrations from the company's ASOE Trenchless Pipe Solution materials.",
+      "max": 3000,
+      "section": "Diagrams & components"
+    },
+    "technology.text.15": {
+      "page": "technology",
+      "kind": "text",
+      "label": "DIV · FIELD WORK DOCUMENTATION",
+      "default": "FIELD WORK DOCUMENTATION",
+      "max": 3000,
+      "section": "Pipe-in-Liner at work"
+    },
+    "technology.text.16": {
+      "page": "technology",
+      "kind": "text",
+      "label": "H2 · Pipe-in-Liner",
+      "default": "Pipe-in-Liner",
+      "max": 3000,
+      "section": "Pipe-in-Liner at work"
+    },
+    "technology.text.17": {
+      "page": "technology",
+      "kind": "text",
+      "label": "SPAN · at work",
+      "default": "at work",
+      "max": 3000,
+      "section": "Pipe-in-Liner at work"
+    },
+    "technology.text.18": {
+      "page": "technology",
+      "kind": "text",
+      "label": "P · Step-by-step still images captured from the original field demonstra",
+      "default": "Step-by-step still images captured from the original field demonstration material.",
+      "max": 3000,
+      "section": "Pipe-in-Liner at work"
+    },
+    "about.quick.quality": {
+      "page": "about",
+      "kind": "media",
+      "label": "Quality quick effect photo",
+      "section": "Media",
+      "limit": 1,
+      "mediaType": "image",
+      "default": []
+    },
+    "about.quick.safety": {
+      "page": "about",
+      "kind": "media",
+      "label": "Safety quick effect photo",
+      "section": "Media",
+      "limit": 1,
+      "mediaType": "image",
+      "default": []
+    },
+    "about.quick.delivery": {
+      "page": "about",
+      "kind": "media",
+      "label": "Delivery quick effect photo",
+      "section": "Media",
+      "limit": 1,
+      "mediaType": "image",
+      "default": []
+    }
+  }
+}

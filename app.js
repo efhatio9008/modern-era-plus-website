@@ -146,9 +146,12 @@
                 a.href = 'service.html?service=' + encodeURIComponent(s.slug);
                 a.setAttribute('aria-label', 'View ' + s.name);
                 const im = document.createElement('img');
-                im.src = s.images[0].url;
-                im.width = s.images[0].width;
-                im.height = s.images[0].height;
+                const cover = s.images[0];
+                if (cover) {
+                    im.src = cover.url;
+                    if (cover.width) im.width = cover.width;
+                    if (cover.height) im.height = cover.height;
+                }
                 im.alt = s.name + ' photo';
                 im.loading = 'lazy';
                 im.decoding = 'async';
@@ -170,7 +173,8 @@
                 arr.textContent = '↗';
                 foot.append(n, arr);
                 body.append(idx, h, p, foot);
-                a.append(im, body);
+                if (cover) a.append(im);
+                a.append(body);
                 card.append(a);
                 serviceGrid.append(card);
             }
@@ -212,11 +216,17 @@
             txt('service-heading', service.name);
             txt('service-summary', service.summary);
             txt('service-description', service.detail);
-            txt('service-photo-count', service.images.length + ' ORIGINAL PHOTOS');
+            txt('service-photo-count', service.images.length + (Object.hasOwn(window.MEP_EDITS || {}, 'cap:' + service.slug + '.images') ? ' PHOTOS' : ' ORIGINAL PHOTOS'));
             const im = $('#service-hero-image');
             if (im) {
-                im.src = service.images[0].url;
-                im.alt = service.name + ' project image';
+                const cover = service.images[0];
+                if (cover) {
+                    im.src = cover.url;
+                    im.alt = service.name + ' project image';
+                } else {
+                    im.removeAttribute('src');
+                    im.hidden = true;
+                }
             }
             const gallery = $('#service-gallery');
             if (gallery)

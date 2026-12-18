@@ -11,7 +11,9 @@
     }
 
     const duration = 2.4;
-    const completionPhoto = { url: new URL('quick-preview-complete.jpg', document.currentScript.src).href };
+    const key = 'capabilities.quickComplete';
+    const completionPhoto = Object.hasOwn(window.MEP_EDITS || {}, key)
+        ? window.MEP_EDITS[key][0] : { url: new URL('quick-preview-complete.jpg', document.currentScript.src).href };
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let active = null;
 
@@ -174,7 +176,7 @@
         closeButton.focus();
 
         // Preload the shared completion image while the gallery plays.
-        const completionReady = loadPhoto(completionPhoto);
+        const completionReady = completionPhoto ? loadPhoto(completionPhoto) : Promise.resolve(false);
 
         let shown = 0;
         for (const [index, photo] of service.images.entries()) {

@@ -103,13 +103,17 @@
         { name: 'Living Quarters & Fit-out', description: 'Living-quarter refurbishment and fit-out, including interior finishes, fixtures and furniture.', items: [['Ceiling', 'ceiling'], ['Deck Covering', 'deck-covering'], ['Door', 'door'], ['Furniture', 'furniture'], ['Lighting Fixture', 'lighting-fixture'], ['Unit Toilet', 'unit-toilet'], ['Wall', 'wall']] },
         { name: 'Maintenance, Pipeworks & Supplies', description: 'Industrial hygiene, offshore and onshore drain and sewage lines, trenchless pipe solutions, and industrial supplies and safety equipment.', items: [['Industrial Hygiene Services', 'industrial-hygiene-services'], ['Offshore-Onshore Drain and Sewage Line', 'offshore-onshore-drain-and-sewage-line'], ['ASOE Trenchless Pipe Solution', 'asoe-trenchless-pipe-solution'], ['Supplies, Consumable Tools, PPE & Safety Equipment', 'supplies-consumable-tools-ppe-safety-equipment']] }
     ];
-    // Owner-editable vacancy list. All categories are intentionally unavailable at launch.
+    const edits = window.MEP_EDITS || {};
+    const contact = window.MEP_DATA?.contact || {};
     const careers = [
-        { name: 'Engineering', status: 'Not Available' },
-        { name: 'General Worker', status: 'Not Available' },
-        { name: 'Officers', status: 'Not Available' },
-        { name: 'Other', status: 'Not Available' }
-    ];
+        { id: 'engineering', name: 'Engineering' },
+        { id: 'general', name: 'General Worker' },
+        { id: 'office', name: 'Officers' },
+        { id: 'other', name: 'Other' }
+    ].map(job => {
+        const count = edits['careers.' + job.id] || 0;
+        return { ...job, count, status: count ? count + ' Available' : 'Not Available' };
+    });
     // Screenshot shows the account name but not its unique profile URL. Replace with the exact profile URL when supplied.
     const facebookUrl = 'https://www.facebook.com/search/people/?q=Modern%20Era%20Plus%20SB';
     let openedOnce = false;
@@ -198,10 +202,10 @@
             dd.textContent = value;
         else
             dd.append(value); data.append(dt, dd); }
-        field('Address', 'Lot 1980–1981, Block 5, Kuala Baram District, Senadin, 98000 Miri, Sarawak, Malaysia');
-        field('Telephone', link('+60 85-665028', 'tel:+6085665028'));
-        field('Fax', '+60 85-628002');
-        field('Email', link('moderneraplus@gmail.com', 'mailto:moderneraplus@gmail.com'));
+        field('Address', contact.office || 'Lot 1980–1981, Block 5, Kuala Baram District, Senadin, 98000 Miri, Sarawak, Malaysia');
+        field('Telephone', link(contact.tel || '+60 85-665028', 'tel:' + (contact.tel || '+6085665028').replace(/[^+\d]/g, '')));
+        field('Fax', contact.fax || '+60 85-628002');
+        field('Email', link(contact.email || 'moderneraplus@gmail.com', 'mailto:' + (contact.email || 'moderneraplus@gmail.com')));
         field('Facebook', link('Modern Era Plus SB (Find on Facebook)', facebookUrl, true));
         c.append(data, link('View office location', 'https://www.google.com/maps/search/?api=1&query=Lot+1980+1981+Block+5+Senadin+Miri+Sarawak', true), link('Visit Contact page', 'contact.html'));
     }
@@ -209,16 +213,19 @@
         const c = screen('Careers', showHome);
         para(c, 'Choose a job category to check current vacancies.');
         const list = el('div', 'mep-ar-menu');
-        careers.forEach(job => menu(list, job.name, () => showCareer(job), null, job.status));
+        careers.forEach(job => {
+            menu(list, job.name, () => showCareer(job), null, job.status);
+            if (job.count) list.lastElementChild.classList.add('mep-ar-has-vacancies');
+        });
         c.append(list, el('p', 'mep-ar-note', 'Current vacancies will be updated when positions become available.'));
     }
     function showCareer(job) {
         const c = screen(job.name, showCareers);
-        c.append(el('div', 'mep-ar-job-status', job.status));
+        c.append(el('div', 'mep-ar-job-status' + (job.count ? ' mep-ar-has-vacancies' : ''), job.status));
         para(c, job.status === 'Not Available' ? 'There are currently no advertised vacancies in this category. Please check back for future updates.' : 'Please contact our office for further information.');
         // Enquiries are independent of vacancy status. Match Contact:
         // Gmail on desktop, the device's registered email handler on mobile.
-        const recipient = 'moderneraplus@gmail.com';
+        const recipient = contact.email || 'moderneraplus@gmail.com';
         const subjectRole = ({ Engineering: 'Engineer', Officers: 'Officer' })[job.name] || job.name;
         const subject = `Career Enquiry (${subjectRole})`;
         const mailto = `mailto:${recipient}?subject=${encodeURIComponent(subject)}`;

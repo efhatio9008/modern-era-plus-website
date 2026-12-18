@@ -5683,3 +5683,15 @@ body[data-page="activities"] .lightbox > button {
         aspect-ratio: 16 / 10;
     }
 }
+
+/* Content-editor states for optional media. */
+[data-cms-image][hidden], [data-cms-cover][hidden], [data-cms-document][hidden],
+[data-cms-pipeline][hidden], [data-image-fx][hidden], .image-figure[hidden],
+.video-card[hidden], .company-slideshow[hidden], .company-slideshow [hidden] {
+    display: none !important;
+}
+.company-slideshow[data-slide-count="1"] > .company-slide-offshore {
+    opacity: 1 !important;
+    animation: none !important;
+}
+.split.mep-slide-free { grid-template-columns: minmax(0, 1fr); }
