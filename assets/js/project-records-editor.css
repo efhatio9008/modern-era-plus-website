@@ -1,0 +1,12 @@
+.mep-record-editor { color: #112e42; font-size: 14px; display: grid; gap: .65rem; }
+.mep-record-editor label { display: grid; gap: .2rem; margin: 0; font-size: .85rem; font-weight: 600; min-width: 0; }
+.mep-record-editor input, .mep-record-editor select { min-width: 0; width: 100%; font: inherit; }
+.mep-record-editor .record-settings { display:grid; grid-template-columns: repeat(auto-fit,minmax(100px,1fr)); gap:.5rem; }
+.mep-record-editor .record-controls { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem; }
+.mep-record-editor .record-list { display: grid; gap: 7px; }
+.mep-record-editor .record-item { border: 1px solid #cfdee3; border-radius: 6px; padding: 8px; background: #f8fafb; }
+.mep-record-editor .record-item summary { overflow-wrap: anywhere; cursor: pointer; }
+.mep-record-editor .record-item-fields { display:grid; grid-template-columns: repeat(auto-fit,minmax(145px,1fr)); gap: .5rem; padding-top: 8px; }
+.mep-record-editor .record-status { margin: 0; color: #375867; font-size: .85rem; }
+.mep-record-editor .record-status[data-error="true"] { color: #a52626; font-weight: 650; }
+.mep-record-editor .record-summary { margin: 0; font-size: .85rem; }

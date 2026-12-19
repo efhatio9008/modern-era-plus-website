@@ -2613,6 +2613,152 @@
       "limit": 20,
       "mediaType": "image",
       "section": "Media"
+    },
+    "projects.records": {
+      "page": "projects",
+      "kind": "projectRecords",
+      "label": "Completed Projects — Review Records",
+      "section": "Review Records / Project table & chart",
+      "limit": 42,
+      "default": {
+        "rows": [
+          {
+            "company": "Trillion Crest (M) Sdn Bhd",
+            "project": "Upgrading Work on Erb West LQ",
+            "location": "Erb West",
+            "dateStart": "2006-10-17"
+          },
+          {
+            "company": "Trillion Crest (M) Sdn Bhd",
+            "project": "SMQ-A Internal Piping replacement",
+            "location": "Samarang",
+            "dateStart": "2007-01-10"
+          },
+          {
+            "company": "Trillion Crest (M) Sdn Bhd",
+            "project": "Verification of Container at ASB for Storage Costs Plus",
+            "location": "—",
+            "dateStart": "2007-04-11"
+          },
+          {
+            "company": "Trillion Crest (M) Sdn Bhd",
+            "project": "BTMP-B Internal Renovation-2007",
+            "location": "Barton",
+            "dateStart": "2007-07-22"
+          },
+          {
+            "company": "Robert Ding & Co. Sdn Bhd",
+            "project": "Provision of M01 LQ Floor Upgrade",
+            "location": "M01",
+            "dateStart": "2007-11-20"
+          },
+          {
+            "company": "DESB Marine Services Sdn Bhd",
+            "project": "Renovation for Dayang Nilam",
+            "location": "Dayang Nilam",
+            "dateStart": "2008-05-09"
+          },
+          {
+            "company": "Robert Ding & Co. Sdn Bhd",
+            "project": "Provision of Topside Structural Maintenance (Design & Proposal)",
+            "location": "TKQ-A",
+            "dateStart": "2008-07-10"
+          },
+          {
+            "company": "Dayang Enterprise Sdn Bhd",
+            "project": "AOS Container (SJK)",
+            "location": "DESB Warehouse",
+            "dateStart": "2008-07-29"
+          },
+          {
+            "company": "Dayang Enterprise Sdn Bhd",
+            "project": "AOS Container (SJK)",
+            "location": "DESB Warehouse",
+            "dateStart": "2008-07-29"
+          },
+          {
+            "company": "Dayang Enterprise Sdn Bhd",
+            "project": "AOS Container (SJK)",
+            "location": "DESB Warehouse",
+            "dateStart": "2008-07-29"
+          },
+          {
+            "company": "Dayang Enterprise Sdn Bhd",
+            "project": "AOS Container (SJK)",
+            "location": "DESB Warehouse",
+            "dateStart": "2008-07-29"
+          },
+          {
+            "company": "Robert Ding & Co. Sdn Bhd",
+            "project": "Toilet & Washroom Renovation",
+            "location": "KNDP-A",
+            "dateStart": "2008-11-14"
+          },
+          {
+            "company": "Dayang Enterprise Sdn Bhd",
+            "project": "HQ (ICT & Extra Low Voltage for New Office)",
+            "location": "DESB New Office",
+            "dateStart": "2009-02-09"
+          },
+          {
+            "company": "Kunci Prima Sdn Bhd",
+            "project": "Supply & Install Elctrical & Fire Protection System for Proposed 6 units 3 storey office for DESB",
+            "location": "DESB New Office",
+            "dateStart": "2009-02-11"
+          },
+          {
+            "company": "Dayang Enterprise Sdn Bhd",
+            "project": "TKQ-A Renovation",
+            "location": "TKQ-A",
+            "dateStart": "2009-04-21"
+          },
+          {
+            "company": "Robert Ding & Co. Sdn Bhd",
+            "project": "Provision of Integrated Minor Maintenance (IMM) Services",
+            "location": "D-35",
+            "dateStart": "2010-01-11"
+          },
+          {
+            "company": "Dayang Enterprise Sdn Bhd",
+            "project": "Provision of Baronia Living Quarters Rejuvenation",
+            "location": "BNQ-B",
+            "dateStart": "2010-10-26"
+          },
+          {
+            "company": "Robert Ding & Co. Sdn Bhd",
+            "project": "M03 Living Quarters Upgrading",
+            "location": "M03",
+            "dateStart": "2010-12-16"
+          },
+          {
+            "company": "Robert Ding & Co. Sdn Bhd",
+            "project": "E11Public Toilet Works",
+            "location": "E11",
+            "dateStart": "2011-09-30"
+          },
+          {
+            "company": "Robert Ding & Co. Sdn Bhd",
+            "project": "B11 Control Room Ceiling (Panel Replacement Restoration)",
+            "location": "B11",
+            "dateStart": "2011-05-17"
+          },
+          {
+            "company": "Robert Ding & Co. Sdn Bhd",
+            "project": "Provision of Service for BNG-B Ret Room Repair",
+            "location": "BNG-B",
+            "dateStart": "2011-01-20"
+          },
+          {
+            "company": "Robert Ding & Co. Sdn Bhd",
+            "project": "F06 UPS TNF Wall & Ceiling (Insulation) Works",
+            "location": "F06",
+            "dateStart": "2011-07-01"
+          }
+        ],
+        "startYear": null,
+        "endYear": null,
+        "barCount": 6
+      }
     }
   }
 }

@@ -1,6 +1,6 @@
-# Modern Era Plus V2.11.1 Admin — GitHub publishing
+# Modern Era Plus V2.11.2 Admin — GitHub publishing
 
-> **已经部署 V2.11？** 只把 V2.11.1 Company Activities 更新文件覆盖至原仓库 `main`，等待两个平台部署。不要覆盖 `data/published-content.js`、删除已发布媒体或重新运行旧版迁移；不需要重新生成 Token 或设置管理员账号。
+> **已经部署 V2.11.1？** 只把 V2.11.2 Project Records 更新包内文件覆盖至原仓库 `main`，保持文件夹结构，等待 GitHub Pages 和 Render 部署。不要覆盖 `data/published-content.js`、删除已发布媒体或重新运行旧版迁移；不需要重新生成 Token 或设置管理员账号。
 
 ## 保持现有正式网站
 
@@ -53,3 +53,11 @@
 ## 本地测试（可选）
 
 需要 Node.js 24；原有 .env 可以保留在本机，添加私密 `MEP_GITHUB_TOKEN` 后运行 `npm ci`、`npm start`，然后打开 http://127.0.0.1:8890/admin.html。**该模式会访问真实 GitHub main，点击发布即真实发布；不要用正式 token 做破坏性测试。** 如未有管理员设置，可运行 `python setup_admin.py` 建立私密 .env。
+
+### V2.11.2 — Project Records / Review Records
+
+- Open the desktop Admin and select Projects → Review Records / Project table & chart in the left inspector. Alternatively, in the Admin preview select View records → Edit project records & chart to edit directly in the dialog. Both editors share the same draft.
+- All 22 original completed-project rows are retained. Add, remove or edit entries individually; 0–42 rows are allowed. Company and Project are required, Location is optional, and Date Start must be a valid date.
+- Leave both chart year fields blank for automatic earliest/latest year tracking. Alternatively, enter both Start year and End year (1900–2199) to include years without projects; the chosen range must contain all row dates. Choose 1–6 maximum bars. Consecutive years are grouped into balanced ranges whenever needed; every valid dated project is counted once. Zero rows never create fake projects.
+- The Completed Projects card dates and project count, dialog table and chart are synchronized. The public dialog is read-only on both desktop and mobile, with a maximum of six bars. No new public Active Projects card is included.
+- Click Publish changes, wait until GitHub Pages updates, then refresh the official website. This patch does not replace the current published data or media, and does not change DNS, branch, credentials or Render settings.

@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { validateRecords } from '../assets/js/project-records-model.js';
 
 const fieldsURL = new URL('../data/editor-fields.json', import.meta.url);
 export const registry = JSON.parse(readFileSync(fieldsURL, 'utf8'));
@@ -22,6 +23,9 @@ export function validateContent(input) {
             if (field.format === 'email' && !/^[\w.+-]+@[\w.-]+\.[a-z]{2,}$/i.test(value)) invalid('Enter a valid email address.');
             if (field.format === 'tel' && !/^\+?[\d ()-]{6,30}$/.test(value)) invalid('Enter a valid telephone number.');
             values[key] = value;
+        } else if (field.kind === 'projectRecords') {
+            try { values[key] = validateRecords(value, field.limit); }
+            catch (error) { invalid(error.message); }
         } else if (field.kind === 'number') {
             if (!Number.isInteger(value) || value < 0 || value > 9999) invalid('Enter a vacancy count between 0 and 9999.');
             values[key] = value;

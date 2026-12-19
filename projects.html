@@ -18,6 +18,8 @@
         </script>
         <script defer src="data/published-content.js"></script>
         <script defer src="site-content.js?v=admin211"></script>
+        <link rel="stylesheet" href="assets/js/project-records-editor.css?v=2.11.2">
+        <script type="module" src="assets/js/project-records.js?v=2.11.2"></script>
         <script defer="" src="app.js?v=2.10-admin1">
         </script>
 
@@ -442,6 +444,35 @@
                     animation: none;
                 }
             }
+                    #mep-archive-dialog .mep-archive-year {
+                line-height: 1.2;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                font-size: 14px;
+                min-width: 0;
+            }
+            #mep-archive-dialog .mep-archive-year span { display: block; }
+            #mep-archive-dialog .mep-archive-admin {
+                margin-bottom: 18px; padding: 16px; background: #fff;
+                border: 1px solid #ccdce4; border-radius: 10px;
+            }
+            #mep-archive-dialog .mep-archive-admin[hidden] { display: none; }
+            #mep-archive-dialog .mep-record-editor-panel > summary { cursor: pointer; font-weight: 750; color: #096b70; }
+            #mep-archive-dialog .mep-record-editor-panel > div { margin-top: 15px; }
+            #mep-archive-dialog .mep-archive-empty { display: table-cell; text-align: center; }
+            #mep-archive-dialog .mep-archive-empty::before { display: none; }
+            #mep-archive-dialog .mep-archive-admin .mep-record-editor input,
+            #mep-archive-dialog .mep-archive-admin .mep-record-editor select {
+                width: 100%; min-width: 0; font: inherit; padding: 5px;
+                border: 1px solid #9fb4c1; border-radius: 5px;
+                background: #fff; color: #112e42;
+            }
+            #mep-archive-dialog .mep-archive-admin .mep-record-editor button {
+                font: inherit; cursor: pointer; padding: 6px 10px;
+                border: 1px solid #9fb4c1; border-radius: 5px; background: #fff; color: #096b70;
+            }
+            #mep-archive-dialog .mep-archive-admin button:disabled { opacity: .45; cursor: default; }
         </style>
 
         <link rel="stylesheet" href="assistant-robot.css?v=2.10-admin1"/>
@@ -940,6 +971,7 @@
                 <button aria-label="Close completed projects" autofocus="" id="mep-archive-close" type="button">×</button>
             </header>
             <div class="mep-archive-body">
+                <div class="mep-archive-admin" data-project-editor hidden></div>
                 <div class="mep-archive-layout">
                     <section aria-labelledby="mep-archive-table-title" class="mep-archive-panel">
                         <h3 id="mep-archive-table-title">Completed project records</h3>

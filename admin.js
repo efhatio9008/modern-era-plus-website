@@ -1,3 +1,5 @@
+import { recordEditor } from './assets/js/project-records-editor.js?v=2.11.2';
+import { validateRecords } from './assets/js/project-records-model.js?v=2.11.2';
 (() => {
     'use strict';
     const $ = id => document.getElementById(id);
@@ -32,7 +34,7 @@
         technology: 'The Pipe-in-Liner first photo also appears on Home and as the video poster. ASOE reference diagrams are edited in the ASOE Trenchless Pipe Solution capability.',
         careers: 'Set each vacancy count. Zero shows Not Available. A positive count shows a green indicator in the Assistant Robot.',
         contact: 'The office telephone and email edit the matching links and Assistant Robot details.',
-        projects: 'The Progress You Can See photo also appears on Home. Capability galleries below it follow their corresponding Capability pages.'
+        projects: 'The Progress You Can See photo also appears on Home. Capability galleries below it follow their corresponding Capability pages. Open Review Records / Project table & chart here, or select View records and Edit project records & chart inside the preview. Edit up to 42 records; chart bars and year totals follow the dates.'
     };
     const fileOptions = {
         image: { types: ['image/jpeg','image/png','image/webp'], accept: '.jpg,.jpeg,.png,.webp', limit: 8 },
@@ -88,6 +90,7 @@
     function setBusy(state) {
         busy = state;
         $('fields').inert = state;
+        preview.inert = state;
         publishButton.disabled = state || !dirty;
     }
     function change(key,value) {
@@ -95,6 +98,10 @@
         dirty = true;
         publishButton.disabled = busy;
         message('Unpublished changes.');
+        if (registry.fields[key]?.kind === 'projectRecords') cachePreviewValues();
+    }
+    function syncProjectRecords(key, value) {
+        preview.contentWindow?.postMessage({type:'mep-sync-project-records',key,value},location.origin);
     }
     function previewURL() {
         const page = registry.pages.find(item => item.id === pageSelect.value);
@@ -102,11 +109,14 @@
         url.searchParams.set('editor-preview','1');
         return url.href;
     }
-    function refreshPreview() {
+    function cachePreviewValues() {
         const values = Object.fromEntries(Object.entries(draft).map(([key,value]) => [
             key, Array.isArray(value) ? value.map(item => ({...item,url:blobs.get(item.url)?.href || item.url})) : value
         ]));
         sessionStorage.setItem(previewKey, JSON.stringify(values));
+    }
+    function refreshPreview() {
+        cachePreviewValues();
         preview.src = previewURL();
     }
     loginForm.addEventListener('submit',async event => {
@@ -166,7 +176,11 @@
             }
             const card = el('div',undefined,'field');
             card.dataset.field = key;
-            card.append(field.kind === 'media' ? mediaField(key,field) : textField(key,field));
+            if (field.kind === 'projectRecords') {
+                const host = el('div');
+                recordEditor(host,draft[key] ?? field.default,field.limit,value => { change(key,value); syncProjectRecords(key,value); });
+                card.append(host);
+            } else card.append(field.kind === 'media' ? mediaField(key,field) : textField(key,field));
             if (Object.hasOwn(draft,key)) {
                 card.append(button('Restore original',() => {
                     delete draft[key];
@@ -174,6 +188,7 @@
                     publishButton.disabled = busy;
                     message('Unpublished changes.');
                     render();
+                    if (field.kind === 'projectRecords') { cachePreviewValues(); syncProjectRecords(key,field.default); }
                 }));
             }
             sections.get(field.section).append(card);
@@ -278,6 +293,9 @@
         return wrapper;
     }
     publishButton.addEventListener('click',async () => {
+        try {
+            for (const [key,value] of Object.entries(draft)) if (registry.fields[key]?.kind === 'projectRecords') validateRecords(value,registry.fields[key].limit);
+        } catch (error) { message(error.message,true); return; }
         setBusy(true);
         message('Publishing…');
         try {
@@ -298,8 +316,15 @@
     filter.addEventListener('input',render);
     $('refresh-preview').addEventListener('click',refreshPreview);
     addEventListener('message',event => {
-        if (!token || event.origin !== location.origin || event.source !== preview.contentWindow ||
-            event.data?.type !== 'mep-edit-field' || !Object.hasOwn(registry.fields,event.data.key)) return;
+        if (!token || busy || event.origin !== location.origin || event.source !== preview.contentWindow || !Object.hasOwn(registry.fields,event.data?.key)) return;
+        if (event.data.type === 'mep-edit-project-records' && registry.fields[event.data.key].kind === 'projectRecords') {
+            const val=event.data.value;
+            if (!val || !Array.isArray(val.rows) || val.rows.length>registry.fields[event.data.key].limit) return;
+            change(event.data.key,val);
+            render();
+            return;
+        }
+        if(event.data.type !== 'mep-edit-field') return;
         const key = event.data.key;
         pageSelect.value = registry.fields[key].page;
         filter.value = '';
