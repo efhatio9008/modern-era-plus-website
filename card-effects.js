@@ -79,7 +79,7 @@
         card.append(button);
     });
 })();
-/* Home strip: 1.8 seconds for most scenes, 3.5 seconds for Pipeworks. */
+/* Home strip: scene-specific timing for clear, readable motion. */
 (() => {
     if (document.body.dataset.page !== 'home')
         return;
@@ -91,12 +91,12 @@
     const draw = (s, d, path, color = T, w = 3) => `<path d="${path}" fill="none" stroke="${color}" stroke-width="${w}" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" stroke-linecap="round" stroke-linejoin="round"><animate attributeName="stroke-dashoffset" from="100" to="0" begin="${s}s" dur="${d}s" fill="freeze"/></path>`;
     const rect = (x, y, w, h, f) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${f}" stroke="${N}" stroke-width="2"/>`;
     const text = (x, y, t) => `<text x="${x}" y="${y}" text-anchor="middle" font-size="10" font-family="Arial,sans-serif" fill="${N}">${t}</text>`;
-    const finish = (label) => fade(12, 3, `<circle cx="310" cy="35" r="17" fill="${T}"/><path d="m302 35 6 6 10-12" fill="none" stroke="white" stroke-width="3"/>${text(180, 199, label)}`);
+    const finish = (start, duration, label) => fade(start, duration, `<circle cx="310" cy="35" r="17" fill="${T}"/><path d="m302 35 6 6 10-12" fill="none" stroke="white" stroke-width="3"/>${text(180, 199, label)}`);
     const scenes = {
-        facilities: () => draw(0, 3, 'M42 169V47H318V169H42 M180 47V169 M42 110H318', N, 4) + fade(3, 3, rect(58, 61, 95, 35, '#dcefee') + rect(64, 66, 27, 24, 'white') + rect(195, 60, 103, 36, B) + rect(205, 66, 25, 23, 'white')) + fade(6, 3, rect(58, 125, 95, 29, B) + rect(195, 124, 45, 30, 'white') + rect(252, 124, 45, 30, '#dcefee')) + fade(9, 3, `<path d="M75 52H285" stroke="${G}" stroke-width="5" stroke-dasharray="12 8"/>${text(108, 105, 'LIVING QUARTERS')}${text(246, 105, 'FIT-OUT')}${text(180, 182, 'SERVICES CONNECTED')}`) + finish('FACILITY READY'),
-        engineering: () => fade(0, 2, `<g stroke="#b7d5d9" stroke-width="1">${Array.from({ length: 13 }, (_, i) => `<path d="M${30 + i * 25} 25V175"/>`).join('')}${Array.from({ length: 7 }, (_, i) => `<path d="M30 ${25 + i * 25}H330"/>`).join('')}</g>`) + draw(1, 4, 'M65 155V55H295V155H65 M65 55L295 155 M295 55L65 155', T, 2) + fade(5, 3, `<path d="M65 155V55H295V155M65 105H295" fill="none" stroke="${N}" stroke-width="10"/>`) + fade(8, 4, `<g fill="${G}" stroke="${N}">${[[65, 55], [295, 55], [65, 105], [295, 105], [65, 155], [295, 155]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="7"/>`).join('')}</g><path d="M65 170H295M65 165V175M295 165V175" stroke="${T}"/>${text(180, 184, 'FABRICATION CHECK')}`) + finish('STRUCTURE VERIFIED'),
-        pipeworks: () => fade(0, 3, `<path d="M35 135H120V65H240V135H325" fill="none" stroke="${N}" stroke-width="28" stroke-linejoin="round"/><path d="M35 135H120V65H240V135H325" fill="none" stroke="#b7d5d9" stroke-width="19" stroke-linejoin="round"/>`) + fade(3, 3, `<g fill="${G}" stroke="${N}"><rect x="100" y="118" width="40" height="10"/><rect x="220" y="118" width="40" height="10"/><rect x="172" y="48" width="12" height="34"/></g>${text(180, 30, 'JOINT REHABILITATION')}`) + draw(6, 3, 'M35 135H120V65H240V135H325', T, 9) + `<circle r="5" fill="white" opacity="0"><animate attributeName="opacity" from="0" to="1" begin="9s" dur=".1s" fill="freeze"/><animateMotion path="M35 135H120V65H240V135H325" begin="9s" dur="6s" fill="freeze"/></circle>` + finish('FLOW RESTORED'),
-        technical: () => fade(0, 3, rect(35, 65, 120, 90, B) + rect(48, 80, 94, 45, '#dcefee') + rect(205, 38, 115, 120, N) + rect(215, 50, 95, 65, '#dcefee')) + fade(3, 3, `<path d="M95 125V170H260V158" fill="none" stroke="${N}" stroke-width="4"/><rect x="75" y="85" width="40" height="20" rx="5" fill="${G}"/>${text(95, 58, 'INSPECTION')}`) + `<path d="M50 80V125" stroke="${T}" stroke-width="4" opacity="0"><animate attributeName="opacity" from="0" to="1" begin="6s" dur=".1s" fill="freeze"/><animateTransform attributeName="transform" type="translate" from="0 0" to="90 0" begin="6s" dur="4s" fill="freeze"/></path>` + draw(7, 5, 'M220 87H232L242 66 253 101 265 76 275 87H305', T, 3) + fade(10, 2, text(263, 139, 'READING STABLE')) + finish('MAINTENANCE CHECK COMPLETE')
+        facilities: () => draw(0, 1.15, 'M42 169V47H318V169H42 M180 47V169 M42 110H318', N, 4) + fade(1.15, 1.05, rect(58, 61, 95, 35, '#dcefee') + rect(64, 66, 27, 24, 'white') + rect(195, 60, 103, 36, B) + rect(205, 66, 25, 23, 'white')) + fade(2.2, 1.05, rect(58, 125, 95, 29, B) + rect(195, 124, 45, 30, 'white') + rect(252, 124, 45, 30, '#dcefee')) + fade(3.25, 1.15, `<path d="M75 52H285" stroke="${G}" stroke-width="5" stroke-dasharray="12 8"/>${text(108, 105, 'LIVING QUARTERS')}${text(246, 105, 'FIT-OUT')}${text(180, 182, 'SERVICES CONNECTED')}`) + finish(4.4, .6, 'FACILITY READY'),
+        engineering: () => fade(0, .7, `<g stroke="#b7d5d9" stroke-width="1">${Array.from({ length: 13 }, (_, i) => `<path d="M${30 + i * 25} 25V175"/>`).join('')}${Array.from({ length: 7 }, (_, i) => `<path d="M30 ${25 + i * 25}H330"/>`).join('')}</g>`) + draw(.35, 1.65, 'M65 155V55H295V155H65 M65 55L295 155 M295 55L65 155', T, 2) + fade(2, 1.2, `<path d="M65 155V55H295V155M65 105H295" fill="none" stroke="${N}" stroke-width="10"/>`) + fade(3.2, 1.7, `<g fill="${G}" stroke="${N}">${[[65, 55], [295, 55], [65, 105], [295, 105], [65, 155], [295, 155]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="7"/>`).join('')}</g><path d="M65 170H295M65 165V175M295 165V175" stroke="${T}"/>${text(180, 184, 'FABRICATION CHECK')}`) + finish(4.9, .6, 'STRUCTURE VERIFIED'),
+        pipeworks: () => fade(0, .95, `<path d="M35 135H120V65H240V135H325" fill="none" stroke="${N}" stroke-width="28" stroke-linejoin="round"/><path d="M35 135H120V65H240V135H325" fill="none" stroke="#b7d5d9" stroke-width="19" stroke-linejoin="round"/>`) + fade(.95, 1.15, `<g fill="${G}" stroke="${N}"><rect x="100" y="118" width="40" height="10"/><rect x="220" y="118" width="40" height="10"/><rect x="172" y="48" width="12" height="34"/></g>${text(180, 30, 'JOINT REHABILITATION')}`) + draw(2.1, 1.3, 'M35 135H120V65H240V135H325', T, 9) + `<circle r="5" fill="white" opacity="0"><animate attributeName="opacity" from="0" to="1" begin="3.4s" dur="0.15s" fill="freeze"/><animateMotion path="M35 135H120V65H240V135H325" begin="3.4s" dur="2.5s" fill="freeze"/></circle>` + finish(5.9, .6, 'FLOW RESTORED'),
+        technical: () => fade(0, 1.05, rect(35, 65, 120, 90, B) + rect(48, 80, 94, 45, '#dcefee') + rect(205, 38, 115, 120, N) + rect(215, 50, 95, 65, '#dcefee')) + fade(1.05, 1.1, `<path d="M95 125V170H260V158" fill="none" stroke="${N}" stroke-width="4"/><rect x="75" y="85" width="40" height="20" rx="5" fill="${G}"/>${text(95, 58, 'INSPECTION')}`) + `<path d="M50 80V125" stroke="${T}" stroke-width="4" opacity="0"><animate attributeName="opacity" from="0" to="1" begin="2.15s" dur="0.15s" fill="freeze"/><animateTransform attributeName="transform" type="translate" from="0 0" to="90 0" begin="2.15s" dur="1.85s" fill="freeze"/></path>` + draw(2.6, 2, 'M220 87H232L242 66 253 101 265 76 275 87H305', T, 3) + fade(4.6, .8, text(263, 139, 'READING STABLE')) + finish(5.4, .6, 'MAINTENANCE CHECK COMPLETE')
     };
     const captions = { facilities: 'Living quarters • Fit-out • Facility readiness', engineering: 'Design • Fabrication • Verification', pipeworks: 'Rehabilitation • Connections • Flow', technical: 'Inspection • Diagnostics • Maintenance' };
     const dialog = document.createElement('dialog');
@@ -108,14 +108,11 @@
     document.body.append(dialog);
     const stage = dialog.querySelector('.mep-fx-stage');
     let active, trigger;
-    const homeDurations = { facilities: 1.8, engineering: 1.8, pipeworks: 3.5, technical: 1.8 };
-    const originalDuration = 15;
-    // Scale every SMIL timing attribute, including explicit motion/transform
-    // animations, so each original scene completes at its assigned duration.
+    const homeDurations = { facilities: 5, engineering: 5.5, pipeworks: 6.5, technical: 6 };
+    // Every stage has its own timing; leave the finished diagram visible.
     function render() {
         const homeDuration = homeDurations[active];
-        const scene = scenes[active]().replace(/\b(begin|dur)="((?:\d+(?:\.\d+)?|\.\d+))s"/g,
-            (_, attribute, seconds) => `${attribute}="${Number((Number(seconds) * homeDuration / originalDuration).toFixed(4))}s"`);
+        const scene = scenes[active]();
         stage.innerHTML = `<svg viewBox="0 0 360 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="1" y="1" width="358" height="208" rx="16" fill="#edf6f6"/>${scene}</svg>`;
         const svg = stage.firstElementChild;
         svg.setCurrentTime(0);
