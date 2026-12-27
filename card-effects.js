@@ -79,7 +79,7 @@
         card.append(button);
     });
 })();
-/* Home strip: preserve original motion sequences, play within 1.8 seconds. */
+/* Home strip: 1.8 seconds for most scenes, 3.5 seconds for Pipeworks. */
 (() => {
     if (document.body.dataset.page !== 'home')
         return;
@@ -108,11 +108,12 @@
     document.body.append(dialog);
     const stage = dialog.querySelector('.mep-fx-stage');
     let active, trigger;
-    const homeDuration = 1.8;
+    const homeDurations = { facilities: 1.8, engineering: 1.8, pipeworks: 3.5, technical: 1.8 };
     const originalDuration = 15;
     // Scale every SMIL timing attribute, including explicit motion/transform
-    // animations, so the four original scenes finish at the same time.
+    // animations, so each original scene completes at its assigned duration.
     function render() {
+        const homeDuration = homeDurations[active];
         const scene = scenes[active]().replace(/\b(begin|dur)="((?:\d+(?:\.\d+)?|\.\d+))s"/g,
             (_, attribute, seconds) => `${attribute}="${Number((Number(seconds) * homeDuration / originalDuration).toFixed(4))}s"`);
         stage.innerHTML = `<svg viewBox="0 0 360 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="1" y="1" width="358" height="208" rx="16" fill="#edf6f6"/>${scene}</svg>`;
