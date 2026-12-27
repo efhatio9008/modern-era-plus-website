@@ -312,3 +312,72 @@
         }
     });
 })();
+
+// Public visitor count: anonymous, persistent browser-profile ID (not MAC/IP).
+(() => {
+    'use strict';
+    if (window.self !== window.top || new URLSearchParams(location.search).has('editor-preview') ||
+        !['home','about','services','service','projects','hse','technology','contact','activities'].includes(document.body.dataset.page))
+        return;
+    const output = document.getElementById('mep-visitor-total');
+    const idKey = 'mep-visitor-id-v1';
+    const sessionKey = 'mep-visitor-counted-v1';
+    const idPattern = /^[0-9a-f]{32}$/;
+    const local = ['localhost','127.0.0.1','[::1]'].includes(location.hostname);
+    const official = ['moderneraplus.com.my','www.moderneraplus.com.my'].includes(location.hostname);
+    const render = location.hostname === 'modern-era-plus-website.onrender.com';
+    if (!['http:','https:'].includes(location.protocol) || !(local || official || render)) return;
+    const endpoint = official
+        ? 'https://modern-era-plus-website.onrender.com/api/visitors'
+        : '/api/visitors';
+    function unavailable() {
+        if (output) {
+            output.textContent = '—';
+            output.title = 'Visitor count temporarily unavailable';
+        }
+    }
+    async function record() {
+        let id;
+        try {
+            id = localStorage.getItem(idKey);
+            if (!idPattern.test(id || '')) {
+                id = Array.from(crypto.getRandomValues(new Uint8Array(16)), n => n.toString(16).padStart(2,'0')).join('');
+                localStorage.setItem(idKey,id);
+                id = localStorage.getItem(idKey);
+                if (!idPattern.test(id || '')) return unavailable();
+            }
+        } catch { return unavailable(); } // do not create a new count on every blocked-storage visit
+        if (!output) {
+            try { if (sessionStorage.getItem(sessionKey) === id) return; }
+            catch { /* per-page requests remain safe and deduplicated */ }
+        }
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 90000);
+        try {
+            const response = await fetch(endpoint,{
+                method:'POST', mode:'cors', credentials:'omit', cache:'no-store',
+                headers:{'Content-Type':'application/json'}, body:JSON.stringify({id}),
+                signal:controller.signal
+            });
+            if (!response.ok) throw new Error('Visitor count unavailable');
+            const data = await response.json();
+            if (!Number.isSafeInteger(data.total) || data.total < 1) throw new Error('Invalid visitor count');
+            if (output) {
+                output.textContent = data.total.toLocaleString('en-MY');
+                output.removeAttribute('title');
+            }
+            try { sessionStorage.setItem(sessionKey,id); } catch {}
+        } catch { unavailable(); }
+        finally { clearTimeout(timeout); }
+    }
+    // Don't count prerendered or background pages until actually visible.
+    if (document.visibilityState === 'visible') void record();
+    else {
+        const onVisible = () => {
+            if (document.visibilityState !== 'visible') return;
+            document.removeEventListener('visibilitychange',onVisible);
+            void record();
+        };
+        document.addEventListener('visibilitychange',onVisible);
+    }
+})();

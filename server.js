@@ -6,6 +6,7 @@ import { readFile, stat } from 'node:fs/promises';
 import { extname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { openStorage } from './server/storage.js';
+import { createVisitorStore, createVisitorAPI } from './server/visitors.js';
 import { checkMedia, mediaPattern, registry, uploadLimits, validateContent } from './server/content.js';
 import { createGithubClient, decodePublished } from './server/github.js';
 
@@ -18,6 +19,7 @@ const salt = Buffer.from(verifier[1], 'hex'), expected = Buffer.from(verifier[2]
 const derive = promisify(scrypt);
 const github = createGithubClient(env.MEP_GITHUB_TOKEN);
 const db = await openStorage();
+const visitors = createVisitorAPI(createVisitorStore(env), readJSON, json);
 let published = decodePublished(await readFile(resolve(root,'data/published-content.js'),'utf8'));
 const sessionDuration = 180000;
 const loginAttempts = [];
@@ -240,6 +242,7 @@ const server = createServer(async (req,res) => {
     res.setHeader('Referrer-Policy','strict-origin-when-cross-origin');
     try {
         const { pathname } = new URL(req.url,'http://localhost');
+        if (pathname === '/api/visitors') return await visitors(req,res);
         if (pathname.startsWith('/api/admin/')) return await api(req,res,pathname);
         if (req.method !== 'GET' && req.method !== 'HEAD') throw failure(405,'Method not allowed.');
         if (pathname === '/health') return json(res,200,{status:'ok'});

@@ -79,7 +79,7 @@
         card.append(button);
     });
 })();
-/* Home strip: independent 15-second SVG timelines. */
+/* Home strip: preserve original motion sequences, play within 1.8 seconds. */
 (() => {
     if (document.body.dataset.page !== 'home')
         return;
@@ -108,10 +108,21 @@
     document.body.append(dialog);
     const stage = dialog.querySelector('.mep-fx-stage');
     let active, trigger;
-    function render() { stage.innerHTML = `<svg viewBox="0 0 360 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="1" y="1" width="358" height="208" rx="16" fill="#edf6f6"/>${scenes[active]()}</svg>`; const svg = stage.firstElementChild; svg.setCurrentTime(0); if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        svg.setCurrentTime(15);
-        svg.pauseAnimations();
-    } }
+    const homeDuration = 1.8;
+    const originalDuration = 15;
+    // Scale every SMIL timing attribute, including explicit motion/transform
+    // animations, so the four original scenes finish at the same time.
+    function render() {
+        const scene = scenes[active]().replace(/\b(begin|dur)="((?:\d+(?:\.\d+)?|\.\d+))s"/g,
+            (_, attribute, seconds) => `${attribute}="${Number((Number(seconds) * homeDuration / originalDuration).toFixed(4))}s"`);
+        stage.innerHTML = `<svg viewBox="0 0 360 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="1" y="1" width="358" height="208" rx="16" fill="#edf6f6"/>${scene}</svg>`;
+        const svg = stage.firstElementChild;
+        svg.setCurrentTime(0);
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            svg.setCurrentTime(homeDuration);
+            svg.pauseAnimations();
+        }
+    }
     cards.forEach(card => { const title = card.querySelector('strong'), desc = card.querySelector('small'); if (!title || !desc)
         return; const id = title.textContent.trim().toLowerCase(); if (!scenes[id])
         return; card.classList.add('mep-fx-card'); const b = document.createElement('button'); b.type = 'button'; b.className = 'mep-fx-trigger'; b.setAttribute('aria-label', 'View animation: ' + title.textContent.trim()); b.setAttribute('aria-haspopup', 'dialog'); b.setAttribute('aria-controls', dialog.id); b.innerHTML = '<span class="mep-fx-indicator" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z" fill="currentColor" stroke="none"/></svg></span>'; card.append(b); b.addEventListener('click', () => { if (dialog.open)

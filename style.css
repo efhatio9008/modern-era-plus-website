@@ -5695,3 +5695,30 @@ body[data-page="activities"] .lightbox > button {
     animation: none !important;
 }
 .split.mep-slide-free { grid-template-columns: minmax(0, 1fr); }
+
+/* V2.11.3 | Home-only visitor counter, integrated into existing footer. */
+body[data-page="home"] .mep-footer-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    min-width: 0;
+    gap: 6px 20px;
+}
+body[data-page="home"] .mep-visitor-count {
+    color: inherit;
+    font-size: 0.9em;
+    white-space: nowrap;
+    line-height: 1.5;
+}
+body[data-page="home"] .mep-visitor-count strong {
+    color: inherit;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+}
+@media (max-width: 600px) {
+    body[data-page="home"] .mep-footer-meta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+}
